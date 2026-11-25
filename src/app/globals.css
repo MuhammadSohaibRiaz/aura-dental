@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens.
+ * Accent is switched with <html data-accent="teal|navy"> from siteConfig.theme.accent.
+ * Contrast: accent-700 and whatsapp on white, and white on them, all pass WCAG AA (>= 4.5:1).
+ */
+
+:root,
+[data-accent="teal"] {
+  --accent-50: #effaf9;
+  --accent-100: #d3efed;
+  --accent-200: #a9dfdb;
+  --accent-500: #148f91;
+  --accent-600: #0f7579;
+  --accent-700: #0c5e63;
+  --accent-800: #0a4b4f;
+  --accent-900: #083c40;
+}
+
+[data-accent="navy"] {
+  --accent-50: #f0f4fa;
+  --accent-100: #dbe4f3;
+  --accent-200: #b8c9e6;
+  --accent-500: #2f5fa8;
+  --accent-600: #244d8f;
+  --accent-700: #1c3e75;
+  --accent-800: #16315d;
+  --accent-900: #11264a;
+}
+
+@theme inline {
+  --color-accent-50: var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-accent-800: var(--accent-800);
+  --color-accent-900: var(--accent-900);
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  /* Steel-grey neutrals */
+  --color-steel-50: #f7f8f9;
+  --color-steel-100: #eef0f2;
+  --color-steel-200: #dde1e5;
+  --color-steel-300: #c3c9d0;
+  --color-steel-400: #949da8;
+  --color-steel-500: #687280;
+  --color-steel-600: #4f5763;
+  --color-steel-700: #3b424b;
+  --color-steel-800: #282d34;
+  --color-steel-900: #181b20;
+
+  /* Functional */
+  --color-whatsapp: #0e7a40;
+  --color-whatsapp-hover: #0b6534;
+  --color-deal: #b42318;
+  --color-stock-in: #067647;
+  --color-stock-low: #b54708;
+  --color-stock-out: #4f5763;
+
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(24 27 32 / 0.06), 0 1px 3px rgb(24 27 32 / 0.08);
+
+  --container-site: 80rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-white font-sans text-steel-800 antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-steel-900;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-600);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Promo bar: hidden before first paint when dismissed (no layout shift). */
+html[data-promo-dismissed] #promo-bar {
+  display: none;
+}
+
+@utility container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-site);
+  padding-inline: 1rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}

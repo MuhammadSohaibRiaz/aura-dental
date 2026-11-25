@@ -1,0 +1,55 @@
+import type { Metadata, Viewport } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { promoBarHeadScript } from "@/components/layout/promo-bar";
+import { isFilled, siteConfig } from "@/config/site";
+import "./globals.css";
+
+// Two families max (brief §5.1): Inter for body, Plus Jakarta Sans for headings.
+const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const heading = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-heading",
+  display: "swap",
+  weight: ["600", "700"],
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: `Dental Instruments Malaysia | ${siteConfig.name}`,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    locale: siteConfig.ogLocale,
+  },
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false },
+  ...(isFilled(siteConfig.analytics.googleSiteVerification)
+    ? { verification: { google: siteConfig.analytics.googleSiteVerification } }
+    : {}),
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang={siteConfig.locale}
+      data-accent={siteConfig.theme.accent}
+      className={`${body.variable} ${heading.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: promoBarHeadScript() }} />
+      </head>
+      <body className="flex min-h-dvh flex-col">{children}</body>
+    </html>
+  );
+}
