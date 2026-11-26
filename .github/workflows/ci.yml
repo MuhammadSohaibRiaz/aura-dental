@@ -16,6 +16,11 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: 1
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      # Optional repository secrets (public values): with them CI builds the real
+      # catalogue and tests category/product pages; without them it builds the
+      # fallback (no products) and those tests are skipped.
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,7 +46,12 @@ jobs:
           path: playwright-report
           retention-days: 7
       - name: Lighthouse CI
-        run: npm run lhci
+        run: |
+          if [ -n "$NEXT_PUBLIC_SUPABASE_URL" ]; then
+            npm run lhci
+          else
+            npx lhci autorun --collect.url=http://localhost:3100/
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
