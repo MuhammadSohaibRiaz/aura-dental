@@ -26,7 +26,7 @@ Condensed project rules. The full original brief lives in `docs/brief.md`; read 
 ## Stack
 
 - Next.js (App Router, TS strict) + Tailwind CSS v4 (tokens in `src/app/globals.css` `@theme`). npm.
-- Supabase (Postgres + Auth + Storage), region `ap-southeast-1`. Public pages are prerendered; catalogue reads are server-only, cached with `'use cache'` + `cacheTag()` + `cacheLife()`. Admin saves call `/api/revalidate` (secret) → `revalidateTag` for product, category, home, deals, sitemap, feeds. **Never fetch catalogue data client-side.**
+- Supabase (Postgres + Auth + Storage), region `ap-southeast-1`. Public pages are prerendered; catalogue reads are server-only: one `'use cache'` snapshot `getCatalog()` (`cacheLife('max')`, tag `catalog`; plus `settings`, `redirects`) with plain selectors in `src/lib/catalog/queries.ts`. Admin saves call `/api/revalidate` (Bearer `REVALIDATE_SECRET`) → `revalidateTag(tag, 'max')`. **Never fetch catalogue data client-side.**
 - RLS on every table. anon: `SELECT` published catalogue rows, `INSERT` enquiries only. Writes: authenticated admins in `admin_users` allowlist. Service-role key is server-only, never in the browser.
 - Storage: public bucket `product-images`, path `products/<product-slug>/<filename>.webp`; admin-only uploads. Images → WebP, ≤1600px, EXIF stripped, slugified filenames. No Supabase paid image transforms; `next/image` does resizing.
 - Placeholders: `public/placeholders/<category-slug>.svg` → `public/placeholders/default.svg`. Placeholders never go into feeds or image sitemaps; admin flags "needs photo".
@@ -34,6 +34,9 @@ Condensed project rules. The full original brief lives in `docs/brief.md`; read 
 - Analytics (GA4, Meta Pixel + CAPI hooks, TikTok Pixel) only after consent (PDPA banner); `next/script` `afterInteractive`/`lazyOnload`; must not hurt CWV. Events: `view_item`, `add_to_cart`, `begin_checkout` (= open WhatsApp), `generate_lead`.
 - Hosting: Vercel `sin1` (needs Pro — Hobby is non-commercial) or Node VPS.
 - Blog/guides: MDX in `content/guides/`.
+- Supabase keys: publishable key in `NEXT_PUBLIC_SUPABASE_ANON_KEY`, secret key in `SUPABASE_SERVICE_ROLE_KEY` (`.env.local`, gitignored). Supabase settings: auto-grant on new tables OFF, auto-RLS ON → every table script grants explicitly and verifies via `information_schema.role_table_grants`.
+- PDF import: `npm run catalogue:extract` → `data/import-draft.{json,csv}` → `npm run catalogue:push [-- --csv] --yes` (unpublished, never overwrites).
+- SQL scripts are tested locally in PGlite before delivery (see `scripts/sql/README.md`).
 
 ## SQL scripts workflow (mandatory)
 

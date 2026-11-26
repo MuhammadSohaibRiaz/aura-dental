@@ -60,7 +60,7 @@ Admin (/admin) ──writes──▶ Supabase Postgres/Storage (RLS)
                  Prerendered public pages ── served from cache even if Supabase is down
 ```
 
-**Change from the brief (current best practice):** Next.js 16 ships _Cache Components_. Instead of route-level `revalidate`/ISR config, catalogue reads are `'use cache'` functions tagged with `cacheTag('product:<slug>')`, `cacheTag('category:<slug>')`, `cacheTag('catalog')` etc. and `cacheLife('max')`. `/api/revalidate` calls `revalidateTag()` for the affected tags (product, its category, home, deals, sitemap, feeds). The outcome is identical to ISR: static HTML at build, refreshed on demand, last good version keeps serving on error. Also, **middleware is now `proxy.ts`** in Next 16; slug redirects will live there.
+**Change from the brief (current best practice):** Next.js 16 ships _Cache Components_. Instead of route-level `revalidate`/ISR config, the whole published catalogue is one `'use cache'` snapshot (`getCatalog()`, tag `catalog`, `cacheLife('max')`) with plain selector functions on top. Per-product tags were dropped on purpose: one snapshot keeps related products, kits, navigation, sitemaps and feeds consistent after every edit, and a ~1,300-product catalogue is a few small queries. `/api/revalidate` calls `revalidateTag('catalog', 'max')`. The outcome is identical to ISR: static HTML at build, refreshed on demand, last good version keeps serving on error. Also, **middleware is now `proxy.ts`** in Next 16; slug redirects will live there.
 
 ## Product data schema
 
