@@ -5,7 +5,7 @@ Catalogue website for stainless-steel dental, surgical, orthodontic and laborato
 - Rules for contributors and AI sessions: [`CLAUDE.md`](CLAUDE.md)
 - Full brief: [`docs/brief.md`](docs/brief.md) · Architecture & data schema: [`docs/architecture.md`](docs/architecture.md)
 
-> Status: **Phase 2 — Supabase & catalogue data** (SQL scripts ready to run; data layer, placeholders and PDF import in place).
+> Status: **Phase 2 complete** — database live (scripts 001-012 applied), cached data layer, placeholders and PDF import in place. Next: Phase 3 templates.
 
 ## Stack
 
