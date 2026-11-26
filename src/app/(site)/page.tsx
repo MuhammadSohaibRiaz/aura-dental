@@ -1,27 +1,92 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CategoryTile } from "@/components/product/category-tile";
+import { ProductCard } from "@/components/product/product-card";
 import { ChevronRightIcon } from "@/components/ui/icons";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
-import { getCategoryNav } from "@/lib/catalog/nav";
-import { siteConfig } from "@/config/site";
+import { isFilled, siteConfig } from "@/config/site";
+import { getCatalog, getCategoryProductCounts, getDeals } from "@/lib/catalog/queries";
+import { kitHref, kitToSummary, toSummary } from "@/lib/catalog/summary";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-/**
- * Phase 1 skeleton home. The full home template (featured kits, deals strip,
- * guides, catalogue download) arrives in Phase 3 with real catalogue data.
- */
-export const metadata: Metadata = {
-  title: { absolute: `Dental Instruments Malaysia | ${siteConfig.name}` },
+export const metadata: Metadata = pageMetadata({
+  title: "Dental Instruments Malaysia",
+  absoluteTitle: `Dental Instruments Malaysia | ${siteConfig.name}`,
   description:
     "Stainless-steel dental, surgical and orthodontic hand instruments for clinics, labs and students in Malaysia. See prices and order easily on WhatsApp.",
-  alternates: { canonical: "/" },
-};
+  path: "/",
+});
+
+const WHY = [
+  {
+    title: "Stock held in Malaysia",
+    text: "Orders are packed and dispatched by our partner in Malaysia, not shipped from overseas.",
+  },
+  {
+    title: "Order on WhatsApp",
+    text: "Send your list, get a reply from a person, and confirm delivery details in one chat.",
+  },
+  {
+    title: "Aura9-marked instruments",
+    text: "Hand instruments made in Sialkot, Pakistan, each stamped with the Aura9 mark and catalogue code.",
+  },
+  {
+    title: "Clinic & bulk pricing",
+    text: "Ordering for a clinic, group or class? Ask for tiered pricing on larger quantities.",
+  },
+];
+
+function SectionHeader({
+  id,
+  title,
+  href,
+  linkLabel,
+}: {
+  id: string;
+  title: string;
+  href?: string;
+  linkLabel?: string;
+}) {
+  return (
+    <div className="flex items-end justify-between gap-4">
+      <h2 id={id} className="text-2xl font-bold tracking-tight">
+        {title}
+      </h2>
+      {href ? (
+        <Link
+          href={href}
+          className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-accent-700 hover:underline"
+        >
+          {linkLabel} <ChevronRightIcon className="size-4" />
+        </Link>
+      ) : null}
+    </div>
+  );
+}
 
 export default async function HomePage() {
-  const categories = await getCategoryNav();
+  const [{ categories, products, kits }, counts, deals] = await Promise.all([
+    getCatalog(),
+    getCategoryProductCounts(),
+    getDeals(),
+  ]);
+  const top = categories.filter((c) => c.parentId === null);
+  // Categories with products first, then the rest in catalogue order.
+  const tiles = [...top]
+    .sort(
+      (a, b) =>
+        Number((counts.get(b.slug) ?? 0) > 0) - Number((counts.get(a.slug) ?? 0) > 0) ||
+        a.sortOrder - b.sortOrder,
+    )
+    .slice(0, 10);
+  const featured = products.filter((p) => p.isFeatured).slice(0, 8);
+  const featuredKits = kits.filter((k) => k.isFeatured).slice(0, 3);
+  const dealItems = [...deals.kits.map(kitToSummary), ...deals.products.map(toSummary)].slice(0, 4);
+
   return (
     <>
       <section className="border-b border-steel-100 bg-gradient-to-b from-steel-50 to-white">
-        <div className="container-site py-14 sm:py-20 lg:py-24">
+        <div className="container-site py-12 sm:py-20 lg:py-24">
           <p className="text-sm font-semibold tracking-wide text-accent-700 uppercase">
             For clinics, labs &amp; dental students
           </p>
@@ -48,30 +113,138 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="categories-heading" className="container-site py-14">
-        <div className="flex items-end justify-between gap-4">
-          <h2 id="categories-heading" className="text-2xl font-bold tracking-tight">
-            Shop by category
-          </h2>
-          <Link
-            href="/instruments"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-accent-700 hover:underline"
-          >
-            All categories <ChevronRightIcon className="size-4" />
-          </Link>
-        </div>
-        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {categories.map((c) => (
+      <section aria-labelledby="categories-heading" className="container-site py-12 sm:py-14">
+        <SectionHeader
+          id="categories-heading"
+          title="Shop by category"
+          href="/instruments"
+          linkLabel="All categories"
+        />
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+          {tiles.map((c) => (
             <li key={c.slug}>
-              <Link
-                href={c.href}
-                className="flex h-full min-h-20 items-center rounded-[var(--radius-card)] border border-steel-200 bg-white p-4 text-sm font-semibold text-steel-800 shadow-[var(--shadow-card)] hover:border-accent-600 hover:text-accent-800"
-              >
-                {c.name}
-              </Link>
+              <CategoryTile
+                slug={c.slug}
+                name={c.name}
+                href={`/instruments/${c.slug}`}
+                count={counts.get(c.slug) ?? 0}
+              />
             </li>
           ))}
         </ul>
+      </section>
+
+      {featured.length ? (
+        <section aria-labelledby="featured-heading" className="container-site py-12 sm:py-14">
+          <SectionHeader
+            id="featured-heading"
+            title="Popular instruments"
+            href="/instruments"
+            linkLabel="Browse all"
+          />
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+            {featured.map((p) => (
+              <li key={p.id}>
+                <ProductCard product={toSummary(p)} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {featuredKits.length ? (
+        <section aria-labelledby="kits-heading" className="bg-steel-50 py-12 sm:py-14">
+          <div className="container-site">
+            <SectionHeader
+              id="kits-heading"
+              title="Sets & kits"
+              href="/kits"
+              linkLabel="All kits"
+            />
+            <ul className="mt-6 grid gap-4 md:grid-cols-3">
+              {featuredKits.map((k) => (
+                <li key={k.id}>
+                  <Link
+                    href={kitHref(k.slug)}
+                    className="flex h-full flex-col rounded-[var(--radius-card)] border border-steel-200 bg-white p-5 shadow-[var(--shadow-card)] hover:border-accent-600"
+                  >
+                    <span className="text-lg font-semibold text-steel-900">{k.name}</span>
+                    <span className="mt-1 text-sm text-steel-600">
+                      {k.items.length} instruments
+                    </span>
+                    {k.shortDescription ? (
+                      <span className="mt-3 text-sm leading-relaxed text-steel-700">
+                        {k.shortDescription}
+                      </span>
+                    ) : null}
+                    <span className="mt-auto pt-4 text-sm font-semibold text-accent-700">
+                      View kit →
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {dealItems.length ? (
+        <section aria-labelledby="deals-heading" className="container-site py-12 sm:py-14">
+          <SectionHeader
+            id="deals-heading"
+            title="Current deals"
+            href="/deals"
+            linkLabel="All deals"
+          />
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+            {dealItems.map((p) => (
+              <li key={p.id}>
+                <ProductCard product={p} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <section aria-labelledby="why-heading" className="container-site py-12 sm:py-14">
+        <h2 id="why-heading" className="text-2xl font-bold tracking-tight">
+          Why clinics order from us
+        </h2>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {WHY.map((w) => (
+            <li key={w.title} className="rounded-[var(--radius-card)] border border-steel-200 p-5">
+              <h3 className="font-semibold text-steel-900">{w.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-steel-600">{w.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="cta-heading" className="container-site pb-4">
+        <div className="grid gap-6 rounded-[var(--radius-card)] bg-accent-800 p-6 text-white sm:p-10 md:grid-cols-2 md:items-center">
+          <div>
+            <h2 id="cta-heading" className="text-2xl font-bold text-white">
+              Ordering for a clinic or a class?
+            </h2>
+            <p className="mt-2 leading-relaxed text-accent-100">
+              Send us your instrument list on WhatsApp and we&apos;ll reply with availability,
+              pricing for your quantities and delivery to your area.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 md:justify-end">
+            <WhatsAppButton
+              size="lg"
+              label="Send your list"
+              message={`Hi ${siteConfig.name}, I'd like a quote for the following instruments:`}
+            />
+            <Link
+              href={isFilled(siteConfig.catalogueFile) ? "/catalogue" : "/wholesale"}
+              className="inline-flex h-12 items-center rounded-full border border-white/40 px-6 font-semibold text-white hover:bg-white/10"
+            >
+              {isFilled(siteConfig.catalogueFile) ? "Download the catalogue" : "Wholesale orders"}
+            </Link>
+          </div>
+        </div>
       </section>
     </>
   );
