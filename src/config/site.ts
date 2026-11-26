@@ -36,12 +36,9 @@ export const siteConfig = {
   currencySymbol: "RM",
 
   contact: {
-    /**
-     * E.164 without "+". From the PDF catalogue (also lists +60 11-2601 9525).
-     * TODO(owner): confirm which number should receive website orders.
-     */
-    whatsappNumber: "601139276575",
-    phoneDisplay: "+60 11-3927 6575",
+    /** E.164 without "+". Confirmed by owner (the PDF catalogue numbers are old). */
+    whatsappNumber: "601111860592",
+    phoneDisplay: "+60 11-1186 0592",
     /** TODO: owner to supply. */
     email: "",
     /** Leave empty for "no public address" (LocalBusiness schema is then skipped). */
@@ -57,9 +54,10 @@ export const siteConfig = {
   },
 
   legal: {
-    /** From the PDF catalogue cover. TODO(owner): confirm. */
-    entityName: "AURA9 SDN. BHD.",
-    registrationNo: "752269-K",
+    /** Registered legal entity name. Rendered only when filled. */
+    entityName: "",
+    /** SSM registration number. Rendered only when filled. */
+    registrationNo: "",
     /** Medical Device Authority licence no. Footer shows it only when filled. */
     mdaLicenceNo: "",
   },
