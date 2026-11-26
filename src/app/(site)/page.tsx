@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRightIcon } from "@/components/ui/icons";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
-import { starterCategories } from "@/config/navigation";
+import { getCategoryNav } from "@/lib/catalog/nav";
 import { siteConfig } from "@/config/site";
 
 /**
@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const categories = await getCategoryNav();
   return (
     <>
       <section className="border-b border-steel-100 bg-gradient-to-b from-steel-50 to-white">
@@ -60,10 +61,10 @@ export default function HomePage() {
           </Link>
         </div>
         <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {starterCategories.map((c) => (
+          {categories.map((c) => (
             <li key={c.slug}>
               <Link
-                href={`/instruments/${c.slug}`}
+                href={c.href}
                 className="flex h-full min-h-20 items-center rounded-[var(--radius-card)] border border-steel-200 bg-white p-4 text-sm font-semibold text-steel-800 shadow-[var(--shadow-card)] hover:border-accent-600 hover:text-accent-800"
               >
                 {c.name}

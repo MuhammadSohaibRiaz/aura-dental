@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { infoNav, legalNav, starterCategories } from "@/config/navigation";
+import { infoNav, legalNav } from "@/config/navigation";
+import { getCategoryNav } from "@/lib/catalog/nav";
 import { isFilled, siteConfig, whatsappUrl } from "@/config/site";
 import { Logo } from "./logo";
 
@@ -10,7 +11,8 @@ async function CopyrightYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const categories = await getCategoryNav();
   const { contact, legal } = siteConfig;
   const address = [
     contact.address.street,
@@ -58,12 +60,9 @@ export function SiteFooter() {
             Instrument categories
           </h2>
           <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 sm:grid-cols-2">
-            {starterCategories.map((c) => (
+            {categories.map((c) => (
               <li key={c.slug}>
-                <Link
-                  href={`/instruments/${c.slug}`}
-                  className="hover:text-accent-700 hover:underline"
-                >
+                <Link href={c.href} className="hover:text-accent-700 hover:underline">
                   {c.name}
                 </Link>
               </li>
