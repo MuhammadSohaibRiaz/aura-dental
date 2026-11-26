@@ -1,0 +1,204 @@
+"use client";
+
+import { useId, useState } from "react";
+import { whatsappUrl } from "@/config/site";
+import { singleProductMessage } from "@/lib/cart/whatsapp";
+import type { BulkTier, StockStatus, Variant } from "@/lib/catalog/types";
+import { formatSen } from "@/lib/utils/money";
+import { WhatsAppIcon } from "@/components/ui/icons";
+import { AddToCartButton } from "./add-to-cart-button";
+import { Price } from "./price";
+import { StockBadge } from "./stock-badge";
+
+type Props = {
+  kind: "product" | "kit";
+  id: string;
+  sku: string;
+  name: string;
+  href: string;
+  priceSen: number | null;
+  compareAtPriceSen: number | null;
+  stock: StockStatus;
+  variants: Variant[];
+  bulkTiers: BulkTier[];
+};
+
+/**
+ * Price, options, quantity, Add to cart and Order on WhatsApp — plus the
+ * sticky bottom bar on mobile (price + WhatsApp + Add to cart).
+ */
+export function ProductPurchase(props: Props) {
+  const id = useId();
+  const [variantId, setVariantId] = useState<string | null>(props.variants[0]?.id ?? null);
+  const [qty, setQty] = useState(1);
+
+  const variant = props.variants.find((v) => v.id === variantId) ?? null;
+  const unitBase = variant?.priceSen ?? props.priceSen;
+  const compareAt = variant?.compareAtPriceSen ?? props.compareAtPriceSen;
+  const stock = variant?.stock ?? props.stock;
+  const sku = variant?.sku ?? props.sku;
+
+  const tiers = props.bulkTiers.filter((t) => t.variantId === null || t.variantId === variantId);
+  const tier = [...tiers].reverse().find((t) => qty >= t.minQty);
+  const unit = tier ? tier.priceSen : unitBase;
+
+  const waHref = whatsappUrl(
+    singleProductMessage({
+      name: props.name,
+      sku,
+      variant: variant?.label ?? null,
+      qty,
+      unitPriceSen: unit,
+      url: props.href,
+    }),
+  );
+  const out = stock === "out";
+  const line = { kind: props.kind, id: props.id, sku, variantId: variant?.id, qty };
+
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-3">
+        <Price priceSen={unitBase} compareAtPriceSen={compareAt} size="lg" />
+        <StockBadge stock={stock} />
+      </div>
+      {unitBase === null ? (
+        <p className="mt-1 text-sm text-steel-600">
+          Price on request: message us and we&apos;ll reply with a quote.
+        </p>
+      ) : null}
+
+      {props.variants.length > 0 ? (
+        <fieldset className="mt-6">
+          <legend className="text-sm font-semibold text-steel-900">Option</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {props.variants.map((v) => (
+              <label
+                key={v.id}
+                className="cursor-pointer rounded-full border border-steel-300 px-4 py-2 text-sm has-[:checked]:border-accent-700 has-[:checked]:bg-accent-50 has-[:checked]:font-semibold has-[:checked]:text-accent-800 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent-600"
+              >
+                <input
+                  type="radio"
+                  name={`${id}-variant`}
+                  value={v.id}
+                  checked={v.id === variantId}
+                  onChange={() => setVariantId(v.id)}
+                  className="sr-only"
+                />
+                {v.label}
+              </label>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-steel-600">SKU {sku}</p>
+        </fieldset>
+      ) : null}
+
+      <div className="mt-6 flex items-center gap-3">
+        <label htmlFor={`${id}-qty`} className="text-sm font-semibold text-steel-900">
+          Quantity
+        </label>
+        <div className="inline-flex items-center rounded-full border border-steel-300">
+          <button
+            type="button"
+            aria-label="Decrease quantity"
+            onClick={() => setQty((q) => Math.max(1, q - 1))}
+            className="size-10 rounded-l-full text-lg hover:bg-steel-100"
+          >
+            −
+          </button>
+          <input
+            id={`${id}-qty`}
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={999}
+            value={qty}
+            onChange={(e) => setQty(Math.min(999, Math.max(1, Number(e.target.value) || 1)))}
+            className="h-10 w-14 [appearance:textfield] border-x border-steel-300 text-center text-base [&::-webkit-inner-spin-button]:appearance-none"
+          />
+          <button
+            type="button"
+            aria-label="Increase quantity"
+            onClick={() => setQty((q) => Math.min(999, q + 1))}
+            className="size-10 rounded-r-full text-lg hover:bg-steel-100"
+          >
+            +
+          </button>
+        </div>
+      </div>
+
+      {tiers.length > 0 && unitBase !== null ? (
+        <div className="mt-6">
+          <p className="text-sm font-semibold text-steel-900">Clinic &amp; bulk pricing</p>
+          <table className="mt-2 w-full max-w-sm text-sm">
+            <thead>
+              <tr className="text-left text-steel-600">
+                <th className="py-1 font-medium">Quantity</th>
+                <th className="py-1 font-medium">Price each</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className={!tier ? "font-semibold text-accent-800" : undefined}>
+                <td className="py-1">1+</td>
+                <td className="py-1">{formatSen(unitBase)}</td>
+              </tr>
+              {tiers.map((t) => (
+                <tr
+                  key={`${t.minQty}-${t.variantId}`}
+                  className={tier === t ? "font-semibold text-accent-800" : undefined}
+                >
+                  <td className="py-1">{t.minQty}+</td>
+                  <td className="py-1">{formatSen(t.priceSen)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-whatsapp px-6 font-semibold text-white hover:bg-whatsapp-hover"
+        >
+          <WhatsAppIcon className="size-5" />
+          Order on WhatsApp
+        </a>
+        <AddToCartButton
+          line={line}
+          disabled={out}
+          label={out ? "Out of stock" : "Add to cart"}
+          className="h-12 flex-1 px-6"
+        />
+      </div>
+
+      {/* Sticky bar on mobile */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-steel-200 bg-white/95 px-4 py-3 shadow-[0_-2px_8px_rgb(0_0_0/0.06)] backdrop-blur md:hidden">
+        <div className="flex items-center gap-2">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-xs text-steel-600">{props.name}</p>
+            <p className="text-sm font-bold text-steel-900">
+              {unit === null ? "Request quote" : formatSen(unit * qty)}
+            </p>
+          </div>
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Order on WhatsApp"
+            className="inline-flex size-11 items-center justify-center rounded-full bg-whatsapp text-white"
+          >
+            <WhatsAppIcon className="size-5" />
+          </a>
+          <AddToCartButton
+            line={line}
+            disabled={out}
+            label={out ? "Out of stock" : "Add to cart"}
+            className="h-11 px-4 text-sm"
+          />
+        </div>
+      </div>
+    </>
+  );
+}

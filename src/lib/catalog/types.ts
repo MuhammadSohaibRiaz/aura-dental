@@ -130,3 +130,25 @@ export type SiteSettings = {
   whatsappNumberOverride: string | null;
   promoBar: { id: string; message: string; href?: string; linkLabel?: string } | null;
 };
+
+/** Light card data for grids, search and client components. */
+export type ProductSummary = {
+  kind: "product" | "kit";
+  id: string;
+  slug: string;
+  href: string;
+  sku: string;
+  name: string;
+  pattern: string | null;
+  categorySlug: string | null;
+  priceSen: Sen | null;
+  /** Lowest variant price when variants differ. */
+  fromPrice: boolean;
+  compareAtPriceSen: Sen | null;
+  isDeal: boolean;
+  stock: StockStatus;
+  image: ImageRef;
+  hasVariants: boolean;
+  sortOrder: number;
+  synonyms: string[];
+};

@@ -82,8 +82,34 @@ export const siteConfig = {
     linkLabel: "Wholesale",
   } satisfies PromoBar as PromoBar,
 
-  /** Path of the downloadable PDF catalogue in /public. TODO: supply file. */
+  /**
+   * Downloadable PDF catalogue, e.g. "/catalogue/aura9-catalogue-2026.pdf" in /public.
+   * TODO(owner): supply an up-to-date PDF (the current one lists old numbers).
+   */
   catalogueFile: "",
+  /** Shown as "PDF, 12 MB" next to the download link. */
+  catalogueFileSize: "",
+
+  /**
+   * Shipping & returns facts. Every empty value is hidden on the site and the
+   * page falls back to "ask us on WhatsApp". TODO(owner): fill these in.
+   */
+  shipping: {
+    /** e.g. "1-3 working days" */
+    westMalaysiaDelivery: "",
+    /** e.g. "3-7 working days" */
+    eastMalaysiaDelivery: "",
+    /** e.g. "Flat RM 10 per order" */
+    shippingFee: "",
+    /** e.g. "Free delivery for orders above RM 300" */
+    freeShippingNote: "",
+    /** e.g. "J&T Express, Pos Laju" */
+    couriers: "",
+    /** e.g. 7 (days after delivery); 0 = not stated yet */
+    returnWindowDays: 0,
+    /** Extra return conditions as short sentences. */
+    returnConditions: [] as string[],
+  },
 
   analytics: {
     ga4Id: process.env.NEXT_PUBLIC_GA4_ID ?? "",
