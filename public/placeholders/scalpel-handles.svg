@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Scalpel Handles (photo coming soon)">
+<rect width="800" height="800" fill="#f7f8f9"/>
+<rect x="24" y="24" width="752" height="752" rx="28" fill="#ffffff" stroke="#e5e8eb" stroke-width="2"/>
+<g fill="none" stroke="#8a94a0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="386" y="300" width="28" height="230" rx="6"/>
+    <path d="M392 330 h16 M392 350 h16 M392 370 h16" stroke-width="4"/>
+    <path d="M400 300 V240"/>
+    <path d="M390 240 L410 240 L404 160 Q392 190 390 240 Z" stroke="#0c5e63"/></g>
+<text x="400" y="640" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="34" font-weight="600" fill="#3b424b">Scalpel Handles</text>
+<text x="400" y="736" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="22" fill="#687280">Photo coming soon</text>
+</svg>

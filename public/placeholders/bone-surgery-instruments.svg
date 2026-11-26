@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Bone Rongeurs, Chisels &amp; Files (photo coming soon)">
+<rect width="800" height="800" fill="#f7f8f9"/>
+<rect x="24" y="24" width="752" height="752" rx="28" fill="#ffffff" stroke="#e5e8eb" stroke-width="2"/>
+<g fill="none" stroke="#8a94a0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M335 520 C345 450 365 395 392 345 M465 520 C455 450 435 395 408 345"/>
+    <rect x="384" y="318" width="32" height="34" rx="6"/>
+    <path d="M392 318 L388 200 Q400 178 412 200 L408 318"/>
+    <circle cx="400" cy="335" r="6" fill="#0c5e63" stroke="none"/></g>
+<text x="400" y="618" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="34" font-weight="600" fill="#3b424b">Bone Rongeurs, Chisels &amp;</text><text x="400" y="662" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="34" font-weight="600" fill="#3b424b">Files</text>
+<text x="400" y="736" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="22" fill="#687280">Photo coming soon</text>
+</svg>

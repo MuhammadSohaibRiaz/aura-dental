@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Dental instrument (photo coming soon)">
+<rect width="800" height="800" fill="#f7f8f9"/>
+<rect x="24" y="24" width="752" height="752" rx="28" fill="#ffffff" stroke="#e5e8eb" stroke-width="2"/>
+<g fill="none" stroke="#8a94a0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M335 200 C335 160 375 150 400 175 C425 150 465 160 465 200 C465 260 450 300 440 360 C432 410 420 470 405 470 C392 470 395 400 400 380 C405 400 408 470 395 470 C380 470 368 410 360 360 C350 300 335 260 335 200 Z"/></g>
+<text x="400" y="640" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="34" font-weight="600" fill="#3b424b">Dental instrument</text>
+<text x="400" y="736" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="22" fill="#687280">Photo coming soon</text>
+</svg>

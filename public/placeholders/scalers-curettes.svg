@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Scalers &amp; Curettes (photo coming soon)">
+<rect width="800" height="800" fill="#f7f8f9"/>
+<rect x="24" y="24" width="752" height="752" rx="28" fill="#ffffff" stroke="#e5e8eb" stroke-width="2"/>
+<g fill="none" stroke="#8a94a0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="384" y="250" width="32" height="200" rx="16"/>
+    <path d="M400 250 V185 Q400 150 425 145"/>
+    <path d="M400 450 V505 Q400 540 375 545"/>
+    <path d="M425 145 q12 -3 14 -14" stroke="#0c5e63"/>
+    <path d="M375 545 q-12 3 -14 14" stroke="#0c5e63"/></g>
+<text x="400" y="640" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="34" font-weight="600" fill="#3b424b">Scalers &amp; Curettes</text>
+<text x="400" y="736" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="22" fill="#687280">Photo coming soon</text>
+</svg>
