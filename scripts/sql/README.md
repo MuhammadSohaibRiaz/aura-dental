@@ -1,0 +1,61 @@
+# Database scripts (Supabase)
+
+Every database change is a numbered SQL script in this folder, run **by hand, in order**, in the Supabase SQL Editor. Never edit a script after it has been applied; write a new, higher-numbered one instead.
+
+## How to run a script
+
+1. Open Supabase → your project → **SQL Editor** → **New query**.
+2. Open the next `pending` file below, copy its **whole** contents, paste, and click **Run**.
+3. The script stops with a clear error and changes nothing if:
+   - the previous script hasn't been applied,
+   - a grant or RLS check fails,
+   - a placeholder hasn't been filled in.
+4. The result panel shows the grants or rows the script created. Check them against the "Verify" column.
+5. Confirm it was recorded:
+
+   ```sql
+   select * from _schema_scripts order by number;
+   ```
+
+6. Change the script's status below from `pending` to `applied`, and tell Claude.
+
+## Project settings these scripts assume
+
+- **Data API:** on.
+- **Grant API access to new tables automatically:** off. So every script grants exactly what is needed, explicitly.
+- **Enable RLS on new tables automatically:** on. Every script still runs `enable row level security` and creates its own policies.
+- `anon` never gets anything on `_schema_scripts` or `admin_users`.
+- Each script checks its grants via `information_schema.role_table_grants` before recording itself.
+- Every table has a `uuid` primary key, so there are no sequences to grant.
+
+## Scripts
+
+| #   | File                                          | Purpose                                                                                   | Verify (result panel)                                                    | Status  |
+| --- | --------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------- |
+| 001 | `script_001_extensions_and_helpers.sql`       | `_schema_scripts` tracking table, private `ops` helper schema, `set_updated_at()` trigger | No rows (no API grants on the tracking table)                            | pending |
+| 002 | `script_002_admin_users.sql`                  | `admin_users` email allowlist + `is_admin()`                                              | No rows (no API grants on `admin_users`)                                 | pending |
+| 003 | `script_003_categories.sql`                   | `categories` (with subcategories) + RLS                                                   | anon: SELECT · authenticated: SELECT/INSERT/UPDATE/DELETE · service_role | pending |
+| 004 | `script_004_products.sql`                     | `products`, `product_variants`, `product_images`, `bulk_price_tiers` + RLS                | Same pattern for all 4 tables                                            | pending |
+| 005 | `script_005_kits.sql`                         | `kits`, `kit_items`, `kit_images` + RLS                                                   | Same pattern for all 3 tables                                            | pending |
+| 006 | `script_006_site_settings_and_promotions.sql` | `site_settings`, `promotions` + RLS                                                       | Same pattern for both tables                                             | pending |
+| 007 | `script_007_redirects.sql`                    | `redirects` (slug renames → 301, chain collapsing) + RLS                                  | Same pattern                                                             | pending |
+| 008 | `script_008_enquiries.sql`                    | `enquiries` lead log: anon INSERT only, admins read                                       | anon: **INSERT only** · authenticated: all four · service_role           | pending |
+| 009 | `script_009_storage_bucket_and_policies.sql`  | Public `product-images` bucket + admin-only upload/update/delete policies                 | 4 policies named `product-images: admins …`                              | pending |
+| 010 | `script_010_seed_categories.sql`              | Seed 25 categories (aligned with the PDF catalogue)                                       | 25 categories listed                                                     | pending |
+| 011 | `script_011_seed_products_and_kits.sql`       | Seed 24 products (6 categories × 4), 6 variants, 2 kits; prices empty ("Request quote")   | 6 categories × 4 products                                                | pending |
+| 012 | `script_012_seed_admin_users.sql`             | First admin email(s). **Edit the placeholder email before running.**                      | Your admin email listed                                                  | pending |
+
+## Other files
+
+- `_full_schema_snapshot.sql` is a readable snapshot of the whole schema, for reference only. **Do not run it.** It is regenerated whenever a script is added.
+
+## Notes
+
+- **Seeds only insert.** They use `on conflict do nothing`, so re-running them never overwrites rows you have edited.
+- **Rollback:** each script's header has a `-- ROLLBACK:` section.
+- **Testing:** all scripts are tested locally before delivery (in PGlite, with stand-ins for Supabase's `auth` and `storage` schemas). The tests cover:
+  - running everything twice
+  - the out-of-order guard
+  - RLS as anon, as a non-admin and as an admin
+  - storage folder rules
+  - redirect chain collapsing
