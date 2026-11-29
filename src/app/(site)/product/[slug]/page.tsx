@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { TrackViewItem } from "@/components/analytics/analytics";
 import { ProductCard } from "@/components/product/product-card";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { ProductPurchase } from "@/components/product/product-purchase";
@@ -75,6 +76,15 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
 
   return (
     <div className="container-site pt-6 pb-28 sm:pt-8 md:pb-12">
+      <TrackViewItem
+        item={{
+          id: product.id,
+          sku: product.sku,
+          name: product.name,
+          priceSen: product.priceSen,
+          qty: 1,
+        }}
+      />
       <Breadcrumbs
         items={[
           { name: "Home", href: "/" },

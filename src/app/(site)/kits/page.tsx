@@ -134,6 +134,12 @@ export default async function KitsPage() {
                       <WhatsAppButton size="lg" label="Order kit on WhatsApp" message={message} />
                       <AddToCartButton
                         line={{ kind: "kit", id: kit.id, sku: kit.sku }}
+                        trackItem={{
+                          id: kit.id,
+                          sku: kit.sku,
+                          name: kit.name,
+                          priceSen: kit.priceSen,
+                        }}
                         disabled={kit.stock === "out"}
                         className="h-12 px-6"
                       />

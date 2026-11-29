@@ -1,3 +1,5 @@
+import { Analytics } from "@/components/analytics/analytics";
+import { CartToast } from "@/components/cart/cart-toast";
 import { PromoBar } from "./promo-bar";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -18,6 +20,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <SiteFooter />
+      <CartToast />
+      <Analytics />
     </>
   );
 }

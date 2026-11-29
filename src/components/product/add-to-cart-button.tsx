@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { track, type TrackItem } from "@/lib/analytics/client";
 import { useCart, type CartLine } from "@/lib/cart/store";
 
 type Props = {
@@ -8,9 +9,17 @@ type Props = {
   label?: string;
   disabled?: boolean;
   className?: string;
+  /** Name/price for the add_to_cart analytics event. */
+  trackItem?: Omit<TrackItem, "qty">;
 };
 
-export function AddToCartButton({ line, label = "Add to cart", disabled, className = "" }: Props) {
+export function AddToCartButton({
+  line,
+  label = "Add to cart",
+  disabled,
+  className = "",
+  trackItem,
+}: Props) {
   const add = useCart((s) => s.add);
   const [added, setAdded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -23,6 +32,7 @@ export function AddToCartButton({ line, label = "Add to cart", disabled, classNa
       disabled={disabled}
       onClick={() => {
         add({ ...line, qty: line.qty ?? 1 });
+        if (trackItem) track("add_to_cart", { items: [{ ...trackItem, qty: line.qty ?? 1 }] });
         setAdded(true);
         clearTimeout(timer.current);
         timer.current = setTimeout(() => setAdded(false), 2000);

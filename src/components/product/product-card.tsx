@@ -47,6 +47,12 @@ export function ProductCard({ product, preload }: { product: ProductSummary; pre
       ) : (
         <AddToCartButton
           line={{ kind: product.kind, id: product.id, sku: product.sku }}
+          trackItem={{
+            id: product.id,
+            sku: product.sku,
+            name: product.name,
+            priceSen: product.priceSen,
+          }}
           disabled={product.stock === "out"}
           label={product.stock === "out" ? "Out of stock" : "Add to cart"}
           className="relative z-10 mt-3 h-10 text-sm"

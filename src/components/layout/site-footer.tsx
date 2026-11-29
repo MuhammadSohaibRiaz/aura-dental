@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { infoNav, legalNav } from "@/config/navigation";
+import { CookieSettingsLink } from "@/components/analytics/cookie-settings-link";
 import { getCategoryNav } from "@/lib/catalog/nav";
 import { isFilled, siteConfig, whatsappUrl } from "@/config/site";
 import { Logo } from "./logo";
@@ -93,6 +94,7 @@ export async function SiteFooter() {
             {isFilled(legal.registrationNo) ? ` (${legal.registrationNo})` : ""}
           </p>
           {isFilled(legal.mdaLicenceNo) ? <p>MDA licence no. {legal.mdaLicenceNo}</p> : null}
+          <CookieSettingsLink />
           <p>Instruments for dental professionals. Prices in {siteConfig.currency}.</p>
         </div>
       </div>

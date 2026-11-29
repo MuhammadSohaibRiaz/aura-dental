@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { whatsappUrl } from "@/config/site";
+import { track } from "@/lib/analytics/client";
 import { singleProductMessage } from "@/lib/cart/whatsapp";
 import type { BulkTier, StockStatus, Variant } from "@/lib/catalog/types";
 import { formatSen } from "@/lib/utils/money";
@@ -54,6 +55,15 @@ export function ProductPurchase(props: Props) {
   );
   const out = stock === "out";
   const line = { kind: props.kind, id: props.id, sku, variantId: variant?.id, qty };
+  const trackItem = {
+    id: props.id,
+    sku,
+    name: props.name,
+    variant: variant?.label,
+    priceSen: unit,
+  };
+  const onWhatsApp = () =>
+    track("begin_checkout", { items: [{ ...trackItem, qty }], method: "whatsapp_product" });
 
   return (
     <>
@@ -160,6 +170,7 @@ export function ProductPurchase(props: Props) {
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={onWhatsApp}
           className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-whatsapp px-6 font-semibold text-white hover:bg-whatsapp-hover"
         >
           <WhatsAppIcon className="size-5" />
@@ -167,6 +178,7 @@ export function ProductPurchase(props: Props) {
         </a>
         <AddToCartButton
           line={line}
+          trackItem={trackItem}
           disabled={out}
           label={out ? "Out of stock" : "Add to cart"}
           className="h-12 flex-1 px-6"
@@ -186,6 +198,7 @@ export function ProductPurchase(props: Props) {
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={onWhatsApp}
             aria-label="Order on WhatsApp"
             className="inline-flex size-11 items-center justify-center rounded-full bg-whatsapp text-white"
           >
@@ -193,6 +206,7 @@ export function ProductPurchase(props: Props) {
           </a>
           <AddToCartButton
             line={line}
+            trackItem={trackItem}
             disabled={out}
             label={out ? "Out of stock" : "Add to cart"}
             className="h-11 px-4 text-sm"

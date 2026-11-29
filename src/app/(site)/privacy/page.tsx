@@ -96,9 +96,11 @@ export default function PrivacyPage() {
 
         <h2>Cookies</h2>
         <p>
-          Essential browser storage keeps your enquiry cart and cookie choice on your device.
-          Analytics and advertising cookies are only set if you accept them in the cookie banner,
-          and you can change your choice at any time.
+          Essential browser storage keeps your enquiry cart, the order details you type into the
+          cart form and your cookie choice on your own device; they are not sent to us until you
+          send an order. Analytics and advertising cookies are only set if you accept them in the
+          cookie banner, and you can change your choice at any time with the &ldquo;Cookie
+          settings&rdquo; link at the bottom of every page.
         </p>
 
         <h2>Your rights</h2>
