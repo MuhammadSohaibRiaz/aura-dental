@@ -30,7 +30,8 @@ Condensed project rules. The full original brief lives in `docs/brief.md`; read 
 - RLS on every table. anon: `SELECT` published catalogue rows, `INSERT` enquiries only. Writes: authenticated admins in `admin_users` allowlist. Service-role key is server-only, never in the browser.
 - Storage: public bucket `product-images`, path `products/<product-slug>/<filename>.webp`; admin-only uploads. Images → WebP, ≤1600px, EXIF stripped, slugified filenames. No Supabase paid image transforms; `next/image` does resizing.
 - Placeholders: `public/placeholders/<category-slug>.svg` → `public/placeholders/default.svg`. Placeholders never go into feeds or image sitemaps; admin flags "needs photo".
-- Cart: Zustand persisted to localStorage (wrapped in try/catch). Search: client-side fuzzy (Fuse.js), `/search` is noindex.
+- Cart: Zustand persisted to localStorage (wrapped in try/catch); keep it Zod-free (it ships on every page via the header badge). `/cart` embeds a server-built price index; `POST /api/enquiries` re-prices server-side and saves with the anon key; WhatsApp opens in the click (no await before `window.open`). Search: client-side fuzzy (Fuse.js), `/search` is noindex.
+- Performance budget: watch shared client JS (≈170 KB gz per page now). Measure regressions with a same-machine A/B against the previous commit; laptop Lighthouse runs vary ±3 points.
 - Analytics (GA4, Meta Pixel + CAPI hooks, TikTok Pixel) only after consent (PDPA banner); `next/script` `afterInteractive`/`lazyOnload`; must not hurt CWV. Events: `view_item`, `add_to_cart`, `begin_checkout` (= open WhatsApp), `generate_lead`.
 - Hosting: Vercel `sin1` (needs Pro — Hobby is non-commercial) or Node VPS.
 - Blog/guides: MDX in `content/guides/`.

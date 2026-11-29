@@ -5,7 +5,7 @@ Catalogue website for stainless-steel dental, surgical, orthodontic and laborato
 - Rules for contributors and AI sessions: [`CLAUDE.md`](CLAUDE.md)
 - Full brief: [`docs/brief.md`](docs/brief.md) · Architecture & data schema: [`docs/architecture.md`](docs/architecture.md)
 
-> Status: **Phase 3 complete** — all storefront templates built (hub, category, product, kits, deals, search, content and policy pages). Next: Phase 4 enquiry cart & WhatsApp checkout.
+> Status: **Phase 4 complete** — enquiry cart, WhatsApp checkout with lead log, email fallback, PDPA consent and analytics events. Next: Phase 4b admin portal.
 
 ## Stack
 
