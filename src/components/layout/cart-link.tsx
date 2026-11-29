@@ -24,6 +24,9 @@ export function CartLink() {
   return (
     <Link
       href="/cart"
+      // The cart renders from localStorage on arrival; prefetching its code on
+      // every page only competes with the page's own loading.
+      prefetch={false}
       aria-label={label}
       className="relative inline-flex size-11 items-center justify-center rounded-full text-steel-700 hover:bg-steel-100 hover:text-steel-900"
     >

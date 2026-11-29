@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
+import { emptyCustomer, type CustomerDraft } from "./customer-fields";
 
 /**
  * Enquiry cart. Lines hold identifiers + quantity only; names and prices are
@@ -20,7 +21,14 @@ export type CartLine = {
 
 type CartState = {
   lines: CartLine[];
+  /** Order form details, kept on this device only so repeat orders are quick. */
+  customer: CustomerDraft;
+  /** True once localStorage has been read (avoids flashing an empty cart). */
+  hydrated: boolean;
+  /** Bumped on every add; drives the "Added to cart" toast. */
+  lastAddedAt: number;
   add: (line: CartLine) => void;
+  setCustomer: (patch: Partial<CustomerDraft>) => void;
   setQty: (key: string, qty: number) => void;
   remove: (key: string) => void;
   clear: () => void;
@@ -61,18 +69,24 @@ export const useCart = create<CartState>()(
   persist(
     (set) => ({
       lines: [],
+      customer: emptyCustomer,
+      hydrated: false,
+      lastAddedAt: 0,
+      setCustomer: (patch) => set((s) => ({ customer: { ...s.customer, ...patch } })),
       add: (line) =>
         set((s) => {
           const key = lineKey(line);
+          const lastAddedAt = Date.now();
           const existing = s.lines.find((l) => lineKey(l) === key);
           if (existing) {
             return {
+              lastAddedAt,
               lines: s.lines.map((l) =>
                 lineKey(l) === key ? { ...l, qty: clampQty(l.qty + line.qty) } : l,
               ),
             };
           }
-          return { lines: [...s.lines, { ...line, qty: clampQty(line.qty) }] };
+          return { lastAddedAt, lines: [...s.lines, { ...line, qty: clampQty(line.qty) }] };
         }),
       setQty: (key, qty) =>
         set((s) => ({
@@ -83,9 +97,25 @@ export const useCart = create<CartState>()(
     }),
     {
       name: "aura9-cart",
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => safeLocalStorage),
       skipHydration: true,
+      partialize: (s) => ({ lines: s.lines, customer: s.customer }),
+      // v1 stored lines only.
+      migrate: (persisted, version) => {
+        const p = (persisted ?? {}) as Partial<CartState>;
+        return version < 2 ? { lines: p.lines ?? [], customer: emptyCustomer } : p;
+      },
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<CartState>;
+        return {
+          ...current,
+          lines: Array.isArray(p.lines) ? p.lines : current.lines,
+          customer: { ...emptyCustomer, ...(p.customer ?? {}) },
+          hydrated: true,
+        };
+      },
+      onRehydrateStorage: () => () => useCart.setState({ hydrated: true }),
     },
   ),
 );

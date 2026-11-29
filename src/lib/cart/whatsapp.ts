@@ -1,5 +1,6 @@
 import { absoluteUrl, siteConfig } from "@/config/site";
 import { formatSen } from "@/lib/utils/money";
+import type { Customer } from "./customer";
 
 export type MessageLine = {
   name: string;
@@ -28,4 +29,58 @@ export function singleProductMessage(line: MessageLine): string {
   ]
     .filter((s, i, a) => s !== "" || a[i - 1] !== "")
     .join("\n");
+}
+
+/** Full enquiry-cart order: lines, subtotal and customer details. */
+export function cartMessage({
+  lines,
+  subtotalSen,
+  unpriced,
+  customer,
+  reference,
+}: {
+  lines: MessageLine[];
+  subtotalSen: number;
+  unpriced: number;
+  customer: Customer;
+  reference?: string;
+}): string {
+  const total =
+    unpriced === 0
+      ? `Subtotal: ${formatSen(subtotalSen)}`
+      : subtotalSen > 0
+        ? `Subtotal (priced items): ${formatSen(subtotalSen)} + ${unpriced} item${unpriced === 1 ? "" : "s"} on request`
+        : "Prices: please quote";
+  const details = [
+    `Name: ${customer.name}`,
+    customer.clinic ? `Clinic: ${customer.clinic}` : "",
+    `Location: ${customer.city}, ${customer.state}`,
+    `Phone: ${customer.phone}`,
+    customer.email ? `Email: ${customer.email}` : "",
+    customer.notes ? `Notes: ${customer.notes}` : "",
+  ].filter(Boolean);
+
+  return [
+    `Hi ${siteConfig.name}, I'd like to order:`,
+    "",
+    ...lines.map(formatLine),
+    "",
+    total,
+    "Delivery: to be confirmed",
+    "",
+    ...details,
+    reference ? `Ref: ${reference}` : "",
+    "",
+    "Please confirm availability, the total and delivery. Thank you!",
+  ]
+    .filter((s, i, a) => s !== "" || (i > 0 && a[i - 1] !== ""))
+    .join("\n")
+    .trim();
+}
+
+/** mailto: link for the email fallback (null when no email is configured). */
+export function mailtoUrl(subject: string, body: string): string | null {
+  const to = siteConfig.contact.email.trim();
+  if (!to || to.startsWith("TODO")) return null;
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
