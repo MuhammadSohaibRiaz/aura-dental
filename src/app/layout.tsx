@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { promoBarHeadScript } from "@/components/layout/promo-bar";
 import { isFilled, siteConfig } from "@/config/site";
+import { getSiteSettings } from "@/lib/catalog/queries";
 import "./globals.css";
 
 // Two families max (brief §5.1): Inter for body, Plus Jakarta Sans for headings.
@@ -38,13 +40,19 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { promoBar } = await getSiteSettings();
   return (
     <html
       lang={siteConfig.locale}
       data-accent={siteConfig.theme.accent}
       className={`${body.variable} ${heading.variable}`}
     >
+      {promoBar ? (
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: promoBarHeadScript(promoBar.id) }} />
+        </head>
+      ) : null}
       <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   );

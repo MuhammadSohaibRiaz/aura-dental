@@ -1,16 +1,7 @@
-"use client";
-
-import { useWhatsAppUrl } from "@/components/whatsapp/whatsapp-context";
+import { whatsappUrl } from "@/config/site";
+import { getSiteSettings } from "@/lib/catalog/queries";
 import { WhatsAppIcon } from "./icons";
-
-type Props = {
-  message?: string;
-  label?: string;
-  size?: "sm" | "md" | "lg";
-  /** Show only the icon (label becomes the accessible name). */
-  iconOnly?: boolean;
-  className?: string;
-};
+import type { WhatsAppButtonProps } from "./whatsapp-button-client";
 
 const sizes = {
   sm: "h-9 px-3 text-sm gap-1.5",
@@ -18,17 +9,21 @@ const sizes = {
   lg: "h-12 px-6 text-base gap-2",
 };
 
-export function WhatsAppButton({
+/**
+ * Server-rendered WhatsApp link (no client JS). Uses the effective number from
+ * the cached site settings. Inside Client Components use WhatsAppButtonClient.
+ */
+export async function WhatsAppButton({
   message,
   label = "WhatsApp us",
   size = "md",
   iconOnly = false,
   className = "",
-}: Props) {
-  const waUrl = useWhatsAppUrl();
+}: WhatsAppButtonProps) {
+  const { whatsappNumber } = await getSiteSettings();
   return (
     <a
-      href={waUrl(message)}
+      href={whatsappUrl(message, whatsappNumber)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={iconOnly ? label : undefined}

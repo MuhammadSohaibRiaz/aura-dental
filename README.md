@@ -5,7 +5,7 @@ Catalogue website for stainless-steel dental, surgical, orthodontic and laborato
 - Rules for contributors and AI sessions: [`CLAUDE.md`](CLAUDE.md)
 - Full brief: [`docs/brief.md`](docs/brief.md) · Architecture & data schema: [`docs/architecture.md`](docs/architecture.md)
 
-> Status: **Phase 4 complete** — enquiry cart, WhatsApp checkout with lead log, email fallback, PDPA consent and analytics events. Next: Phase 4b admin portal.
+> Status: **Phase 4b complete** — admin portal at `/admin` (products, photos, prices & stock, categories, kits, enquiries + CSV, promotions, redirects, settings). Next: Phase 5 SEO layer.
 
 ## Stack
 
@@ -39,7 +39,7 @@ To change the promo bar message, edit `promoBar` and **change its `id`** so visi
 
 ## Adding or editing a product
 
-_Phase 4b: via the admin portal at `/admin`._ Until then, products come from the seed scripts and the PDF import below.
+Use the admin portal at `/admin` — see [docs/admin-guide.md](docs/admin-guide.md). Every save updates the live site immediately.
 
 ## Importing the PDF catalogue
 

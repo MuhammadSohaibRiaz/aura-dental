@@ -4,7 +4,7 @@ import Fuse from "fuse.js";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { ProductCard } from "@/components/product/product-card";
-import { WhatsAppButton } from "@/components/ui/whatsapp-button";
+import { WhatsAppButtonClient as WhatsAppButton } from "@/components/ui/whatsapp-button-client";
 import type { ProductSummary } from "@/lib/catalog/types";
 
 export type SearchDoc = ProductSummary & { categoryName: string };

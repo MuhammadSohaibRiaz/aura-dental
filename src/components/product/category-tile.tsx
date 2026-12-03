@@ -18,6 +18,7 @@ export function CategoryTile({
   return (
     <Link
       href={href}
+      prefetch={false}
       className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-steel-200 bg-white shadow-[var(--shadow-card)] transition-colors hover:border-accent-600"
     >
       <Image
