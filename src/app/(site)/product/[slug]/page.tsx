@@ -16,6 +16,7 @@ import {
   getProductsInCategory,
 } from "@/lib/catalog/queries";
 import { kitHref, productHref, toSummary } from "@/lib/catalog/summary";
+import { redirectIfMoved } from "@/lib/catalog/redirects";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { formatSen } from "@/lib/utils/money";
 
@@ -51,7 +52,10 @@ export async function generateMetadata(props: PageProps<"/product/[slug]">): Pro
 export default async function ProductPage(props: PageProps<"/product/[slug]">) {
   const { slug } = await props.params;
   const product = await getProductBySlug(slug);
-  if (!product) notFound();
+  if (!product) {
+    await redirectIfMoved(`/product/${slug}`);
+    notFound();
+  }
 
   const [category, kits, related, sameCategory] = await Promise.all([
     getCategoryBySlug(product.categorySlug),

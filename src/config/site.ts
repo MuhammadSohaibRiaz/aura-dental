@@ -126,9 +126,15 @@ export function isFilled(value: string | undefined | null): value is string {
   return !!value && value.trim() !== "" && !value.trim().startsWith("TODO");
 }
 
-/** Build a wa.me link. Without a configured number WhatsApp asks the user to pick a chat. */
-export function whatsappUrl(text?: string): string {
-  const number = siteConfig.contact.whatsappNumber.replace(/\D/g, "");
+/**
+ * Build a wa.me link. Pass the effective number (admin override) where known;
+ * defaults to the number above. Without any number WhatsApp asks the user to pick a chat.
+ */
+export function whatsappUrl(
+  text?: string,
+  rawNumber: string = siteConfig.contact.whatsappNumber,
+): string {
+  const number = rawNumber.replace(/\D/g, "");
   const base = `https://wa.me/${number}`;
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }

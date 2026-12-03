@@ -4,6 +4,7 @@ import { CategoryView, fallbackIntro } from "@/components/product/category-view"
 import { getCatalog, getCategoryBySlug, getProductsInCategory } from "@/lib/catalog/queries";
 import { toSummary } from "@/lib/catalog/summary";
 import type { Category } from "@/lib/catalog/types";
+import { redirectIfMoved } from "@/lib/catalog/redirects";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 async function resolve(categorySlug: string, subSlug: string) {
@@ -46,7 +47,10 @@ export async function generateMetadata(
 export default async function SubcategoryPage(props: PageProps<"/instruments/[category]/[sub]">) {
   const { category, sub } = await props.params;
   const found = await resolve(category, sub);
-  if (!found) notFound();
+  if (!found) {
+    await redirectIfMoved(`/instruments/${category}/${sub}`);
+    notFound();
+  }
   const products = await getProductsInCategory(sub);
 
   return (

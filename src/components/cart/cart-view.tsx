@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { StockBadge } from "@/components/product/stock-badge";
 import { WhatsAppIcon } from "@/components/ui/icons";
-import { siteConfig, whatsappUrl } from "@/config/site";
+import { useWhatsAppUrl } from "@/components/whatsapp/whatsapp-context";
+import { siteConfig } from "@/config/site";
 import { getAttribution, getConsent, track, type TrackItem } from "@/lib/analytics/client";
 import {
   customerSchema,
@@ -48,6 +49,7 @@ const toTrackItem = (r: ResolvedLine): TrackItem => ({
 
 export function CartView({ index }: { index: CartIndex }) {
   const id = useId();
+  const whatsappUrl = useWhatsAppUrl();
   const { lines, customer, hydrated, setQty, remove, clear, setCustomer } = useCart();
   const totals = useMemo(() => resolveCart(index, lines), [index, lines]);
   const [errors, setErrors] = useState<Errors>({});

@@ -8,6 +8,7 @@ import {
   getTopCategories,
 } from "@/lib/catalog/queries";
 import { toSummary } from "@/lib/catalog/summary";
+import { redirectIfMoved } from "@/lib/catalog/redirects";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 /** Next 16 + Cache Components requires at least one param; "_" renders the 404. */
@@ -38,7 +39,10 @@ export async function generateMetadata(
 export default async function CategoryPage(props: PageProps<"/instruments/[category]">) {
   const { category: slug } = await props.params;
   const category = await getCategoryBySlug(slug);
-  if (!category || category.parentId) notFound();
+  if (!category || category.parentId) {
+    await redirectIfMoved(`/instruments/${slug}`);
+    notFound();
+  }
 
   const [products, subs, top] = await Promise.all([
     getProductsInCategory(slug),

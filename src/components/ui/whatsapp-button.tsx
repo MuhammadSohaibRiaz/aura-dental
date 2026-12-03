@@ -1,4 +1,6 @@
-import { whatsappUrl } from "@/config/site";
+"use client";
+
+import { useWhatsAppUrl } from "@/components/whatsapp/whatsapp-context";
 import { WhatsAppIcon } from "./icons";
 
 type Props = {
@@ -23,9 +25,10 @@ export function WhatsAppButton({
   iconOnly = false,
   className = "",
 }: Props) {
+  const waUrl = useWhatsAppUrl();
   return (
     <a
-      href={whatsappUrl(message)}
+      href={waUrl(message)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={iconOnly ? label : undefined}

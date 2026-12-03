@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { PageHeader, Prose } from "@/components/ui/prose";
 import { isFilled, siteConfig } from "@/config/site";
+import { getSiteSettings } from "@/lib/catalog/queries";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -16,8 +17,9 @@ export const metadata: Metadata = pageMetadata({
 // version the PDPA requires before launch.
 const LAST_UPDATED = "27 November 2026";
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
   const { legal, contact } = siteConfig;
+  const { whatsappDisplay } = await getSiteSettings();
   const who = isFilled(legal.entityName)
     ? `${legal.entityName}${isFilled(legal.registrationNo) ? ` (${legal.registrationNo})` : ""}, trading as ${siteConfig.name}`
     : siteConfig.name;
@@ -118,7 +120,7 @@ export default function PrivacyPage() {
         <h2>Contact us about your data</h2>
         <p>
           Send requests or questions about this notice to us on WhatsApp
-          {isFilled(contact.phoneDisplay) ? ` (${contact.phoneDisplay})` : ""}
+          {isFilled(whatsappDisplay) ? ` (${whatsappDisplay})` : ""}
           {isFilled(contact.email) ? (
             <>
               {" "}

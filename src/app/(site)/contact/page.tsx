@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { PageHeader } from "@/components/ui/prose";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { isFilled, siteConfig } from "@/config/site";
+import { getSiteSettings } from "@/lib/catalog/queries";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -13,8 +14,9 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
 });
 
-export default function ContactPage() {
+export default async function ContactPage() {
   const { contact } = siteConfig;
+  const { whatsappNumber, whatsappDisplay } = await getSiteSettings();
   const address = [
     contact.address.street,
     [contact.address.postcode, contact.address.city].filter(isFilled).join(" "),
@@ -45,9 +47,9 @@ export default function ContactPage() {
           <h2 id="wa" className="text-lg font-semibold">
             WhatsApp &amp; phone
           </h2>
-          {isFilled(contact.phoneDisplay) ? (
+          {isFilled(whatsappDisplay) ? (
             <p className="mt-2 text-2xl font-bold tracking-tight text-steel-900">
-              {contact.phoneDisplay}
+              {whatsappDisplay}
             </p>
           ) : null}
           <p className="mt-1 text-steel-600">Message or call us.</p>
@@ -57,9 +59,9 @@ export default function ContactPage() {
               label="Chat on WhatsApp"
               message={`Hi ${siteConfig.name}, I have a question:`}
             />
-            {isFilled(contact.whatsappNumber) ? (
+            {isFilled(whatsappNumber) ? (
               <a
-                href={`tel:+${contact.whatsappNumber}`}
+                href={`tel:+${whatsappNumber}`}
                 className="inline-flex h-12 items-center rounded-full border border-steel-300 px-6 font-semibold text-steel-800 hover:border-accent-700"
               >
                 Call

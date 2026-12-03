@@ -126,9 +126,14 @@ export type Catalog = {
   source: "supabase" | "fallback";
 };
 
+export type PromoBarData = { id: string; message: string; href?: string; linkLabel?: string };
+
 export type SiteSettings = {
-  whatsappNumberOverride: string | null;
-  promoBar: { id: string; message: string; href?: string; linkLabel?: string } | null;
+  /** E.164 digits without "+": admin override or site.ts. */
+  whatsappNumber: string;
+  whatsappDisplay: string;
+  /** Active promotion, else the site.ts promo bar (unless switched off), else none. */
+  promoBar: PromoBarData | null;
 };
 
 /** Light card data for grids, search and client components. */

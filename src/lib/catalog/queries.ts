@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { fallbackCategories } from "@/config/navigation";
+import { siteConfig } from "@/config/site";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { getPublicClient } from "@/lib/supabase/public-client";
 import type { RedirectRow } from "@/lib/supabase/types";
@@ -171,34 +172,60 @@ export async function getCategoryProductCounts(): Promise<Map<string, number>> {
 // Settings & redirects (separate tags: they change independently)
 // ---------------------------------------------------------------------------
 
+/**
+ * Effective site settings: admin overrides from Supabase on top of
+ * src/config/site.ts. cacheLife("hours") so promotion start/end dates take
+ * effect within the hour even without an admin save.
+ */
 export async function getSiteSettings(): Promise<SiteSettings> {
   "use cache";
-  cacheLife("max");
+  cacheLife("hours");
   cacheTag(CACHE_TAGS.settings);
 
-  const empty: SiteSettings = { whatsappNumberOverride: null, promoBar: null };
-  if (!isSupabaseConfigured) return empty;
+  const cfg = siteConfig;
+  const defaults: SiteSettings = {
+    whatsappNumber: cfg.contact.whatsappNumber,
+    whatsappDisplay: cfg.contact.phoneDisplay,
+    promoBar: cfg.promoBar.enabled && cfg.promoBar.message ? { ...cfg.promoBar } : null,
+  };
+  if (!isSupabaseConfigured) return defaults;
 
-  const { data, error } = await getPublicClient().from("site_settings").select("key, value");
+  const db = getPublicClient();
+  const [{ data: settings, error }, { data: promos, error: pErr }] = await Promise.all([
+    db.from("site_settings").select("key, value"),
+    db
+      .from("promotions")
+      .select("id, message, href, link_label, starts_at, ends_at, updated_at")
+      .eq("is_active", true)
+      .order("updated_at", { ascending: false }),
+  ]);
   if (error) throw new Error(`Supabase query failed: ${error.message}`);
-  const get = (key: string) => data?.find((r) => r.key === key)?.value ?? null;
+  if (pErr) throw new Error(`Supabase query failed: ${pErr.message}`);
+  const get = (key: string) => settings?.find((r) => r.key === key)?.value ?? null;
 
   const wa = get("whatsapp_number");
-  const promo = get("promo_bar");
+  const override = typeof wa === "string" ? wa.replace(/D/g, "") : "";
+
+  const now = Date.now();
+  const live = (promos ?? []).find(
+    (p) =>
+      (!p.starts_at || Date.parse(p.starts_at) <= now) &&
+      (!p.ends_at || Date.parse(p.ends_at) > now),
+  );
+  const defaultPromoOn = get("default_promo_enabled") !== false;
+
   return {
-    whatsappNumberOverride: typeof wa === "string" && wa.trim() ? wa.replace(/\D/g, "") : null,
-    promoBar:
-      promo &&
-      typeof promo === "object" &&
-      !Array.isArray(promo) &&
-      typeof promo.id === "string" &&
-      typeof promo.message === "string"
-        ? {
-            id: promo.id,
-            message: promo.message,
-            href: typeof promo.href === "string" ? promo.href : undefined,
-            linkLabel: typeof promo.linkLabel === "string" ? promo.linkLabel : undefined,
-          }
+    whatsappNumber: override.length >= 9 ? override : defaults.whatsappNumber,
+    whatsappDisplay: override.length >= 9 ? `+${override}` : defaults.whatsappDisplay,
+    promoBar: live
+      ? {
+          id: `promo-${live.id}-${Date.parse(live.updated_at)}`,
+          message: live.message,
+          href: live.href ?? undefined,
+          linkLabel: live.link_label ?? undefined,
+        }
+      : defaultPromoOn
+        ? defaults.promoBar
         : null,
   };
 }

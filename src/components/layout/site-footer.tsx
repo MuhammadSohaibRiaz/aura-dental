@@ -12,7 +12,13 @@ async function CopyrightYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
-export async function SiteFooter() {
+export async function SiteFooter({
+  whatsappNumber,
+  whatsappDisplay,
+}: {
+  whatsappNumber: string;
+  whatsappDisplay: string;
+}) {
   const categories = await getCategoryNav();
   const { contact, legal } = siteConfig;
   const address = [
@@ -32,12 +38,12 @@ export async function SiteFooter() {
           <ul className="mt-4 space-y-1.5">
             <li>
               <a
-                href={whatsappUrl()}
+                href={whatsappUrl(undefined, whatsappNumber)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-accent-700 hover:underline"
               >
-                WhatsApp{isFilled(contact.phoneDisplay) ? `: ${contact.phoneDisplay}` : ""}
+                WhatsApp{isFilled(whatsappDisplay) ? `: ${whatsappDisplay}` : ""}
               </a>
             </li>
             {isFilled(contact.email) ? (

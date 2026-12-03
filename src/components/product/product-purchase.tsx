@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { whatsappUrl } from "@/config/site";
+import { useWhatsAppUrl } from "@/components/whatsapp/whatsapp-context";
 import { track } from "@/lib/analytics/client";
 import { singleProductMessage } from "@/lib/cart/whatsapp";
 import type { BulkTier, StockStatus, Variant } from "@/lib/catalog/types";
@@ -30,6 +30,7 @@ type Props = {
  */
 export function ProductPurchase(props: Props) {
   const id = useId();
+  const whatsappUrl = useWhatsAppUrl();
   const [variantId, setVariantId] = useState<string | null>(props.variants[0]?.id ?? null);
   const [qty, setQty] = useState(1);
 

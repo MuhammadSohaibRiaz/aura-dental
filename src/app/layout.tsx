@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
-import { promoBarHeadScript } from "@/components/layout/promo-bar";
 import { isFilled, siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -46,9 +45,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-accent={siteConfig.theme.accent}
       className={`${body.variable} ${heading.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: promoBarHeadScript() }} />
-      </head>
       <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   );
