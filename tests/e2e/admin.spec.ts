@@ -55,7 +55,14 @@ test.describe("admin edit updates the live site", () => {
     await page.getByLabel("Email").fill(email!);
     await page.getByLabel("Password").fill(password!);
     await page.getByRole("button", { name: "Sign in" }).click();
-    await expect(page).toHaveURL(/\/admin$/);
+    // Fail fast with a clear reason if the account is not on the allowlist.
+    const notAllowed = page.getByText("This account is not on the admin list");
+    const dashboard = page.getByRole("heading", { level: 1, name: "Dashboard" });
+    await expect(notAllowed.or(dashboard)).toBeVisible({ timeout: 20_000 });
+    expect(
+      await notAllowed.isVisible(),
+      `${email} is not in admin_users: run scripts/sql/script_013 with this email`,
+    ).toBe(false);
 
     // Create (published).
     await page.goto("/admin/products/new");
