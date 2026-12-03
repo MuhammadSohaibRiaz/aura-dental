@@ -5,7 +5,7 @@ Catalogue website for stainless-steel dental, surgical, orthodontic and laborato
 - Rules for contributors and AI sessions: [`CLAUDE.md`](CLAUDE.md)
 - Full brief: [`docs/brief.md`](docs/brief.md) · Architecture & data schema: [`docs/architecture.md`](docs/architecture.md)
 
-> Status: **Phase 4b complete** — admin portal at `/admin` (products, photos, prices & stock, categories, kits, enquiries + CSV, promotions, redirects, settings). Next: Phase 5 SEO layer.
+> Status: **Phase 5 complete** — SEO layer: JSON-LD on every template, per-page OG images, split sitemaps, feeds, host-level noindex, `npm run seo:check`. Next: Phase 6 content & guides.
 
 ## Stack
 
@@ -76,4 +76,15 @@ The admin portal does this automatically on every save (Phase 4b).
 
 ## Search engines, sitemaps and feeds
 
-_Phase 5/8._ Submit `https://<domain>/sitemap.xml` in Google Search Console and Bing Webmaster Tools; add `/feeds/google-merchant.xml` in Merchant Center and `/feeds/meta-catalog.csv` in Meta Commerce Manager / TikTok catalogue.
+| URL                          | What it is                                                                                                                                                                                                                  |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/sitemap.xml`               | Sitemap index → `/sitemaps/pages.xml`, `/sitemaps/categories.xml`, `/sitemaps/products.xml` (with `lastmod` and image entries for real photos only). Submit this one URL in Google Search Console and Bing Webmaster Tools. |
+| `/robots.txt`                | Blocks `/admin`, `/api/`, `/cart`, `/search`, query-string duplicates.                                                                                                                                                      |
+| `/feeds/google-merchant.xml` | Google Merchant Center feed (RSS 2.0). Merchant Center → Products → Feeds → add a scheduled fetch of this URL.                                                                                                              |
+| `/feeds/meta-catalog.csv`    | Meta Commerce Manager / TikTok catalogue feed (scheduled data feed URL).                                                                                                                                                    |
+
+Feeds include only items with a **price and a real photo** (Merchant requirements); the XML feed states how many were left out. Shipping and returns go in Merchant Center account settings until they are confirmed in `site.ts`.
+
+**Other hosts:** any host other than `NEXT_PUBLIC_SITE_URL` (Vercel previews, the `vercel.app` address once the real domain is set) sends `X-Robots-Tag: noindex`, and `www.` redirects to the canonical domain. Changing the domain = update `NEXT_PUBLIC_SITE_URL` on Vercel and redeploy.
+
+**Checks:** `npm run build && npm run seo:check` validates JSON-LD, titles, descriptions, canonicals and H1s on every prerendered page and writes `docs/seo-report.md`.

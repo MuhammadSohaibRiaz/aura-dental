@@ -44,6 +44,12 @@ test.describe("admin edit updates the live site", () => {
 
   test("create → publish → rename (301) → delete", async ({ page, browserName }, info) => {
     test.skip(!email || !password, "Set ADMIN_TEST_EMAIL and ADMIN_TEST_PASSWORD to run");
+    // Only against a deployed site the owner points it at (PLAYWRIGHT_BASE_URL):
+    // local runs and CI never sign in with the real admin account.
+    test.skip(
+      !process.env.PLAYWRIGHT_BASE_URL,
+      "Runs only against the live site (PLAYWRIGHT_BASE_URL)",
+    );
     test.skip(info.project.name !== "desktop" || browserName !== "chromium", "Runs once");
     test.setTimeout(120_000);
 

@@ -15,7 +15,8 @@
     "check": "npm run lint && npm run typecheck && npm run format:check",
     "catalogue:extract": "tsx scripts/import-catalogue.ts",
     "catalogue:push": "tsx scripts/push-import-draft.ts",
-    "placeholders": "node scripts/generate-placeholders.mjs"
+    "placeholders": "node scripts/generate-placeholders.mjs",
+    "seo:check": "tsx scripts/validate-schema.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
