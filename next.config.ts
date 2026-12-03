@@ -1,4 +1,12 @@
 import type { NextConfig } from "next";
+import staticRedirects from "./src/config/redirects.json";
+
+/** Canonical origin (NEXT_PUBLIC_SITE_URL); other hosts are kept out of search engines. */
+const canonical = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://aura9.my");
+const canonicalHost = canonical.host;
+const isLocal = /^(localhost|127.0.0.1)(:|$)/.test(canonicalHost);
+/** Host matchers in next.config are regular expressions: escape the dots. */
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
  * Supabase Storage host for product photos. Falls back to any *.supabase.co
@@ -54,7 +62,41 @@ const nextConfig: NextConfig = {
         source: "/admin/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
+      // Preview deployments and the vercel.app address (once the real domain
+      // is the canonical one) must not compete with the canonical site.
+      // Skipped for local builds (canonical localhost), e.g. tests and CI.
+      ...(isLocal
+        ? []
+        : [
+            {
+              source: "/:path*",
+              missing: [{ type: "host" as const, value: escapeRe(canonicalHost) }],
+              headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+            },
+          ]),
     ];
+  },
+  async redirects() {
+    const rules = [
+      // Fixed 301s kept in the repo (renames handled in the admin live in Supabase).
+      ...(staticRedirects as { source: string; destination: string }[]).map((r) => ({
+        ...r,
+        permanent: true,
+      })),
+    ];
+    // www → apex (or apex → www), no chains: straight to the canonical origin.
+    const other = canonicalHost.startsWith("www.")
+      ? canonicalHost.slice(4)
+      : `www.${canonicalHost}`;
+    if (!canonicalHost.endsWith("vercel.app") && !isLocal) {
+      rules.push({
+        source: "/:path*",
+        has: [{ type: "host", value: escapeRe(other) }],
+        destination: `${canonical.origin}/:path*`,
+        permanent: true,
+      } as never);
+    }
+    return rules;
   },
 };
 

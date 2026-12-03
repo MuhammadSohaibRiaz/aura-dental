@@ -111,6 +111,14 @@ export const siteConfig = {
     returnConditions: [] as string[],
   },
 
+  feeds: {
+    /**
+     * Google product taxonomy for the Merchant / Meta feeds.
+     * TODO(owner): confirm in Merchant Center (Products → category suggestions).
+     */
+    googleProductCategory: "Business & Industrial > Medical > Medical Instruments",
+  },
+
   analytics: {
     ga4Id: process.env.NEXT_PUBLIC_GA4_ID ?? "",
     metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "",
