@@ -7,6 +7,8 @@ import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { isFilled, siteConfig } from "@/config/site";
 import { getCatalog, getCategoryProductCounts, getDeals } from "@/lib/catalog/queries";
 import { kitHref, kitToSummary, toSummary } from "@/lib/catalog/summary";
+import { JsonLd } from "@/components/seo/json-ld";
+import { websiteLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -85,6 +87,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={websiteLd()} />
       <section className="border-b border-steel-100 bg-gradient-to-b from-steel-50 to-white">
         <div className="container-site py-12 sm:py-20 lg:py-24">
           <p className="text-sm font-semibold tracking-wide text-accent-700 uppercase">

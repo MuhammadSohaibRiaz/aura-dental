@@ -23,6 +23,20 @@ export function pageTitle(thing: string): string {
   return `${clip(thing, MAX_TITLE - siteConfig.name.length - 3)} | ${siteConfig.name}`;
 }
 
+/**
+ * Joins sentences, adding optional extras only while the result stays within
+ * 160 characters, so automatic descriptions land in the 140–160 range.
+ */
+export function fitDescription(base: string, extras: string[]): string {
+  let out = base.replace(/\s+/g, " ").trim();
+  for (const e of extras) {
+    if (out.length >= 140) break;
+    const next = `${out} ${e}`;
+    if (next.length <= MAX_DESCRIPTION) out = next;
+  }
+  return out;
+}
+
 export function pageDescription(text: string): string {
   return clip(text, MAX_DESCRIPTION);
 }

@@ -17,7 +17,9 @@ import {
 } from "@/lib/catalog/queries";
 import { kitHref, productHref, toSummary } from "@/lib/catalog/summary";
 import { redirectIfMoved } from "@/lib/catalog/redirects";
-import { pageMetadata } from "@/lib/seo/metadata";
+import { JsonLd } from "@/components/seo/json-ld";
+import { faqLd, productLd } from "@/lib/seo/jsonld";
+import { fitDescription, pageMetadata } from "@/lib/seo/metadata";
 import { formatSen } from "@/lib/utils/money";
 
 /** Prerender every published product; at least one param is required ("_" renders the 404). */
@@ -36,7 +38,19 @@ export async function generateMetadata(props: PageProps<"/product/[slug]">): Pro
     absoluteTitle: p.metaTitle ?? undefined,
     description:
       p.metaDescription ??
-      `${p.shortDescription ?? p.name}${price} Stock in Malaysia; order on WhatsApp for delivery across Malaysia.`,
+      fitDescription(
+        `${p.shortDescription ?? p.name}${price} Stock in Malaysia; order on WhatsApp.`,
+        [
+          "Delivery across Malaysia.",
+          `${p.brandMark}-marked stainless steel.`,
+          p.pattern ? `Pattern: ${p.pattern}.` : "",
+          `Catalogue code ${p.sku}.`,
+          "Clinic and bulk pricing on request.",
+          "Bulk orders welcome.",
+          `${p.brandMark} mark.`,
+          "Made in Sialkot.",
+        ].filter(Boolean),
+      ),
     path: productHref(p.slug),
     image: p.primaryImage.isPlaceholder
       ? undefined
@@ -80,6 +94,9 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
 
   return (
     <div className="container-site pt-6 pb-28 sm:pt-8 md:pb-12">
+      <JsonLd
+        data={[productLd(product, category, productHref(product.slug)), faqLd(product.faqs)]}
+      />
       <TrackViewItem
         item={{
           id: product.id,

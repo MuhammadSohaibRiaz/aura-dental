@@ -11,6 +11,8 @@ import { siteConfig } from "@/config/site";
 import { formatLine } from "@/lib/cart/whatsapp";
 import { getCatalog } from "@/lib/catalog/queries";
 import { productHref } from "@/lib/catalog/summary";
+import { JsonLd } from "@/components/seo/json-ld";
+import { itemListLd, kitLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { formatSen } from "@/lib/utils/money";
 
@@ -27,6 +29,17 @@ export default async function KitsPage() {
 
   return (
     <div className="container-site py-8 sm:py-10">
+      <JsonLd
+        data={[
+          kits.length
+            ? itemListLd(
+                "Sets & kits",
+                kits.map((k) => ({ name: k.name, href: `/kits#${k.slug}` })),
+              )
+            : null,
+          ...kits.map((k) => kitLd(k, `/kits#${k.slug}`)),
+        ]}
+      />
       <PageHeader
         title="Sets & kits"
         intro={

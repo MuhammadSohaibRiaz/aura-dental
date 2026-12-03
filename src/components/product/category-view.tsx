@@ -4,6 +4,8 @@ import { PageHeader } from "@/components/ui/prose";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { siteConfig } from "@/config/site";
 import type { Category, ProductSummary } from "@/lib/catalog/types";
+import { JsonLd } from "@/components/seo/json-ld";
+import { faqLd, itemListLd } from "@/lib/seo/jsonld";
 import { CategoryBrowser } from "./category-browser";
 
 function Paragraphs({ text }: { text: string }) {
@@ -44,6 +46,17 @@ export function CategoryView({
 }) {
   return (
     <div className="container-site py-8 sm:py-10">
+      <JsonLd
+        data={[
+          products.length
+            ? itemListLd(
+                category.name,
+                products.map((p) => ({ name: p.name, href: p.href })),
+              )
+            : null,
+          faqLd(category.faqs),
+        ]}
+      />
       <PageHeader
         title={category.name}
         intro={
