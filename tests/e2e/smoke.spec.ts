@@ -61,3 +61,14 @@ test("robots.txt disallows cart, search and admin", async ({ request }) => {
   const body = await (await request.get("/robots.txt")).text();
   for (const path of ["/cart", "/search", "/admin"]) expect(body).toContain(`Disallow: ${path}`);
 });
+
+test("hero offers the PDF catalogue download", async ({ page, request }) => {
+  await page.goto("/");
+  const link = page.locator("main").getByRole("link", { name: /Download catalogue/ });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute("download", "");
+  const href = (await link.getAttribute("href")) ?? "";
+  const res = await request.head(href);
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("application/pdf");
+});

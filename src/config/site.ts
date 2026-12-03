@@ -84,11 +84,11 @@ export const siteConfig = {
 
   /**
    * Downloadable PDF catalogue, e.g. "/catalogue/aura9-catalogue-2026.pdf" in /public.
-   * TODO(owner): supply an up-to-date PDF (the current one lists old numbers).
+   * Updated catalogue supplied by the owner (Dec 2026). Replace the file to update it.
    */
-  catalogueFile: "",
+  catalogueFile: "/downloads/Aura9-Malaysia-Catalogue.pdf",
   /** Shown as "PDF, 12 MB" next to the download link. */
-  catalogueFileSize: "",
+  catalogueFileSize: "PDF, 15 MB",
 
   /**
    * Shipping & returns facts. Every empty value is hidden on the site and the

@@ -112,6 +112,33 @@ export default async function HomePage() {
               label="Order on WhatsApp"
               message={`Hi ${siteConfig.name}, I'd like to ask about your dental instruments.`}
             />
+            {isFilled(siteConfig.catalogueFile) ? (
+              <a
+                href={siteConfig.catalogueFile}
+                download
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-steel-300 bg-white px-6 font-semibold text-steel-800 hover:border-accent-700 hover:text-accent-800"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  <path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" />
+                </svg>
+                Download catalogue
+                {isFilled(siteConfig.catalogueFileSize) ? (
+                  <span className="text-sm font-normal text-steel-500">
+                    ({siteConfig.catalogueFileSize})
+                  </span>
+                ) : null}
+              </a>
+            ) : null}
           </div>
         </div>
       </section>
