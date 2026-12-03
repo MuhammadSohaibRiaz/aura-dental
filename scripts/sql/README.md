@@ -44,7 +44,7 @@ Every database change is a numbered SQL script in this folder, run **by hand, in
 | 010 | `script_010_seed_categories.sql`              | Seed 25 categories (aligned with the PDF catalogue)                                       | 25 categories listed                                                     | applied |
 | 011 | `script_011_seed_products_and_kits.sql`       | Seed 24 products (6 categories × 4), 6 variants, 2 kits; prices empty ("Request quote")   | 6 categories × 4 products                                                | applied |
 | 012 | `script_012_seed_admin_users.sql`             | First admin email(s). **Edit the placeholder email before running.**                      | Your admin email listed                                                  | applied |
-| 013 | `script_013_seed_admin_users_2.sql`           | Additional admin email(s). **Edit the placeholder email before running.**                 | Your admin emails listed                                                 | pending |
+| 013 | `script_013_seed_admin_users_2.sql`           | Additional admin email(s). **Edit the placeholder email before running.**                 | Your admin emails listed                                                 | applied |
 
 ## Other files
 
