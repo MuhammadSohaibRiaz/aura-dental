@@ -10,7 +10,7 @@ export const mainNav: NavLink[] = [
   { label: "Sets & Kits", href: "/kits" },
   { label: "Deals", href: "/deals" },
   { label: "Wholesale", href: "/wholesale" },
-  // Guides link returns in Phase 6 once articles exist (no thin pages).
+  { label: "Guides", href: "/guides" },
 ];
 
 export const infoNav: NavLink[] = [
@@ -19,6 +19,7 @@ export const infoNav: NavLink[] = [
   { label: "Clinic & bulk orders", href: "/wholesale" },
   { label: "Shipping & returns", href: "/shipping-returns" },
   { label: "PDF catalogue", href: "/catalogue" },
+  { label: "Buying guides", href: "/guides" },
 ];
 
 export const legalNav: NavLink[] = [

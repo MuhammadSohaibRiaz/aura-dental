@@ -36,7 +36,8 @@ Condensed project rules. The full original brief lives in `docs/brief.md`; read 
 - SEO layer: JSON-LD builders in `src/lib/seo/jsonld.ts` rendered via `<JsonLd>` (escapes `<`); Breadcrumbs emit BreadcrumbList; Organization in SiteChrome. Offers only with real prices; no image/shipping/return markup until real data exists. OG images: `src/lib/seo/og.tsx` + `opengraph-image.tsx` files. Sitemaps are route handlers under `src/app/sitemap.xml` and `src/app/sitemaps/*`; feeds under `src/app/feeds/*` (price + real photo required). Run `npm run seo:check` after every build that touches pages.
 - Analytics (GA4, Meta Pixel + CAPI hooks, TikTok Pixel) only after consent (PDPA banner); `next/script` `afterInteractive`/`lazyOnload`; must not hurt CWV. Events: `view_item`, `add_to_cart`, `begin_checkout` (= open WhatsApp), `generate_lead`.
 - Hosting: Vercel `sin1` (needs Pro — Hobby is non-commercial) or Node VPS.
-- Blog/guides: MDX in `content/guides/`.
+- Guides: MDX in `content/guides/<slug>.mdx` + metadata/loader in `src/lib/guides/registry.ts` (drives hub, sitemap, Article JSON-LD, related-guide boxes). Outlines in `docs/guide-outlines.md`.
+- Category copy (intro, buying guide, FAQs): `content/category-copy/*.json` → `npm run content:category-sql` writes a fill-empty-only SQL script (never regenerate an applied script; bump the number).
 - Supabase keys: publishable key in `NEXT_PUBLIC_SUPABASE_ANON_KEY`, secret key in `SUPABASE_SERVICE_ROLE_KEY` (`.env.local`, gitignored). Supabase settings: auto-grant on new tables OFF, auto-RLS ON → every table script grants explicitly and verifies via `information_schema.role_table_grants`.
 - PDF import: `npm run catalogue:extract` → `data/import-draft.{json,csv}` → `npm run catalogue:push [-- --csv] --yes` (unpublished, never overwrites).
 - SQL scripts are tested locally in PGlite before delivery (see `scripts/sql/README.md`).

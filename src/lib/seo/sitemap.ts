@@ -2,6 +2,7 @@ import "server-only";
 import { absoluteUrl, isFilled, siteConfig } from "@/config/site";
 import { getCatalog } from "@/lib/catalog/queries";
 import type { Catalog } from "@/lib/catalog/types";
+import { GUIDES, guideHref } from "@/lib/guides/registry";
 
 export type SitemapUrl = { loc: string; lastmod?: string; images?: string[] };
 
@@ -89,5 +90,12 @@ export async function sitemapSections() {
     images: p.images.filter((i) => !i.isPlaceholder).map((i) => i.src),
   }));
 
-  return { pages, categories, products, lastmod: latest(allDates) };
+  const guides: SitemapUrl[] = GUIDES.length
+    ? [
+        { loc: absoluteUrl("/guides"), lastmod: latest(GUIDES.map((g) => g.updated)) },
+        ...GUIDES.map((g) => ({ loc: absoluteUrl(guideHref(g.slug)), lastmod: g.updated })),
+      ]
+    : [];
+
+  return { pages, categories, products, guides, lastmod: latest(allDates) };
 }

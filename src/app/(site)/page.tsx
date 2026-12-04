@@ -8,6 +8,7 @@ import { isFilled, siteConfig } from "@/config/site";
 import { getCatalog, getCategoryProductCounts, getDeals } from "@/lib/catalog/queries";
 import { kitHref, kitToSummary, toSummary } from "@/lib/catalog/summary";
 import { JsonLd } from "@/components/seo/json-ld";
+import { formatGuideDate, GUIDES, guideHref } from "@/lib/guides/registry";
 import { websiteLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -232,6 +233,42 @@ export default async function HomePage() {
                 <ProductCard product={p} />
               </li>
             ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {GUIDES.length ? (
+        <section aria-labelledby="guides-heading" className="container-site py-12 sm:py-14">
+          <SectionHeader
+            id="guides-heading"
+            title="Buying guides"
+            href="/guides"
+            linkLabel="All guides"
+          />
+          <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {[...GUIDES]
+              .sort((a, b) => (a.updated < b.updated ? 1 : -1))
+              .slice(0, 3)
+              .map((g) => (
+                <li
+                  key={g.slug}
+                  className="relative rounded-[var(--radius-card)] border border-steel-200 p-5 transition-colors hover:border-accent-600"
+                >
+                  <h3 className="leading-snug font-semibold text-steel-900">
+                    <Link
+                      href={guideHref(g.slug)}
+                      prefetch={false}
+                      className="after:absolute after:inset-0"
+                    >
+                      {g.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 text-sm text-steel-600">
+                    <time dateTime={g.updated}>{formatGuideDate(g.updated)}</time> ·{" "}
+                    {g.readingMinutes} min read
+                  </p>
+                </li>
+              ))}
           </ul>
         </section>
       ) : null}

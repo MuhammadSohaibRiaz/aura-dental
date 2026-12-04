@@ -1,3 +1,4 @@
+import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 import staticRedirects from "./src/config/redirects.json";
 
@@ -108,4 +109,10 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// MDX for buying guides (content/guides/*.mdx), imported by the guide pages.
+const withMDX = createMDX({
+  // GitHub-flavoured Markdown (tables). Plugin names as strings for Turbopack.
+  options: { remarkPlugins: ["remark-gfm"] },
+});
+
+export default withMDX(nextConfig);

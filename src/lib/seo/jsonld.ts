@@ -140,6 +140,41 @@ export function faqLd(faqs: Faq[]): Json | null {
   };
 }
 
+/** Buying guide. Author is the organisation; a reviewer only when a real one is named. */
+export function articleLd(a: {
+  title: string;
+  description: string;
+  path: string;
+  published: string;
+  updated: string;
+  reviewer?: { name: string; credentials: string };
+}): Json {
+  const url = absoluteUrl(a.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: a.title.slice(0, 110),
+    description: a.description,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: siteConfig.locale,
+    datePublished: a.published,
+    dateModified: a.updated,
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    ...(a.reviewer
+      ? {
+          reviewedBy: {
+            "@type": "Person",
+            name: a.reviewer.name,
+            description: a.reviewer.credentials,
+          },
+        }
+      : {}),
+  };
+}
+
 function offerFor(opts: {
   priceSen: number;
   stock: StockStatus;

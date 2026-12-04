@@ -7,6 +7,8 @@ import type { Category, ProductSummary } from "@/lib/catalog/types";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqLd, itemListLd } from "@/lib/seo/jsonld";
 import { CategoryBrowser } from "./category-browser";
+import { RelatedGuides } from "@/components/guides/related-guides";
+import type { GuideMeta } from "@/lib/guides/registry";
 
 function Paragraphs({ text }: { text: string }) {
   return (
@@ -37,12 +39,14 @@ export function CategoryView({
   subcategories,
   products,
   siblings,
+  guides = [],
 }: {
   category: Category;
   crumbs: Crumb[];
   subcategories: { name: string; href: string }[];
   products: ProductSummary[];
   siblings: { name: string; href: string }[];
+  guides?: GuideMeta[];
 }) {
   return (
     <div className="container-site py-8 sm:py-10">
@@ -114,6 +118,8 @@ export function CategoryView({
           </div>
         </section>
       ) : null}
+
+      <RelatedGuides guides={guides} className="mt-12 max-w-3xl" />
 
       {category.faqs.length > 0 ? (
         <section aria-labelledby="faqs" className="mt-12 max-w-3xl">

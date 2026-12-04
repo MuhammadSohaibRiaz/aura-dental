@@ -6,7 +6,8 @@
       "url": [
         "http://localhost:3100/",
         "http://localhost:3100/instruments/extraction-forceps",
-        "http://localhost:3100/product/coupland-elevator"
+        "http://localhost:3100/product/coupland-elevator",
+        "http://localhost:3100/guides/how-to-choose-dental-extraction-forceps"
       ],
       "numberOfRuns": 2,
       "settings": {

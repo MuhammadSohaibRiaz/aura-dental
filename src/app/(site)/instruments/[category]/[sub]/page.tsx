@@ -5,6 +5,7 @@ import { getCatalog, getCategoryBySlug, getProductsInCategory } from "@/lib/cata
 import { toSummary } from "@/lib/catalog/summary";
 import type { Category } from "@/lib/catalog/types";
 import { redirectIfMoved } from "@/lib/catalog/redirects";
+import { guidesForCategory } from "@/lib/guides/registry";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 async function resolve(categorySlug: string, subSlug: string) {
@@ -68,6 +69,7 @@ export default async function SubcategoryPage(props: PageProps<"/instruments/[ca
       subcategories={[]}
       products={products.map(toSummary)}
       siblings={[]}
+      guides={guidesForCategory(category)}
     />
   );
 }

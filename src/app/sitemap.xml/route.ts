@@ -1,10 +1,11 @@
 import { absoluteUrl } from "@/config/site";
 import { sitemapSections, xml } from "@/lib/seo/sitemap";
 
-/** Sitemap index → pages, categories, products (guides join in Phase 6). */
+/** Sitemap index → pages, categories, products and guides. */
 export async function GET() {
-  const { lastmod } = await sitemapSections();
-  const maps = ["pages", "categories", "products"].map(
+  const { lastmod, guides } = await sitemapSections();
+  const names = ["pages", "categories", "products", ...(guides.length ? ["guides"] : [])];
+  const maps = names.map(
     (n) =>
       `<sitemap><loc>${absoluteUrl(`/sitemaps/${n}.xml`)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</sitemap>`,
   );

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TrackViewItem } from "@/components/analytics/analytics";
 import { ProductCard } from "@/components/product/product-card";
+import { RelatedGuides } from "@/components/guides/related-guides";
+import { guidesForProduct } from "@/lib/guides/registry";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { ProductPurchase } from "@/components/product/product-purchase";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -272,6 +274,11 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
               </ul>
             </div>
           ) : null}
+          <RelatedGuides
+            guides={guidesForProduct(product.slug, product.categorySlug)}
+            className="mt-6"
+            compact
+          />
         </aside>
       </div>
 
