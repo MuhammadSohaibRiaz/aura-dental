@@ -17,7 +17,8 @@
     "catalogue:push": "tsx scripts/push-import-draft.ts",
     "placeholders": "node scripts/generate-placeholders.mjs",
     "seo:check": "tsx scripts/validate-schema.ts",
-    "content:category-sql": "tsx scripts/build-category-copy-sql.ts"
+    "content:category-sql": "tsx scripts/build-category-copy-sql.ts",
+    "launch:check": "tsx scripts/launch-check.ts"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -35,6 +36,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
     "@lhci/cli": "^0.15.1",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.3",

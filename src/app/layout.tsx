@@ -14,6 +14,21 @@ const heading = Plus_Jakarta_Sans({
   weight: ["600", "700"],
 });
 
+/** Search Console, Bing and Meta ownership tags (only those configured). */
+function siteVerification(): Metadata["verification"] {
+  const { googleSiteVerification, bingSiteVerification, metaDomainVerification } =
+    siteConfig.analytics;
+  const other: Record<string, string> = {};
+  if (isFilled(bingSiteVerification)) other["msvalidate.01"] = bingSiteVerification;
+  if (isFilled(metaDomainVerification))
+    other["facebook-domain-verification"] = metaDomainVerification;
+  const v = {
+    ...(isFilled(googleSiteVerification) ? { google: googleSiteVerification } : {}),
+    ...(Object.keys(other).length ? { other } : {}),
+  };
+  return Object.keys(v).length ? v : undefined;
+}
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -36,9 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
-  ...(isFilled(siteConfig.analytics.googleSiteVerification)
-    ? { verification: { google: siteConfig.analytics.googleSiteVerification } }
-    : {}),
+  verification: siteVerification(),
 };
 
 export const viewport: Viewport = {

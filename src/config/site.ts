@@ -124,6 +124,9 @@ export const siteConfig = {
     metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "",
     tiktokPixelId: process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID ?? "",
     googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
+    // Bing Webmaster Tools (msvalidate.01) and Meta Business domain verification.
+    bingSiteVerification: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ?? "",
+    metaDomainVerification: process.env.NEXT_PUBLIC_META_DOMAIN_VERIFICATION ?? "",
   },
 } as const;
 
