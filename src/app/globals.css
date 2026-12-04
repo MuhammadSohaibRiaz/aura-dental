@@ -13,7 +13,7 @@
   --accent-200: #a9dfdb;
   --accent-500: #148f91;
   --accent-600: #0f7579;
-  --accent-700: #0c5e63;
+  --accent-700: #0e6b6e; /* brand teal */
   --accent-800: #0a4b4f;
   --accent-900: #083c40;
 }
@@ -55,6 +55,10 @@
   --color-steel-700: #3b424b;
   --color-steel-800: #282d34;
   --color-steel-900: #181b20;
+
+  /* Brand (public/brand/README.txt) */
+  --color-navy: #13324b;
+  --color-teal-light: #7fd1c9;
 
   /* Functional */
   --color-whatsapp: #0e7a40;

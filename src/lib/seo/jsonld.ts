@@ -51,7 +51,7 @@ export function organizationLd(whatsappDisplay: string): Json {
     name: siteConfig.name,
     ...(isFilled(legal.entityName) ? { legalName: legal.entityName } : {}),
     url: siteConfig.url,
-    logo: absoluteUrl("/logo.png"),
+    logo: absoluteUrl("/brand/logo.png"),
     ...(sameAs.length ? { sameAs } : {}),
     contactPoint: [
       {

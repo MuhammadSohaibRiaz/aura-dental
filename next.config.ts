@@ -76,6 +76,14 @@ const nextConfig: NextConfig = {
           ]),
     ];
   },
+  async rewrites() {
+    // Conventional root URLs served from the brand folder (public/brand).
+    return [
+      { source: "/favicon.ico", destination: "/brand/favicon.ico" },
+      { source: "/logo.png", destination: "/brand/logo.png" },
+      { source: "/apple-touch-icon.png", destination: "/brand/apple-touch-icon.png" },
+    ];
+  },
   async redirects() {
     const rules = [
       // Fixed 301s kept in the repo (renames handled in the admin live in Supabase).

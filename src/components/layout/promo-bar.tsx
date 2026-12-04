@@ -20,7 +20,7 @@ export function PromoBar({ promo }: { promo: PromoBarData | null }) {
 
   return (
     <>
-      <div id="promo-bar" className="bg-accent-800 text-white">
+      <div id="promo-bar" className="bg-navy text-white">
         <div className="container-site flex min-h-10 items-center justify-center gap-2 py-2 text-center text-sm">
           <p>
             {promo.message}{" "}

@@ -2,17 +2,19 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { siteConfig } from "@/config/site";
 import type { ImageRef } from "@/lib/catalog/types";
 
 export const OG_SIZE = { width: 1200, height: 630 };
-const ACCENT = "#0c5e63";
 
-/** Local placeholder SVG → data URI (ImageResponse cannot fetch relative paths). */
-async function placeholderDataUri(src: string): Promise<string | null> {
+// Brand colours (public/brand/README.txt).
+const NAVY = "#13324B";
+const LIGHT_TEAL = "#7FD1C9";
+
+/** Local file in /public → data URI (ImageResponse cannot fetch relative paths). */
+async function publicDataUri(src: string, type: string): Promise<string | null> {
   try {
-    const svg = await readFile(join(process.cwd(), "public", src.replace(/^\//, "")), "utf8");
-    return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+    const buf = await readFile(join(process.cwd(), "public", src.replace(/^\//, "")));
+    return `data:${type};base64,${buf.toString("base64")}`;
   } catch {
     return null;
   }
@@ -20,26 +22,13 @@ async function placeholderDataUri(src: string): Promise<string | null> {
 
 async function artFor(image: ImageRef | null): Promise<string | null> {
   if (!image) return null;
-  return image.isPlaceholder ? placeholderDataUri(image.src) : image.src;
+  return image.isPlaceholder ? publicDataUri(image.src, "image/svg+xml") : image.src;
 }
 
-function Mark() {
-  return (
-    <svg width="56" height="56" viewBox="0 0 28 28">
-      <rect width="28" height="28" rx="7" fill={ACCENT} />
-      <path
-        d="M8 20 13.2 7h1.6L20 20M10.3 15h7.4"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-/** Shared 1200×630 card: brand, eyebrow, title, details line, footer, optional art. */
+/**
+ * Shared 1200×630 share card: white wordmark on brand navy, eyebrow, title,
+ * details line, WhatsApp footer, and the product photo or category line-art.
+ */
 export async function ogCard({
   eyebrow,
   title,
@@ -51,7 +40,10 @@ export async function ogCard({
   details?: string;
   image?: ImageRef | null;
 }): Promise<ImageResponse> {
-  const art = await artFor(image ?? null);
+  const [art, wordmark] = await Promise.all([
+    artFor(image ?? null),
+    publicDataUri("/brand/aura9-wordmark-white.svg", "image/svg+xml"),
+  ]);
   const titleSize = title.length > 70 ? 44 : title.length > 40 ? 54 : 64;
 
   return new ImageResponse(
@@ -60,7 +52,7 @@ export async function ogCard({
         width: "100%",
         height: "100%",
         display: "flex",
-        background: "#ffffff",
+        background: NAVY,
         fontFamily: "sans-serif",
       }}
     >
@@ -70,20 +62,22 @@ export async function ogCard({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "56px 56px 48px 64px",
+          padding: "52px 56px 48px 64px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <Mark />
-          <span style={{ fontSize: 34, fontWeight: 700, color: "#181b20" }}>{siteConfig.name}</span>
-        </div>
+        {wordmark ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={wordmark} width={176} height={88} alt="" />
+        ) : (
+          <span />
+        )}
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           {eyebrow ? (
             <span
               style={{
                 fontSize: 26,
                 fontWeight: 700,
-                color: ACCENT,
+                color: LIGHT_TEAL,
                 letterSpacing: 2,
                 textTransform: "uppercase",
               }}
@@ -92,14 +86,14 @@ export async function ogCard({
             </span>
           ) : null}
           <span
-            style={{ fontSize: titleSize, fontWeight: 700, color: "#181b20", lineHeight: 1.12 }}
+            style={{ fontSize: titleSize, fontWeight: 700, color: "#ffffff", lineHeight: 1.12 }}
           >
             {title}
           </span>
-          {details ? <span style={{ fontSize: 28, color: "#4f5763" }}>{details}</span> : null}
+          {details ? <span style={{ fontSize: 28, color: "#c9d6df" }}>{details}</span> : null}
         </div>
         <div
-          style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 24, color: "#3b424b" }}
+          style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 24, color: "#c9d6df" }}
         >
           <span
             style={{
@@ -123,12 +117,23 @@ export async function ogCard({
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            background: "#f7f8f9",
-            borderLeft: "2px solid #e5e8eb",
+            padding: 36,
           }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={art} width={420} height={420} alt="" style={{ objectFit: "contain" }} />
+          <div
+            style={{
+              width: 400,
+              height: 400,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background: "#ffffff",
+              borderRadius: 24,
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={art} width={380} height={380} alt="" style={{ objectFit: "contain" }} />
+          </div>
         </div>
       ) : null}
     </div>,

@@ -33,7 +33,7 @@ export async function SiteFooter({
     <footer className="mt-16 border-t border-steel-200 bg-steel-50 text-sm text-steel-700">
       <div className="container-site grid gap-10 py-12 lg:grid-cols-12">
         <div className="lg:col-span-3">
-          <Logo />
+          <Logo variant="wordmark" />
           <p className="mt-3 max-w-xs leading-relaxed">{siteConfig.tagline}.</p>
           <ul className="mt-4 space-y-1.5">
             <li>

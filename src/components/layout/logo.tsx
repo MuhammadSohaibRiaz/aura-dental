@@ -1,35 +1,55 @@
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 
 /**
- * Text wordmark until real logo files arrive (TODO: owner to supply).
- * Swap for <Image src="/brand/logo.svg"> when available.
+ * Brand logos from public/brand (outlined SVGs, see public/brand/README.txt).
+ *  - "header":        navy tile (tooth + aura9 + MALAYSIA), 40 px mobile / 48 px desktop
+ *  - "wordmark":      stacked aura9 / MALAYSIA for light backgrounds
+ *  - "wordmark-white": same for dark backgrounds
+ * Rebrand = replace these files; dimensions below are the SVG viewBox sizes.
  */
-export function Logo({ className = "" }: { className?: string }) {
+const LOGOS = {
+  header: { src: "/brand/aura9-header-tile.svg", width: 282, height: 96 },
+  wordmark: { src: "/brand/aura9-wordmark.svg", width: 281, height: 140 },
+  "wordmark-white": { src: "/brand/aura9-wordmark-white.svg", width: 281, height: 140 },
+} as const;
+
+export type LogoVariant = keyof typeof LOGOS;
+
+export function LogoImage({
+  variant,
+  className = "",
+  preload,
+}: {
+  variant: LogoVariant;
+  className?: string;
+  preload?: boolean;
+}) {
+  const l = LOGOS[variant];
   return (
-    <Link
-      href="/"
-      className={`inline-flex min-w-0 items-center gap-2 font-display text-base font-bold tracking-tight whitespace-nowrap text-steel-900 sm:text-lg ${className}`}
-    >
-      <svg
-        width="28"
-        height="28"
-        viewBox="0 0 28 28"
-        aria-hidden
-        focusable={false}
-        className="shrink-0 text-accent-700"
-      >
-        <rect width="28" height="28" rx="7" fill="currentColor" />
-        <path
-          d="M8 20 13.2 7h1.6L20 20M10.3 15h7.4"
-          fill="none"
-          stroke="#fff"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <span>{siteConfig.name}</span>
+    <Image
+      src={l.src}
+      alt={siteConfig.name}
+      width={l.width}
+      height={l.height}
+      preload={preload}
+      className={`w-auto ${className}`}
+    />
+  );
+}
+
+/** Logo linking home. Header: tile at h-10 (40 px) → sm:h-12 (48 px). */
+export function Logo({
+  variant = "header",
+  className = "",
+}: {
+  variant?: LogoVariant;
+  className?: string;
+}) {
+  return (
+    <Link href="/" className={`inline-flex shrink-0 items-center ${className}`}>
+      <LogoImage variant={variant} className={variant === "header" ? "h-10 sm:h-12" : "h-14"} />
     </Link>
   );
 }

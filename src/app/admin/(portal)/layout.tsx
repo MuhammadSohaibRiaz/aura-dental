@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { AdminNav, AdminNavList } from "@/components/admin/admin-nav";
+import { LogoImage } from "@/components/layout/logo";
 import { siteConfig } from "@/config/site";
 import { signOut } from "@/lib/admin/session-actions";
 
@@ -13,9 +14,13 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
     <div className="mx-auto max-w-7xl px-3 py-4 sm:px-6 lg:flex lg:gap-8 lg:py-8">
       <aside className="lg:w-52 lg:shrink-0">
         <div className="mb-3 flex items-center justify-between lg:mb-6 lg:block">
-          <Link href="/admin" className="font-display text-lg font-bold">
-            {siteConfig.name}
-            <span className="ml-1 text-sm font-medium text-steel-500">admin</span>
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-2"
+            aria-label={`${siteConfig.name} admin`}
+          >
+            <LogoImage variant="wordmark" className="h-10" />
+            <span className="text-sm font-medium text-steel-500">admin</span>
           </Link>
           <div className="flex items-center gap-3 text-sm lg:mt-1">
             <Link href="/" target="_blank" className="text-accent-700 hover:underline">
