@@ -38,7 +38,7 @@ Lab Lighthouse runs report LCP around 2.9–3.0 s on simulated slow 4G. The brie
 ## 1. Before switching the domain
 
 1. ☐ **Vercel plan.** Upgrade the project to **Pro**. The Hobby plan is for non-commercial use only.
-2. ☐ **Old website on aura9.my.** The domain already points at another server. If an older website lived there and Google has indexed its pages, send me a list of its URLs: Search Console export, the old sitemap, or the old hosting's page list. I will add a 301 for each to `src/config/redirects.json`, so the old links and their rankings carry over. If there was never a real site there, skip this step.
+2. ✅ **Old website on aura9.my:** none (owner confirmed 4 December 2026), so no legacy 301s are needed. The server the domain points at today is replaced when DNS moves to Vercel.
 3. ☐ **Email on the domain.** If you use (or plan to use) an email address at aura9.my, note your current MX/TXT records before you touch DNS, so nothing gets deleted.
 4. ☐ **Rotate secrets** that were shared in chat. Then update `.env.local` and Vercel → Settings → Environment Variables.
    - Supabase → Project Settings → API Keys: create a new **secret** key and revoke the old one.
@@ -163,7 +163,6 @@ The site shows no public address (none is configured), so set GBP up as a **serv
 | GA4 ID, Meta Pixel ID (+ CAPI token), TikTok Pixel ID                              | Analytics and ad tracking (after consent)                 |
 | Search Console / Bing / Meta verification codes (if not using DNS)                 | Ownership verification                                    |
 | Social profile URLs (Instagram, Facebook, TikTok)                                  | Footer links, Organization `sameAs`                       |
-| Old aura9.my URLs (if a previous site existed)                                     | 301 redirects that keep old rankings                      |
 | Legal entity name / registration no. / MDA licence (if any)                        | Footer and legal pages (shown only when filled)           |
 | Lawyer review of Privacy and Terms                                                 | Legal readiness                                           |
 | Second catalogue number (+60 19-774 7890): keep or drop? Company line on PDF cover | Catalogue PDF                                             |
