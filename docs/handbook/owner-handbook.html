@@ -1,0 +1,1314 @@
+<!doctype html>
+<html lang="en-MY">
+  <head>
+    <meta charset="utf-8" />
+    <title>Aura9 Malaysia: Website Owner Handbook</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 18mm 16mm 20mm 16mm;
+      }
+      :root {
+        --navy: #13324b;
+        --teal: #0e6b6e;
+        --teal-light: #d3efed;
+        --steel: #4f5763;
+        --line: #dde1e5;
+        --bg: #f7f8f9;
+        --warn: #b54708;
+        --warn-bg: #fff6ed;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", Inter, Arial, sans-serif;
+        font-size: 10.5pt;
+        line-height: 1.5;
+        color: #282d34;
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        color: var(--navy);
+        line-height: 1.25;
+      }
+      h1 {
+        font-size: 22pt;
+        margin: 0 0 6pt;
+      }
+      h2 {
+        font-size: 16pt;
+        margin: 0 0 8pt;
+        padding-bottom: 4pt;
+        border-bottom: 2px solid var(--teal);
+      }
+      h3 {
+        font-size: 12pt;
+        margin: 14pt 0 4pt;
+        break-after: avoid;
+      }
+      p {
+        margin: 4pt 0 6pt;
+      }
+      ol,
+      ul {
+        margin: 4pt 0 8pt;
+        padding-left: 18pt;
+      }
+      li {
+        margin: 2pt 0;
+      }
+      a {
+        color: var(--teal);
+      }
+      code,
+      .k {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 9.5pt;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        padding: 0 3px;
+      }
+      b.ui {
+        color: var(--navy);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 6pt 0 10pt;
+        font-size: 9.5pt;
+        break-inside: auto;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 4pt 6pt;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: var(--navy);
+        color: #fff;
+        font-weight: 600;
+      }
+      tr {
+        break-inside: avoid;
+      }
+      .chapter {
+        break-before: page;
+      }
+      .box {
+        border-left: 4px solid var(--teal);
+        background: var(--teal-light);
+        padding: 6pt 10pt;
+        margin: 8pt 0;
+        border-radius: 0 4px 4px 0;
+        break-inside: avoid;
+      }
+      .box.warn {
+        border-color: var(--warn);
+        background: var(--warn-bg);
+      }
+      .box p {
+        margin: 2pt 0;
+      }
+      .steps > li {
+        margin: 4pt 0;
+      }
+      .muted {
+        color: var(--steel);
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10pt;
+      }
+      /* Cover */
+      .cover {
+        height: 250mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .cover .band {
+        background: var(--navy);
+        color: #fff;
+        padding: 26pt 24pt;
+        border-radius: 8px;
+      }
+      .cover .band h1 {
+        color: #fff;
+        font-size: 28pt;
+        margin-top: 18pt;
+      }
+      .cover .band p {
+        color: #c9d6df;
+        font-size: 12pt;
+      }
+      .cover .eyebrow {
+        color: #7fd1c9;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 700;
+        font-size: 10pt;
+      }
+      .toc {
+        columns: 2;
+        column-gap: 18pt;
+        padding-left: 16pt;
+      }
+      .toc li {
+        break-inside: avoid;
+      }
+      .status td:first-child {
+        width: 52%;
+      }
+      .ok {
+        color: #067647;
+        font-weight: 700;
+      }
+      .todo {
+        color: var(--warn);
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- COVER -->
+    <section class="cover">
+      <div class="band">
+        <img src="../../public/brand/aura9-wordmark-white.svg" alt="Aura9" style="height: 64px" />
+        <div class="eyebrow" style="margin-top: 22pt">Website owner handbook</div>
+        <h1>aura9.my: how to run the website, and what is left to do</h1>
+        <p>
+          Admin portal, adding products and photos, prices and deals, enquiries, Google Search
+          Console, Bing, Google Business Profile, Merchant Center, analytics and WhatsApp. Step by
+          step.
+        </p>
+      </div>
+      <div>
+        <h3>Contents</h3>
+        <ol class="toc">
+          <li>Where things stand</li>
+          <li>Your accounts and addresses</li>
+          <li>Signing in to the admin</li>
+          <li>Prices and stock (fastest way)</li>
+          <li>Uploading product photos</li>
+          <li>Adding a new product</li>
+          <li>Editing, hiding, duplicating, deleting</li>
+          <li>Options, bulk prices and deals</li>
+          <li>Kits, categories, promo bar</li>
+          <li>Enquiries and the WhatsApp number</li>
+          <li>Google Search Console (TXT record)</li>
+          <li>Bing Webmaster Tools</li>
+          <li>Google Business Profile</li>
+          <li>WhatsApp Business setup</li>
+          <li>Analytics: GA4, Meta and TikTok</li>
+          <li>Google Merchant Center and Meta catalogue</li>
+          <li>Online payments (Phase 7)</li>
+          <li>Everything left: master checklist</li>
+          <li>Troubleshooting</li>
+        </ol>
+        <p class="muted">Prepared 6 December 2026 for the owner of Aura9 Malaysia.</p>
+      </div>
+    </section>
+
+    <!-- 1 -->
+    <section class="chapter">
+      <h2>1. Where things stand</h2>
+      <p>
+        The website is <b>finished and live at <a href="https://aura9.my">https://aura9.my</a></b
+        >. Every build phase is done except online payments, which wait for your decision (chapter
+        17). The admin portal is complete: you can manage everything yourself without a developer.
+      </p>
+      <table class="status">
+        <tr>
+          <th>Item</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>Website on aura9.my with HTTPS; www and http redirect to https://aura9.my</td>
+          <td class="ok">Done</td>
+        </tr>
+        <tr>
+          <td>Catalogue: 25 categories, 24 starter products, 2 kits, 2 buying guides</td>
+          <td class="ok">Done</td>
+        </tr>
+        <tr>
+          <td>Enquiry cart → WhatsApp (+60 11-1186 0592) and email fallback</td>
+          <td class="ok">Done</td>
+        </tr>
+        <tr>
+          <td>Admin portal (products, photos, prices, kits, categories, enquiries, promotions)</td>
+          <td class="ok">Done</td>
+        </tr>
+        <tr>
+          <td>SEO: sitemaps, structured data, share images, speed and accessibility checks</td>
+          <td class="ok">Done</td>
+        </tr>
+        <tr>
+          <td>Product prices</td>
+          <td class="todo">You: 0 of 24 have a price</td>
+        </tr>
+        <tr>
+          <td>Real product photos</td>
+          <td class="todo">You: 0 of 24 have a photo</td>
+        </tr>
+        <tr>
+          <td>Search Console, Bing, Business Profile, analytics, Merchant Center</td>
+          <td class="todo">You: chapters 11–16</td>
+        </tr>
+        <tr>
+          <td>Online payments</td>
+          <td class="todo">Waiting for your go (chapter 17)</td>
+        </tr>
+      </table>
+      <div class="box">
+        <p>
+          <b>Most important next step:</b> add prices and real photos in the admin (chapters 4–5).
+          Until then every product shows "Request quote" with a drawing, Google cannot show prices,
+          and the Google/Meta shopping feeds stay empty.
+        </p>
+      </div>
+
+      <h2 style="margin-top: 18pt">2. Your accounts and addresses</h2>
+      <table>
+        <tr>
+          <th>What</th>
+          <th>Where</th>
+          <th>Used for</th>
+        </tr>
+        <tr>
+          <td>Website</td>
+          <td><code>https://aura9.my</code></td>
+          <td>The public shop</td>
+        </tr>
+        <tr>
+          <td>Admin portal</td>
+          <td><code>https://aura9.my/admin</code></td>
+          <td>Products, prices, photos, enquiries</td>
+        </tr>
+        <tr>
+          <td>Supabase</td>
+          <td>supabase.com → your project</td>
+          <td>Database, admin logins, photo storage</td>
+        </tr>
+        <tr>
+          <td>Vercel</td>
+          <td>vercel.com → project <code>aura-dental-3j7j</code></td>
+          <td>Hosting, domain, environment variables (IDs)</td>
+        </tr>
+        <tr>
+          <td>Cloudflare</td>
+          <td>dash.cloudflare.com → aura9.my → DNS</td>
+          <td>DNS records (verification codes go here)</td>
+        </tr>
+        <tr>
+          <td>GitHub</td>
+          <td><code>MuhammadSohaibRiaz/aura-dental</code></td>
+          <td>Website code (developer)</td>
+        </tr>
+      </table>
+      <div class="box warn">
+        <p>
+          <b>Cloudflare rule:</b> keep the two website records (<code>aura9.my</code> A and
+          <code>www</code> CNAME) on <b>DNS only</b> (grey cloud). Switching them to "Proxied"
+          (orange) breaks Vercel's certificate. Cloudflare's "not fully protected" warning can be
+          ignored.
+        </p>
+      </div>
+      <div class="box warn">
+        <p>
+          <b>Security, do this first:</b> the Supabase secret key and the admin password were shared
+          in a chat, so replace both:
+        </p>
+        <ol>
+          <li>
+            Supabase → Project Settings → API Keys → create a new <b>secret</b> key, then delete the
+            old one. Send the new key to your developer (it goes in Vercel →
+            <code>SUPABASE_SERVICE_ROLE_KEY</code>) and redeploy.
+          </li>
+          <li>
+            Supabase → Authentication → Users → your admin user → change the password. Keep it in a
+            password manager.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="chapter">
+      <h2>3. Signing in to the admin</h2>
+      <ol class="steps">
+        <li>Open <code>https://aura9.my/admin</code> on a computer or phone.</li>
+        <li>
+          Enter the <b>email and password</b> of your admin user (the one created in Supabase →
+          Authentication) and press <b class="ui">Sign in</b>.
+        </li>
+        <li>
+          You land on the <b class="ui">Dashboard</b>: counts of products, drafts, items out of
+          stock, items that <b>need a photo</b> or are <b>missing a price</b>, and the latest
+          enquiries.
+        </li>
+      </ol>
+      <p>The menu on the left (or at the top on a phone) has these screens:</p>
+      <table>
+        <tr>
+          <th>Screen</th>
+          <th>What you do there</th>
+        </tr>
+        <tr>
+          <td><b class="ui">Products</b></td>
+          <td>Search, add, edit, duplicate, publish/hide, delete products; upload photos</td>
+        </tr>
+        <tr>
+          <td><b class="ui">Prices &amp; stock</b></td>
+          <td>Edit price, compare-at price, stock and "Live" for all products in one table</td>
+        </tr>
+        <tr>
+          <td><b class="ui">Categories</b></td>
+          <td>Category names, intro text, buying guide, FAQs, search listing</td>
+        </tr>
+        <tr>
+          <td><b class="ui">Kits</b></td>
+          <td>Bundles of products with a bundle price</td>
+        </tr>
+        <tr>
+          <td><b class="ui">Enquiries</b></td>
+          <td>Every cart sent by customers; status tracking; CSV download</td>
+        </tr>
+        <tr>
+          <td><b class="ui">Promotions</b></td>
+          <td>The announcement bar at the top of the site</td>
+        </tr>
+        <tr>
+          <td><b class="ui">Redirects</b></td>
+          <td>Forwarding of old addresses (mostly automatic)</td>
+        </tr>
+        <tr>
+          <td><b class="ui">Settings</b></td>
+          <td>WhatsApp number, default promo bar</td>
+        </tr>
+      </table>
+      <div class="box">
+        <p>
+          <b>Every save updates the live website within seconds.</b> No developer or rebuild is
+          needed. If you don't see a change, refresh the page.
+        </p>
+      </div>
+      <h3>Adding another admin (for example staff)</h3>
+      <ol>
+        <li>
+          Supabase → <b>Authentication → Users → Add user</b> → enter their email and a password →
+          tick "Auto confirm user".
+        </li>
+        <li>
+          Send the email address to your developer. Only emails on the admin allowlist can sign in,
+          and the allowlist is changed with a small database script (for security).
+        </li>
+      </ol>
+      <h3>Forgotten password</h3>
+      <p>
+        Supabase → Authentication → Users → the user → <b>Send password recovery</b>, or set a new
+        password there.
+      </p>
+
+      <h2 style="margin-top: 18pt">4. Prices and stock (the fastest way)</h2>
+      <p>Use this screen to price all 24 products in a few minutes.</p>
+      <ol class="steps">
+        <li>Admin → <b class="ui">Prices &amp; stock</b>.</li>
+        <li>
+          Type in <b class="ui">Filter by name, SKU or category</b> to narrow the list (optional).
+        </li>
+        <li>
+          For each row fill in <b class="ui">Price (RM)</b>, for example <code>45</code> or
+          <code>45.50</code>. Leave it empty to keep "Request quote".
+        </li>
+        <li>
+          <b class="ui">Compare-at</b>: only for a discount. Enter the old, higher price; the site
+          shows it struck through with "% off". Leave empty otherwise.
+        </li>
+        <li>
+          <b class="ui">Stock</b>: In stock, Low, Pre-order or Out. Use your real stock situation;
+          the site never shows invented counts.
+        </li>
+        <li><b class="ui">Live</b>: ticked = visible on the website.</li>
+        <li>
+          Press <b class="ui">Save</b>. Only changed rows are saved; you see "Saved N product(s).
+          The site is updated."
+        </li>
+      </ol>
+      <p class="muted">
+        Products with options (for example the Coupland elevator in three blade widths) can have a
+        separate price per option: set those in the product editor (chapter 8).
+      </p>
+    </section>
+
+    <!-- 5 -->
+    <section class="chapter">
+      <h2>5. Uploading product photos</h2>
+      <ol class="steps">
+        <li>Admin → <b class="ui">Products</b> → click the product name.</li>
+        <li>Scroll to the <b class="ui">Photos</b> card.</li>
+        <li>
+          Press <b class="ui">Add photos</b> and choose one or more photos from your computer or
+          phone (you can take them with the phone camera).
+        </li>
+        <li>
+          The photos are automatically resized (max 1600 px), converted to WebP, cleaned of camera
+          data and uploaded. You see "Images uploaded. The live page has been refreshed."
+        </li>
+        <li>
+          Type a short <b>alt text</b> under each photo, for example "Aura9 Fig. 17 upper molar
+          extraction forceps, side view". It is read by Google and screen readers.
+        </li>
+        <li>
+          The <b>first photo is the main image</b> (used on product cards, Google and share
+          previews). Drag photos, or use the arrows, to change the order.
+        </li>
+        <li>To remove a photo, press its delete button and confirm.</li>
+      </ol>
+      <h3>Photo tips</h3>
+      <ul>
+        <li>Pure white background, good daylight or a lightbox, no shadows or clutter.</li>
+        <li>At least 1600 px wide; the instrument fills most of the frame.</li>
+        <li>Same angle for every product in a category (for example all forceps from the side).</li>
+        <li>2–4 photos: full view, working end close-up, Aura9 mark/code close-up.</li>
+        <li>Only your own photos; never copy photos from other websites.</li>
+      </ul>
+      <div class="box">
+        <p>
+          A product with a real photo <b>and</b> a price is automatically added to the Google
+          Merchant and Meta shopping feeds and the image sitemap. Placeholder drawings never are.
+        </p>
+      </div>
+
+      <h2 style="margin-top: 18pt">6. Adding a new product</h2>
+      <ol class="steps">
+        <li>Admin → <b class="ui">Products</b> → <b class="ui">New product</b>.</li>
+        <li>
+          <b>Basics</b> card:
+          <ul>
+            <li>
+              <b class="ui">Name</b>: full name, e.g. "Extraction Forceps Fig. 7, Upper Premolars
+              (English Pattern)".
+            </li>
+            <li><b class="ui">Short name</b>: used where space is tight, e.g. "Forceps Fig. 7".</li>
+            <li><b class="ui">Figure / pattern</b>: e.g. "Fig. 7".</li>
+            <li>
+              <b class="ui">SKU / catalogue code</b>: the code from the PDF catalogue, e.g.
+              <code>786-105</code>.
+            </li>
+            <li>
+              <b class="ui">URL slug</b>: the web address part, filled automatically from the name
+              (lowercase-with-dashes). Change it only before publishing.
+            </li>
+            <li>
+              <b class="ui">Category</b> (required) and <b class="ui">Subcategory</b> (optional).
+            </li>
+            <li>
+              Tick <b class="ui">Published (visible on the site)</b> when it is ready. Optional:
+              <b class="ui">Featured on the home page</b>, <b class="ui">Show in Deals</b>.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <b>Price &amp; stock</b> card: <b class="ui">Price (RM)</b> (empty = "Request quote"),
+          <b class="ui">Compare-at (RM)</b> for a discount, <b class="ui">Stock</b>,
+          <b class="ui">Sort order</b> (lower numbers appear first in the category).
+        </li>
+        <li>
+          <b>Description &amp; details</b> card:
+          <ul>
+            <li><b class="ui">Short description</b>: one sentence for cards and search results.</li>
+            <li>
+              <b class="ui">Description</b>: 120–300 words in your own words (a word counter helps).
+              Describe the instrument (shape, pattern, what it is designed for), never treatment
+              results.
+            </li>
+            <li><b class="ui">Typical uses</b> and <b class="ui">Features</b>: one per line.</li>
+            <li>
+              <b class="ui">Material</b>, <b class="ui">Finish</b>, <b class="ui">Size / length</b>:
+              only facts you can confirm (e.g. "18/8 stainless steel" if confirmed for that item).
+            </li>
+            <li><b class="ui">Care &amp; sterilisation</b>: optional care notes.</li>
+            <li>
+              <b class="ui">Search synonyms</b>: other words customers type, e.g. "fig 7 forceps,
+              upper premolar forceps" (helps the site search).
+            </li>
+            <li><b class="ui">Related products</b>: choose items shown as "Often bought with".</li>
+          </ul>
+        </li>
+        <li>
+          <b>FAQs</b> card (optional): <b class="ui">Add FAQ</b> → question and answer. Only real
+          questions customers ask.
+        </li>
+        <li>
+          <b>Search engine listing</b> card (optional): <b class="ui">Meta title</b> and
+          <b class="ui">Meta description</b> (140–160 characters) with a live <b>Google preview</b>.
+          Leave empty and the site writes good ones automatically.
+        </li>
+        <li>Press <b class="ui">Create product</b>. You are taken to the product's edit page.</li>
+        <li>Now upload photos in the <b class="ui">Photos</b> card (chapter 5).</li>
+      </ol>
+      <div class="box warn">
+        <p>
+          <b>Never add facts you can't prove:</b> no CE/ISO/FDA certifications, steel grades,
+          warranties, reviews or "trusted by" claims unless you have documents. Malaysian/British
+          spelling: colour, sterilise, catalogue.
+        </p>
+      </div>
+    </section>
+
+    <!-- 7-8 -->
+    <section class="chapter">
+      <h2>7. Editing, hiding, duplicating, deleting</h2>
+      <ul>
+        <li>
+          <b>Edit:</b> Products → click the product → change → <b class="ui">Save changes</b>.
+        </li>
+        <li>
+          <b>Hide temporarily:</b> untick <b class="ui">Published</b> (or "Live" in Prices &amp;
+          stock). The product disappears from the site but stays in the admin.
+        </li>
+        <li>
+          <b>Duplicate:</b> open a similar product → <b class="ui">Duplicate</b>. A copy is created
+          as a draft; change name, code and slug, then publish. Fastest way to add a family of
+          patterns (Fig. 1, Fig. 2, …).
+        </li>
+        <li>
+          <b>Delete:</b> <b class="ui">Delete</b> → confirm. Permanent (photos too). Its address
+          then forwards to its category automatically. Prefer hiding if unsure.
+        </li>
+        <li>
+          <b>Changing the URL slug</b> of a live product automatically creates a permanent redirect
+          from the old address, so ads and Google links keep working.
+        </li>
+      </ul>
+      <h3>Search and filters</h3>
+      <p>
+        On Products you can search by name, SKU or figure number and filter by category or status
+        (Published, Drafts, Needs photo, No price, Out of stock).
+      </p>
+
+      <h2 style="margin-top: 18pt">8. Options, bulk prices and deals</h2>
+      <h3>Options (variants), e.g. sizes or blade widths</h3>
+      <ol>
+        <li>
+          Product editor → <b class="ui">Options (variants)</b> → <b class="ui">Add option</b>.
+        </li>
+        <li>
+          Fill <b class="ui">Label</b> (e.g. "3 mm blade"), <b class="ui">SKU</b> (e.g.
+          <code>786-302</code>), optional <b class="ui">Price</b> and
+          <b class="ui">Compare-at</b> (empty = product price), <b class="ui">Stock</b>.
+        </li>
+        <li>Reorder with the arrows; <b class="ui">Remove</b> to delete. Save.</li>
+      </ol>
+      <p>
+        Customers pick the option on the product page; the cart and WhatsApp message show the option
+        and its code.
+      </p>
+      <h3>Clinic &amp; bulk pricing (tier prices)</h3>
+      <ol>
+        <li>
+          Product editor → <b class="ui">Clinic &amp; bulk pricing</b> → <b class="ui">Add tier</b>.
+        </li>
+        <li>
+          <b class="ui">From quantity</b> (e.g. 10) and <b class="ui">Price each (RM)</b>;
+          <b class="ui">Applies to</b> the whole product or one option.
+        </li>
+        <li>Save. The product page shows the tier table and the cart applies it automatically.</li>
+      </ol>
+      <h3>Deals</h3>
+      <ol>
+        <li>Set a <b class="ui">Compare-at</b> price higher than the price (the old price).</li>
+        <li>
+          Tick <b class="ui">Show in Deals</b> to list it on <code>/deals</code> and the home page
+          deals strip.
+        </li>
+        <li>
+          Remove the compare-at price when the deal ends. Only genuine discounts; no fake timers.
+        </li>
+      </ol>
+    </section>
+
+    <!-- 9-10 -->
+    <section class="chapter">
+      <h2>9. Kits, categories and the promo bar</h2>
+      <h3>Kits (bundles)</h3>
+      <ol>
+        <li>Admin → <b class="ui">Kits</b> → open a kit or create a new one.</li>
+        <li>
+          <b class="ui">Kit details</b>: name, code, description, bundle price (empty = "Request
+          quote"), stock, Published, Featured on home page.
+        </li>
+        <li>
+          <b class="ui">What's in the kit</b>: add products with quantity (and option if needed).
+          Unpublished products are hidden from the kit on the site.
+        </li>
+        <li>Upload kit photos in <b class="ui">Photos</b>, then <b class="ui">Save kit</b>.</li>
+      </ol>
+      <h3>Categories</h3>
+      <p>
+        Admin → <b class="ui">Categories</b> → a category: name, URL, parent, <b>Page text</b> (the
+        intro above the products and the buying guide below), <b>FAQs</b> and
+        <b>Search engine listing</b>. All 25 categories already have written intros and FAQs; edit
+        them freely. Categories without products are kept out of Google until you add products, so
+        you can fill them at your own pace.
+      </p>
+      <h3>Promo bar (announcement at the top)</h3>
+      <ol>
+        <li>Admin → <b class="ui">Promotions</b> → <b class="ui">Add promotion</b>.</li>
+        <li>
+          Message (e.g. "Clinic bulk orders: ask for tier pricing"), optional link (e.g.
+          <code>/deals</code>) and link text, optional start and end date (Malaysia time).
+        </li>
+        <li>Save. The newest active promotion is shown; visitors can dismiss it.</li>
+        <li>
+          Admin → <b class="ui">Settings</b> → <b class="ui">Default promo bar</b> is shown when no
+          promotion is active.
+        </li>
+      </ol>
+
+      <h2 style="margin-top: 18pt">10. Enquiries and the WhatsApp number</h2>
+      <h3>How customers order today</h3>
+      <ol>
+        <li>
+          The customer adds products to the <b>enquiry cart</b>, fills name, clinic, city and phone.
+        </li>
+        <li>
+          <b>Order on WhatsApp</b> opens WhatsApp with a ready message: product names, codes,
+          quantities, prices and their details. Or they send it by <b>email</b>.
+        </li>
+        <li>
+          Every cart is also saved in Admin → <b class="ui">Enquiries</b>, even if they never press
+          send in WhatsApp.
+        </li>
+      </ol>
+      <h3>Handling enquiries</h3>
+      <ul>
+        <li>
+          Each enquiry shows items, customer details, ad source (e.g. Facebook ad, TikTok, Google)
+          and a <b>WhatsApp reply</b> link.
+        </li>
+        <li>Set the status as you work: <b>new → contacted → quoted → won / lost / spam</b>.</li>
+        <li><b class="ui">Download CSV</b> exports all enquiries to Excel/Google Sheets.</li>
+      </ul>
+      <h3>Changing the WhatsApp number</h3>
+      <p>
+        Admin → <b class="ui">Settings</b> → <b class="ui">WhatsApp number</b> → enter the number in
+        international form, digits only (e.g. <code>601111860592</code>: 60 for Malaysia, no + or
+        spaces) → <b class="ui">Save settings</b>. Every WhatsApp button on the site changes at
+        once.
+      </p>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter">
+      <h2>11. Google Search Console (the TXT record)</h2>
+      <div class="box">
+        <p>
+          <b>What the TXT record is for:</b> it proves to Google that you own aura9.my. It goes in
+          <b>Cloudflare DNS</b>. The <b>sitemap is not uploaded anywhere</b>: it already lives on
+          your site at <code>https://aura9.my/sitemap.xml</code> (updated automatically). You only
+          tell Google its address once, inside Search Console (step 9 below).
+        </p>
+      </div>
+      <h3>A. Add the property and get the TXT code</h3>
+      <ol class="steps">
+        <li>
+          Go to <code>search.google.com/search-console</code> and sign in with the Google account
+          you will use for the business (use the same one for Merchant Center, Analytics and
+          Business Profile).
+        </li>
+        <li>Click the property menu (top left) → <b>Add property</b>.</li>
+        <li>
+          Choose the left box, <b>Domain</b>, type <code>aura9.my</code> (no https, no www) →
+          <b>Continue</b>.
+        </li>
+        <li>
+          Google shows a TXT record like <code>google-site-verification=AbC123…</code> →
+          <b>Copy</b>. (If Google offers to verify automatically through Cloudflare, you can accept
+          that instead and skip part B.)
+        </li>
+      </ol>
+      <h3>B. Add the TXT record in Cloudflare</h3>
+      <ol class="steps" start="5">
+        <li>
+          New tab → <code>dash.cloudflare.com</code> → click <b>aura9.my</b> → <b>DNS</b> →
+          <b>Records</b> → <b>Add record</b>.
+        </li>
+        <li>
+          <b>Type:</b> <code>TXT</code> · <b>Name:</b> <code>@</code> · <b>Content:</b> paste the
+          whole <code>google-site-verification=…</code> text · <b>TTL:</b> Auto → <b>Save</b>. Do
+          not change or delete the existing A and CNAME records.
+        </li>
+        <li>
+          Back in Search Console → <b>Verify</b>. If it says not found, wait 10–30 minutes and press
+          Verify again.
+        </li>
+      </ol>
+      <h3>C. Submit the sitemap and request indexing</h3>
+      <ol class="steps" start="8">
+        <li>In Search Console, select the <b>aura9.my</b> property.</li>
+        <li>
+          Left menu → <b>Sitemaps</b> → in "Add a new sitemap" type <code>sitemap.xml</code> →
+          <b>Submit</b>. Status should become "Success" (it lists pages, categories, products and
+          guides).
+        </li>
+        <li>
+          Top search bar (<b>URL inspection</b>): paste <code>https://aura9.my/</code> →
+          <b>Request indexing</b>. Repeat for one category (e.g.
+          <code>https://aura9.my/instruments/extraction-forceps</code>), one product and one guide.
+        </li>
+        <li>
+          Settings → <b>Users and permissions</b>: add anyone else who should see the reports.
+        </li>
+      </ol>
+      <h3>D. What to check later</h3>
+      <ul>
+        <li>
+          <b>Week 1–2:</b> Indexing → Pages: the number of indexed pages rises. Products without
+          prices/photos may index slower.
+        </li>
+        <li>
+          <b>After ~4 weeks:</b> Experience → <b>Core Web Vitals</b> (mobile). Targets: LCP under
+          2.0 s, INP under 200 ms, CLS under 0.05. Send anything marked "Needs improvement" to your
+          developer.
+        </li>
+        <li>
+          <b>Monthly:</b> Performance (which searches bring visitors) and Enhancements (structured
+          data warnings).
+        </li>
+      </ul>
+    </section>
+
+    <!-- 12-13 -->
+    <section class="chapter">
+      <h2>12. Bing Webmaster Tools</h2>
+      <p>
+        Bing also powers Yahoo, DuckDuckGo and Copilot answers. Do this after Search Console is
+        verified.
+      </p>
+      <ol class="steps">
+        <li>
+          Go to <code>bing.com/webmasters</code> → sign in (a Microsoft, Google or Facebook account
+          works).
+        </li>
+        <li>
+          Choose <b>Import your sites from Google Search Console</b> → <b>Import</b> → allow access
+          → tick <b>aura9.my</b> → <b>Import</b>.
+        </li>
+        <li>
+          That's all: ownership and the sitemap are imported. Check <b>Sitemaps</b> shows
+          <code>https://aura9.my/sitemap.xml</code>.
+        </li>
+      </ol>
+      <p class="muted">
+        Alternative (no Google import): Add site manually → choose <b>DNS / CNAME</b> verification
+        and add the record in Cloudflare like chapter 11-B, or choose <b>HTML meta tag</b> and send
+        the <code>msvalidate.01</code> code to your developer (the website already supports it).
+      </p>
+
+      <h2 style="margin-top: 18pt">13. Google Business Profile</h2>
+      <p>
+        This puts Aura9 Malaysia on Google Search and Maps with your WhatsApp number and website.
+        Because the website shows no public address, set it up as a <b>service-area business</b>.
+      </p>
+      <ol class="steps">
+        <li>
+          Go to <code>business.google.com</code> → <b>Manage now</b> / <b>Add business</b>, using
+          the same Google account as Search Console.
+        </li>
+        <li>
+          Business name: <b>Aura9 Malaysia</b> (exactly as on the website; no extra keywords).
+        </li>
+        <li>
+          Category: choose the closest offered, e.g. <b>Dental supply store</b> or
+          <b>Medical supply store</b>.
+        </li>
+        <li>
+          "Do you want to add a location customers can visit?" → <b>No</b> (keeps the address
+          hidden).
+        </li>
+        <li>"Do you provide deliveries or home and office visits?" → <b>Yes</b>.</li>
+        <li>
+          Service areas: e.g. Kuala Lumpur, Selangor, Putrajaya, then any other states you deliver
+          to.
+        </li>
+        <li>Phone: <code>+60 11-1186 0592</code>. Website: <code>https://aura9.my</code>.</li>
+        <li>
+          <b>Verify</b>: Google chooses the method (video recording, phone/SMS, email or postcard).
+          For a video it usually wants to see your business name, stock/equipment and proof of
+          management (e.g. a business document). Follow its on-screen steps.
+        </li>
+        <li>
+          After verification, complete the profile: description (what you supply, who for), opening
+          hours, real product and packaging photos, logo (use
+          <code>public/brand/aura9-icon-512.png</code>) and a cover photo.
+        </li>
+        <li>
+          Products tab (optional): add your main categories with a photo and a link to the matching
+          page on aura9.my.
+        </li>
+        <li>
+          <b>Reviews:</b> after each sale, send customers the "Ask for reviews" link from the
+          profile. Never buy, write or swap reviews.
+        </li>
+      </ol>
+      <div class="box">
+        <p>
+          If you later want a public address on the website, send it to your developer: the site
+          then also shows it in the footer and Google structured data.
+        </p>
+      </div>
+    </section>
+
+    <!-- 14-15 -->
+    <section class="chapter">
+      <h2>14. WhatsApp Business setup</h2>
+      <p>
+        Your WhatsApp account on +60 11-1186 0592 is where website orders arrive. Set it up in the
+        WhatsApp Business app → <b>Settings → Business tools</b>:
+      </p>
+      <ol class="steps">
+        <li>
+          <b>Business profile:</b> name "Aura9 Malaysia", category (Medical &amp; Health or Shopping
+          &amp; Retail), short description, website <code>https://aura9.my</code>, email (when you
+          have one), hours. Profile photo: the Aura9 icon.
+        </li>
+        <li>
+          <b>Greeting message</b> (first contact): e.g. "Thanks for contacting Aura9 Malaysia. Send
+          us your list of instruments (names or catalogue codes) and we'll reply with stock, price
+          and delivery."
+        </li>
+        <li><b>Away message</b> outside your hours.</li>
+        <li>
+          <b>Quick replies</b> (type "/" to use): e.g. <code>/price</code>, <code>/delivery</code>,
+          <code>/payment</code>, <code>/catalogue</code> (link
+          <code>https://aura9.my/catalogue</code>).
+        </li>
+        <li>
+          <b>Labels:</b> New enquiry, Quoted, Paid, Dispatched: matches the statuses in Admin →
+          Enquiries.
+        </li>
+        <li>
+          Optional <b>WhatsApp catalogue</b>: you can add best sellers, but the website is the full,
+          always up-to-date catalogue; link to product pages instead of duplicating everything.
+        </li>
+      </ol>
+      <div class="box">
+        <p>
+          Website orders arrive as a ready message listing names, codes, quantities and prices, so
+          you can reply with a quote straight away.
+        </p>
+      </div>
+
+      <h2 style="margin-top: 18pt">15. Analytics: GA4, Meta Pixel and TikTok Pixel</h2>
+      <p>
+        The website already contains the tracking code. It switches on as soon as the IDs are added,
+        and it only runs for visitors who <b>accept cookies</b> (Malaysian PDPA banner). It tracks:
+        product views, add to cart, WhatsApp opened (= checkout started) and enquiry sent (= lead).
+      </p>
+      <h3>A. Create the accounts and copy the IDs</h3>
+      <table>
+        <tr>
+          <th>Service</th>
+          <th>Where</th>
+          <th>Copy this</th>
+          <th>Vercel variable name</th>
+        </tr>
+        <tr>
+          <td>Google Analytics 4</td>
+          <td>
+            analytics.google.com → Admin → Create property (time zone Malaysia, currency MYR) → Web
+            stream <code>https://aura9.my</code>
+          </td>
+          <td>Measurement ID <code>G-XXXXXXX</code></td>
+          <td><code>NEXT_PUBLIC_GA4_ID</code></td>
+        </tr>
+        <tr>
+          <td>Meta Pixel</td>
+          <td>business.facebook.com → Events Manager → Connect data → Web → Meta Pixel</td>
+          <td>Pixel ID (numbers)</td>
+          <td><code>NEXT_PUBLIC_META_PIXEL_ID</code></td>
+        </tr>
+        <tr>
+          <td>Meta domain verification</td>
+          <td>
+            Business Settings → Brand safety → Domains → Add <code>aura9.my</code> → Meta-tag option
+          </td>
+          <td>The <code>content="…"</code> code only</td>
+          <td><code>NEXT_PUBLIC_META_DOMAIN_VERIFICATION</code></td>
+        </tr>
+        <tr>
+          <td>TikTok Pixel</td>
+          <td>ads.tiktok.com → Tools → Events → Web events → Set up → Manually install</td>
+          <td>Pixel ID</td>
+          <td><code>NEXT_PUBLIC_TIKTOK_PIXEL_ID</code></td>
+        </tr>
+      </table>
+      <p class="muted">
+        Meta domain verification can also be done with a DNS TXT record in Cloudflare (same steps as
+        chapter 11-B) instead of the variable.
+      </p>
+      <h3>B. Add them to the website (or send them to your developer)</h3>
+      <ol class="steps">
+        <li>
+          vercel.com → project <b>aura-dental-3j7j</b> → <b>Settings → Environment Variables</b>.
+        </li>
+        <li>
+          For each ID: <b>Key</b> = the variable name above, <b>Value</b> = the ID, Environment =
+          <b>Production</b> → <b>Save</b>.
+        </li>
+        <li>
+          <b>Deployments</b> → the latest deployment → <b>⋯ → Redeploy</b>. IDs take effect only
+          after a redeploy.
+        </li>
+      </ol>
+      <h3>C. Mark the important events (GA4)</h3>
+      <p>
+        GA4 → Admin → Events (after the first visits appear): mark
+        <code>begin_checkout</code> (WhatsApp opened) and <code>generate_lead</code> (enquiry sent)
+        as <b>key events</b>. Link GA4 to Search Console: Admin → Product links → Search Console
+        links.
+      </p>
+    </section>
+
+    <!-- 15 D, 16 -->
+    <section class="chapter">
+      <h3 style="margin-top: 0">D. Check that tracking works</h3>
+      <ol class="steps">
+        <li>
+          Open <code>https://aura9.my</code> in a private/incognito window → press <b>Accept</b> on
+          the cookie banner.
+        </li>
+        <li>Open a product, add it to the cart, open the cart, press Order on WhatsApp.</li>
+        <li>
+          <b>GA4:</b> Reports → Realtime shows you, with <code>view_item</code>,
+          <code>add_to_cart</code>, <code>begin_checkout</code>.
+        </li>
+        <li>
+          <b>Meta:</b> install the "Meta Pixel Helper" Chrome extension: it shows PageView,
+          ViewContent, AddToCart, InitiateCheckout (Lead after sending an enquiry). Events Manager →
+          Test events shows the same.
+        </li>
+        <li>
+          <b>TikTok:</b> "TikTok Pixel Helper" extension: PageView, ViewContent, AddToCart,
+          InitiateCheckout (SubmitForm on enquiry).
+        </li>
+        <li>In another private window press <b>Decline</b>: no tracking should load.</li>
+      </ol>
+      <p class="muted">
+        For ads, add UTM tags to ad links (e.g.
+        <code>?utm_source=facebook&amp;utm_campaign=clinics_kl</code>): the source is saved with
+        each enquiry in the admin.
+      </p>
+
+      <h2 style="margin-top: 18pt">16. Google Merchant Center and Meta catalogue</h2>
+      <div class="box warn">
+        <p>
+          <b>Do this only after products have real prices and photos.</b> The feeds include only
+          products with both, so today they are empty. Merchant Center also requires your delivery
+          and returns terms (chapter 18).
+        </p>
+      </div>
+      <h3>Google Merchant Center (free shopping listings)</h3>
+      <ol class="steps">
+        <li>
+          <code>merchants.google.com</code> → create the account with the same Google account.
+          Business name <b>Aura9 Malaysia</b>, country <b>Malaysia</b>, website
+          <code>https://aura9.my</code>.
+        </li>
+        <li>
+          Website verification: automatic when Search Console uses the same account (otherwise
+          follow its tag/DNS option).
+        </li>
+        <li>
+          <b>Shipping and returns:</b> Settings → Shipping and returns → add delivery times/fees for
+          Malaysia and your return policy (same as the website's Shipping &amp; Returns page).
+        </li>
+        <li>
+          Products → <b>Add products → Add products from a file → Enter a link to your file</b>:
+          <code>https://aura9.my/feeds/google-merchant.xml</code>, schedule <b>daily</b>.
+        </li>
+        <li>
+          After the first fetch, check <b>Products → Needs attention</b> and the Diagnostics for
+          issues. Medical-instrument items can be reviewed or restricted for ads; free listings come
+          first.
+        </li>
+      </ol>
+      <h3>Meta catalogue (Facebook/Instagram shopping and ads)</h3>
+      <ol class="steps">
+        <li>
+          business.facebook.com → <b>Commerce Manager</b> → Add catalogue → type <b>Ecommerce</b>.
+        </li>
+        <li>
+          Catalogue → <b>Data sources → Add items → Data feed → Scheduled feed</b>:
+          <code>https://aura9.my/feeds/meta-catalog.csv</code>, currency MYR, daily.
+        </li>
+        <li>
+          Connect the catalogue to your Meta Pixel (Events Manager → Settings) so dynamic product
+          ads work.
+        </li>
+      </ol>
+
+      <h2 style="margin-top: 18pt">17. Online payments (Phase 7)</h2>
+      <p>
+        Planned, not built yet. WhatsApp ordering stays; a <b>Pay online</b> button is added for
+        carts where every item has a price. Customers pay by <b>FPX online banking</b> or
+        <b>card</b> on the payment provider's secure page; the site confirms the payment, saves the
+        order, and emails the customer and you. A new <b>Orders</b> screen in the admin tracks paid
+        → packed → dispatched (with courier and tracking number, which emails the customer).
+      </p>
+      <p>
+        <b>To start, you choose a provider and open an account</b> (Billplz, Stripe Malaysia or
+        ToyyibPay), which needs your <b>SSM registration</b>, a business bank account and ID. Also
+        needed: delivery fees, returns policy, an order email address (e.g. orders@aura9.my), and
+        your accountant's advice on receipts/SST/e-Invoicing.
+      </p>
+    </section>
+
+    <!-- 18 -->
+    <section class="chapter">
+      <h2>18. Everything left: master checklist</h2>
+      <table>
+        <tr>
+          <th style="width: 4%">#</th>
+          <th style="width: 44%">Task</th>
+          <th>Where / how</th>
+          <th style="width: 14%">Who</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td><b>Replace the Supabase secret key and admin password</b></td>
+          <td>Chapter 2 (security box)</td>
+          <td>You → developer</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Vercel <b>Pro</b> plan (Hobby is for non-commercial sites)</td>
+          <td>Vercel → Settings → Billing</td>
+          <td>You</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><b>Prices</b> for all products</td>
+          <td>Admin → Prices &amp; stock (chapter 4)</td>
+          <td>You</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><b>Real photos</b>, best sellers first</td>
+          <td>Admin → Products → Photos (chapter 5)</td>
+          <td>You</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Google Search Console + sitemap</td>
+          <td>Chapter 11</td>
+          <td>You</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Bing Webmaster Tools</td>
+          <td>Chapter 12</td>
+          <td>You</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Google Business Profile</td>
+          <td>Chapter 13</td>
+          <td>You</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>WhatsApp Business profile, greeting, quick replies</td>
+          <td>Chapter 14</td>
+          <td>You</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>GA4, Meta Pixel, TikTok Pixel IDs + check</td>
+          <td>Chapter 15</td>
+          <td>You (+ developer)</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>
+            <b>Delivery and returns details</b>: West/East Malaysia delivery times, fee or
+            free-shipping threshold, couriers, return window
+          </td>
+          <td>
+            Send to developer (shown on Shipping &amp; Returns page, needed for Merchant Center and
+            payments)
+          </td>
+          <td>You → developer</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>Contact email (e.g. hello@aura9.my) and business hours</td>
+          <td>
+            Send to developer; email needs a mail provider (Google Workspace, Zoho) whose DNS
+            records go in Cloudflare
+          </td>
+          <td>You → developer</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td>Social profile links (Instagram, Facebook, TikTok)</td>
+          <td>Send to developer (footer + Google data)</td>
+          <td>You</td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td>Registered business name, SSM number, MDA licence (if any)</td>
+          <td>Send to developer: shown in footer only when given</td>
+          <td>You</td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td>
+            Lawyer review of Privacy and Terms pages (and a Bahasa Malaysia privacy notice if
+            advised)
+          </td>
+          <td><code>/privacy</code>, <code>/terms</code></td>
+          <td>You + lawyer</td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td>
+            Catalogue PDF: keep or remove the second number (+60 19-774 7890) and the company line
+            on the cover
+          </td>
+          <td>Decide; developer updates the file</td>
+          <td>You</td>
+        </tr>
+        <tr>
+          <td>16</td>
+          <td>Merchant Center + Meta catalogue</td>
+          <td>Chapter 16, after 3, 4 and 10</td>
+          <td>You</td>
+        </tr>
+        <tr>
+          <td>17</td>
+          <td>Online payments decision</td>
+          <td>Chapter 17</td>
+          <td>You</td>
+        </tr>
+        <tr>
+          <td>18</td>
+          <td>
+            Guides 3–8 (outlines ready). Guide 4 needs the dental schools you supply and their
+            lists; guide 8 needs delivery/payment terms
+          </td>
+          <td><code>docs/guide-outlines.md</code></td>
+          <td>Developer (+ your input)</td>
+        </tr>
+        <tr>
+          <td>19</td>
+          <td>Luxators: tell us if you stock them (category copy currently does not claim it)</td>
+          <td>Send to developer</td>
+          <td>You</td>
+        </tr>
+        <tr>
+          <td>20</td>
+          <td>
+            Add more products from the PDF catalogue (over 1,000 codes are already extracted, ready
+            to import as drafts)
+          </td>
+          <td>Developer imports as unpublished drafts; you add prices/photos and publish</td>
+          <td>Developer + you</td>
+        </tr>
+      </table>
+      <h3>Regular routine</h3>
+      <ul>
+        <li><b>Daily:</b> Admin → Enquiries; update statuses; reply on WhatsApp.</li>
+        <li>
+          <b>Weekly:</b> prices/stock up to date; add photos; check the Dashboard counts "need a
+          photo" and "missing price".
+        </li>
+        <li>
+          <b>Monthly:</b> Search Console Performance and Pages; GA4 key events; Merchant Center
+          diagnostics. Ask your developer to run the link check (<code>npm run launch:check</code>).
+        </li>
+      </ul>
+    </section>
+
+    <!-- 19 -->
+    <section class="chapter">
+      <h2>19. Troubleshooting</h2>
+      <table>
+        <tr>
+          <th style="width: 36%">Problem</th>
+          <th>What to check</th>
+        </tr>
+        <tr>
+          <td>A change doesn't show on the site</td>
+          <td>
+            Refresh the page (or open it in a private window). Saves update the site within seconds.
+            Check the product is <b>Published</b> and its category is published.
+          </td>
+        </tr>
+        <tr>
+          <td>Product missing from the site</td>
+          <td>Published ticked? Category published? Search the admin by SKU.</td>
+        </tr>
+        <tr>
+          <td>Shows "Request quote"</td>
+          <td>Price is empty. Add it in Prices &amp; stock.</td>
+        </tr>
+        <tr>
+          <td>Shows a drawing instead of a photo</td>
+          <td>No photo uploaded yet: Products → product → Photos → Add photos.</td>
+        </tr>
+        <tr>
+          <td>Photo upload fails</td>
+          <td>
+            Use an up-to-date Chrome, Edge or Safari; try fewer photos at once; check your login
+            hasn't expired (sign in again).
+          </td>
+        </tr>
+        <tr>
+          <td>Can't sign in to the admin</td>
+          <td>
+            Correct email/password? Reset in Supabase → Authentication → Users. The email must be on
+            the admin allowlist (ask your developer).
+          </td>
+        </tr>
+        <tr>
+          <td>WhatsApp button opens the wrong number</td>
+          <td>Admin → Settings → WhatsApp number.</td>
+        </tr>
+        <tr>
+          <td>Website shows a certificate or "too many redirects" error</td>
+          <td>
+            Cloudflare: both website records must be <b>DNS only</b> (grey). Vercel → Domains:
+            <code>aura9.my</code> = Production, <code>www.aura9.my</code> = redirect to
+            <code>aura9.my</code>.
+          </td>
+        </tr>
+        <tr>
+          <td>Google not showing new pages</td>
+          <td>
+            Normal for the first weeks. Use URL inspection → Request indexing for important pages;
+            make sure the sitemap shows "Success".
+          </td>
+        </tr>
+        <tr>
+          <td>Old product address after a slug change</td>
+          <td>Forwarded automatically (Admin → Redirects lists them).</td>
+        </tr>
+      </table>
+      <div class="box">
+        <p>
+          For anything not covered here, contact your developer with: the page address, what you
+          did, what you expected, and a screenshot.
+        </p>
+      </div>
+    </section>
+  </body>
+</html>
