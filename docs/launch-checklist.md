@@ -19,17 +19,17 @@ npx playwright test tests/e2e/a11y.spec.ts
 
 ## 0. Status at the end of Phase 8 (4 December 2026)
 
-| Check                                                                        | Result                                                       |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Broken links / redirect chains (live, 43 sitemap URLs, 65 internal links)    | ✅ none                                                      |
-| Sitemap URLs: 200, indexable, self-canonical                                 | ✅ all                                                       |
-| Structured data + titles/descriptions (`npm run seo:check`, 63 pages)        | ✅ 0 errors, 0 warnings                                      |
-| Accessibility: axe WCAG 2.2 AA on every public page, mobile + desktop        | ✅ 0 violations                                              |
-| Lighthouse (mobile, simulated throttling): home / category / product / guide | ✅ Perf 93–95, A11y 100, Best practices 100, SEO 100, CLS 0  |
-| e2e tests (local + live)                                                     | ✅ pass                                                      |
-| Products with a price                                                        | ☐ 0 of 24 (all show "Request quote")                         |
-| Products with a real photo                                                   | ☐ 0 of 24 (placeholders)                                     |
-| Custom domain `aura9.my`                                                     | ☐ still points at another host (37.187.248.123, answers 403) |
+| Check                                                                        | Result                                                                                                                                    |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Broken links / redirect chains (live, 43 sitemap URLs, 65 internal links)    | ✅ none                                                                                                                                   |
+| Sitemap URLs: 200, indexable, self-canonical                                 | ✅ all                                                                                                                                    |
+| Structured data + titles/descriptions (`npm run seo:check`, 63 pages)        | ✅ 0 errors, 0 warnings                                                                                                                   |
+| Accessibility: axe WCAG 2.2 AA on every public page, mobile + desktop        | ✅ 0 violations                                                                                                                           |
+| Lighthouse (mobile, simulated throttling): home / category / product / guide | ✅ Perf 93–95, A11y 100, Best practices 100, SEO 100, CLS 0                                                                               |
+| e2e tests (local + live on aura9.my)                                         | ✅ 78 pass                                                                                                                                |
+| Products with a price                                                        | ☐ 0 of 24 (all show "Request quote")                                                                                                      |
+| Products with a real photo                                                   | ☐ 0 of 24 (placeholders)                                                                                                                  |
+| Custom domain `aura9.my`                                                     | ✅ live on Vercel via Cloudflare DNS (DNS only), HTTPS, www and http redirect to https://aura9.my, vercel.app noindexed (6 December 2026) |
 
 Lab Lighthouse runs report LCP around 2.9–3.0 s on simulated slow 4G. The brief's target (LCP < 2.0 s) is measured on real users: check it in Search Console → Core Web Vitals about 28 days after launch (step 9).
 
@@ -47,24 +47,24 @@ Lab Lighthouse runs report LCP around 2.9–3.0 s on simulated slow 4G. The brie
 
 ## 2. Connect the domain (Vercel + DNS)
 
-1. ☐ Vercel → project **aura-dental-3j7j** → Settings → Domains → add `aura9.my` and `www.aura9.my`.
+1. ✅ Vercel → project **aura-dental-3j7j** → Settings → Domains → add `aura9.my` and `www.aura9.my`.
    - Set `aura9.my` as the primary domain.
    - Set `www.aura9.my` to redirect (308) to `aura9.my`. The app also redirects www → apex in one hop.
-2. ☐ At your domain registrar's DNS settings, create **exactly the records Vercel shows** on the Domains page. Usually that is:
+2. ✅ At your domain registrar's DNS settings, create **exactly the records Vercel shows** on the Domains page. Usually that is:
    - an `A` record for the apex (`@`);
    - a `CNAME` for `www` pointing to Vercel.
 
    Delete the old `A` record that points to 37.187.248.123. Keep any MX/TXT email records.
 
-3. ☐ Wait until Vercel shows both domains as **Valid Configuration**. It issues HTTPS certificates automatically.
-4. ☐ Vercel → Settings → Environment Variables (Production): set `NEXT_PUBLIC_SITE_URL` = `https://aura9.my`, then **redeploy**. This one value switches:
+3. ✅ Wait until Vercel shows both domains as **Valid Configuration**. It issues HTTPS certificates automatically. Done 6 December 2026: DNS is on Cloudflare (nameservers `donna`/`felipe`), with both records on **DNS only**. Keep them grey: Cloudflare's proxy breaks Vercel's certificate checks.
+4. ✅ Vercel → Settings → Environment Variables (Production): set `NEXT_PUBLIC_SITE_URL` = `https://aura9.my`, then **redeploy**. This one value switches:
    - canonicals, sitemaps, feeds and `robots.txt` to aura9.my;
    - `X-Robots-Tag: noindex` on the old vercel.app address and on preview deployments, so they don't compete with the real domain.
-5. ☐ Supabase → Authentication → URL Configuration:
+5. ✅ Supabase → Authentication → URL Configuration:
    - Set **Site URL** to `https://aura9.my`.
    - Add `https://aura9.my/**` to **Redirect URLs**. Password reset emails then link to the right site.
-6. ☐ GitHub → repo → Settings → Secrets: if CI uses `NEXT_PUBLIC_SITE_URL`, leave it as `http://localhost:3000`. CI builds locally and must not change.
-7. ✅/☐ Ask me to run `npm run launch:check -- https://aura9.my`. On the custom domain it also checks that:
+6. ✅ CI keeps `NEXT_PUBLIC_SITE_URL=http://localhost:3000` (set in the workflow). It builds locally and must not change.
+7. ✅ Ask me to run `npm run launch:check -- https://aura9.my`. On the custom domain it also checks that:
    - `http://aura9.my` → `https://aura9.my` in one hop;
    - `www.aura9.my` → `https://aura9.my` in one hop;
    - the canonical host is **not** noindexed.
