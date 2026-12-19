@@ -99,6 +99,17 @@ export async function SiteFooter({
             © <CopyrightYear /> {isFilled(legal.entityName) ? legal.entityName : siteConfig.name}
             {isFilled(legal.registrationNo) ? ` (${legal.registrationNo})` : ""}
           </p>
+          <p>
+            Website by{" "}
+            <a
+              href="https://rapidnextech.com"
+              target="_blank"
+              rel="noopener"
+              className="hover:text-accent-700 hover:underline"
+            >
+              RapidNexTech
+            </a>
+          </p>
           {isFilled(legal.mdaLicenceNo) ? <p>MDA licence no. {legal.mdaLicenceNo}</p> : null}
           <CookieSettingsLink />
           <p>Instruments for dental professionals. Prices in {siteConfig.currency}.</p>
