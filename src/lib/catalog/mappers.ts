@@ -113,7 +113,7 @@ export function mapProduct(
     variants,
     bulkTiers,
     images,
-    primaryImage: images[0] ?? placeholderImage(categorySlug, row.name),
+    primaryImage: images[0] ?? placeholderImage(row.name),
     updatedAt: row.updated_at,
   };
 }
@@ -155,7 +155,7 @@ export function mapKit(
           : [];
       }),
     images,
-    primaryImage: images[0] ?? placeholderImage(categorySlug, row.name),
+    primaryImage: images[0] ?? placeholderImage(row.name),
     updatedAt: row.updated_at,
   };
 }

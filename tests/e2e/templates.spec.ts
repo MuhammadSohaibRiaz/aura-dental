@@ -1,69 +1,141 @@
 import { expect, test } from "@playwright/test";
 
-// Phase 3 templates. Requires the seeded catalogue (scripts 010-011); skipped when
-// the build ran without Supabase (CI fallback mode has no products).
+// Catalogue templates. Requires scripts 015-017 in the database; skipped when the
+// build ran without Supabase (CI fallback mode has no products).
+
+const PRODUCTS = [
+  { slug: "examination-set", name: "Examination Set", price: "45.00" },
+  { slug: "tweezers", name: "Tweezers", price: "12.00" },
+  { slug: "probe", name: "Probe", price: "12.00" },
+  { slug: "mirror-handle", name: "Mirror Handle", price: "10.00" },
+  { slug: "ball-burnisher", name: "Ball Burnisher", price: "14.00" },
+  { slug: "weingart-plier", name: "Weingart Plier", price: "100.00" },
+  { slug: "iris-scissors-straight", name: "Iris Scissors, Straight", price: "50.00" },
+  { slug: "iris-scissors-curved", name: "Iris Scissors, Curved", price: "50.00" },
+  { slug: "mathieu-needle-holder", name: "Mathieu Needle Holder", price: "75.00" },
+];
 
 test.describe("catalogue templates", () => {
   test.beforeEach(async ({ request }) => {
-    const res = await request.get("/product/coupland-elevator");
-    test.skip(res.status() !== 200, "No seeded catalogue in this build");
+    // The sitemap lists published products; an unknown product can answer 200 before its 404.
+    const sitemap = await (await request.get("/sitemaps/products.xml")).text();
+    test.skip(
+      !sitemap.includes("/product/examination-set"),
+      "Scripts 015-017 not in this database",
+    );
   });
 
-  test("instruments hub lists categories", async ({ page }) => {
+  for (const path of ["/", "/catalogue"]) {
+    test(`${path} shows the popular products with their prices`, async ({ page }) => {
+      await page.goto(path);
+      for (const p of PRODUCTS) {
+        const card = page
+          .locator("article")
+          .filter({ has: page.getByRole("link", { name: p.name, exact: true }) });
+        await expect(card).toContainText(`RM ${p.price}`);
+        await expect(card).toContainText("In stock");
+      }
+    });
+  }
+
+  for (const p of PRODUCTS) {
+    test(`${p.name}: one price on page, metadata, structured data and WhatsApp`, async ({
+      page,
+    }) => {
+      await page.goto(`/product/${p.slug}`);
+      const main = page.locator("main");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(p.name);
+      await expect(main.getByText(`RM ${p.price}`).first()).toBeVisible();
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+        "content",
+        new RegExp(`RM ${p.price.replace(".", "\\.")}`),
+      );
+      const ld = await page
+        .locator('script[type="application/ld+json"]')
+        .evaluateAll((els) => els.flatMap((e) => [JSON.parse(e.textContent ?? "{}")].flat()));
+      const offer = ld.find((x) => x["@type"] === "Product").offers;
+      expect(Number(offer.price ?? offer.lowPrice)).toBe(Number(p.price));
+      if (offer.highPrice) expect(Number(offer.highPrice)).toBe(Number(p.price));
+      const wa = main.getByRole("link", { name: "Order on WhatsApp" }).first();
+      const href = decodeURIComponent((await wa.getAttribute("href")) ?? "");
+      expect(href).toMatch(/^https:\/\/wa\.me\/601111860592\?text=/);
+      expect(href).toContain(`= RM ${p.price}`);
+      // Internal SKUs and claims the owner ruled out never appear.
+      await expect(main).not.toContainText(/A9-|tungsten|carbide/i);
+      const img = main.locator("img").first();
+      await expect(img).toHaveCSS("object-fit", "contain");
+      expect(await img.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
+    });
+  }
+
+  test("examination set: the chosen size is in the WhatsApp message", async ({ page }) => {
+    await page.goto("/product/examination-set");
+    for (const size of ["Small", "Medium", "Large"]) {
+      await page.locator("label", { hasText: size }).click();
+      const wa = page.locator("main").getByRole("link", { name: "Order on WhatsApp" }).first();
+      await expect
+        .poll(async () => decodeURIComponent((await wa.getAttribute("href")) ?? ""))
+        .toContain(`Examination Set, ${size} × 1 = RM 45.00`);
+    }
+  });
+
+  test("instruments hub lists only categories with products", async ({ page }) => {
     await page.goto("/instruments");
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.getByRole("link", { name: /Extraction Forceps/ }).first()).toBeVisible();
+    await expect(page.locator("main").getByRole("link", { name: /Scissors/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Extraction Forceps/ })).toHaveCount(0);
+    await expect(page.locator("main")).not.toContainText("Ask for availability");
   });
 
   test("category page: breadcrumbs, grid, sort, canonical", async ({ page }) => {
-    await page.goto("/instruments/extraction-forceps");
-    await expect(page.getByRole("heading", { level: 1, name: "Extraction Forceps" })).toBeVisible();
+    await page.goto("/instruments/surgical-scissors");
     await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("Instruments");
-    await expect(page.locator("article")).toHaveCount(4);
+    await expect(page.locator("article")).toHaveCount(2);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
-      /\/instruments\/extraction-forceps$/,
+      /\/instruments\/surgical-scissors$/,
     );
     await page.getByLabel("Sort").selectOption("name");
-    await expect(page.locator("article h3").first()).toContainText("Extraction Forceps Fig. 1");
+    await expect(page.locator("article h3").first()).toContainText("Curved");
   });
 
-  test("empty category is noindex with a WhatsApp prompt", async ({ page }) => {
-    await page.goto("/instruments/scalpel-handles");
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    await expect(page.getByRole("link", { name: "Ask on WhatsApp" })).toBeVisible();
+  test("hidden products, empty categories and deals redirect for now", async ({ request }) => {
+    for (const path of [
+      "/product/coupland",
+      "/product/coupland-elevator",
+      "/product/mathieu-needle-holder-14-cm",
+      "/instruments/extraction-forceps",
+      "/deals",
+    ]) {
+      const res = await request.get(path, { maxRedirects: 0 });
+      expect(res.status(), path).toBe(307);
+      expect(res.headers()["location"], path).toMatch(/\/instruments$/);
+    }
   });
 
-  test("product page: variants change SKU and WhatsApp message", async ({ page }) => {
-    await page.goto("/product/coupland-elevator");
-    await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.getByText("Request quote").first()).toBeVisible();
-    await page.locator("label", { hasText: "No. 3 (Fig. 3C), wide" }).click();
-    await expect(page.getByRole("radio", { name: "No. 3 (Fig. 3C), wide" })).toBeChecked();
-    const wa = page.locator("main").getByRole("link", { name: "Order on WhatsApp" }).first();
-    const href = decodeURIComponent((await wa.getAttribute("href")) ?? "");
-    expect(href).toMatch(/^https:\/\/wa\.me\/601111860592\?text=/);
-    expect(href).toContain("786-304");
-    expect(href).toContain("No. 3");
+  test("Deals is not linked anywhere while there are none", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator('a[href="/deals"]')).toHaveCount(0);
   });
 
   test("add to cart updates the header badge", async ({ page }) => {
-    await page.goto("/product/columbia-curette-13-14");
+    await page.goto("/product/tweezers");
     await page.getByRole("button", { name: "Add to cart" }).locator("visible=true").first().click();
     await expect(page.getByRole("link", { name: /Enquiry cart, 1 item/ })).toBeVisible();
   });
 
-  test("kits page lists kit contents", async ({ page }) => {
+  test("sets page shows the examination set, not the old kits", async ({ page }) => {
     await page.goto("/kits");
-    await expect(page.locator("#basic-extraction-kit")).toContainText("Coupland");
+    await expect(page.locator("article")).toHaveCount(1);
+    await expect(page.locator("article")).toContainText("Examination Set");
   });
 
-  test("search finds by figure number and SKU", async ({ page }) => {
-    await page.goto("/search?q=fig%2018");
-    await expect(page.locator("article").first()).toContainText("Fig. 18");
-    await page.goto("/search?q=786-906");
-    await expect(page.locator("article").first()).toContainText("Columbia");
+  test("search finds new products and none of the hidden ones", async ({ page }) => {
+    await page.goto("/search?q=scissors");
+    await expect(page.locator("article").first()).toContainText("Iris Scissors");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await page.goto("/search?q=coupland");
+    await expect(page.locator("article")).toHaveCount(0);
   });
 
   for (const path of [
@@ -73,7 +145,6 @@ test.describe("catalogue templates", () => {
     "/shipping-returns",
     "/privacy",
     "/terms",
-    "/deals",
     "/catalogue",
   ]) {
     test(`${path} renders with one h1`, async ({ page }) => {

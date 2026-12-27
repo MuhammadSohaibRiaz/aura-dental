@@ -1,0 +1,86 @@
+[
+  {
+    "id": "864d0524-6e87-4c14-8604-2bc118ec9b9e",
+    "product_id": "a4e93449-07d0-416e-b151-c88bdee4ed92",
+    "label": "No. 2 (Fig. 2C), medium",
+    "sku": "786-303",
+    "price": null,
+    "compare_at_price": null,
+    "stock": "in_stock",
+    "sort_order": 20,
+    "created_at": "2026-11-26T22:20:53.723168+00:00",
+    "updated_at": "2026-11-26T22:20:53.723168+00:00"
+  },
+  {
+    "id": "93540d40-8554-4485-8f38-f774f4336be2",
+    "product_id": "8e4167c0-d8c0-4ee9-8aa1-5c0b9a56e99a",
+    "label": "15 cm",
+    "sku": "786-461-15",
+    "price": null,
+    "compare_at_price": null,
+    "stock": "in_stock",
+    "sort_order": 10,
+    "created_at": "2026-11-26T22:20:53.723168+00:00",
+    "updated_at": "2026-11-26T22:20:53.723168+00:00"
+  },
+  {
+    "id": "a18d8c56-5df3-4a21-826d-46b0848b4e91",
+    "product_id": "c441dbe4-db53-4544-8a71-6b9012a6504e",
+    "label": "Coupland Mini (Variant)",
+    "sku": "COakr-",
+    "price": 25,
+    "compare_at_price": 30,
+    "stock": "in_stock",
+    "sort_order": 10,
+    "created_at": "2026-12-07T13:31:31.61847+00:00",
+    "updated_at": "2026-12-07T13:31:31.61847+00:00"
+  },
+  {
+    "id": "a2af1086-3fa2-4d0d-9ccf-daa18676753a",
+    "product_id": "a4e93449-07d0-416e-b151-c88bdee4ed92",
+    "label": "No. 3 (Fig. 3C), wide",
+    "sku": "786-304",
+    "price": null,
+    "compare_at_price": null,
+    "stock": "in_stock",
+    "sort_order": 30,
+    "created_at": "2026-11-26T22:20:53.723168+00:00",
+    "updated_at": "2026-11-26T22:20:53.723168+00:00"
+  },
+  {
+    "id": "af72d267-cafa-4d57-aa7b-13e6f55583f6",
+    "product_id": "a4e93449-07d0-416e-b151-c88bdee4ed92",
+    "label": "No. 1 (Fig. 1C), narrow",
+    "sku": "786-302",
+    "price": null,
+    "compare_at_price": null,
+    "stock": "in_stock",
+    "sort_order": 10,
+    "created_at": "2026-11-26T22:20:53.723168+00:00",
+    "updated_at": "2026-11-26T22:20:53.723168+00:00"
+  },
+  {
+    "id": "c2c81c31-9c15-4316-b78f-f6defd1a282e",
+    "product_id": "8e4167c0-d8c0-4ee9-8aa1-5c0b9a56e99a",
+    "label": "20 cm",
+    "sku": "786-461-20",
+    "price": null,
+    "compare_at_price": null,
+    "stock": "in_stock",
+    "sort_order": 30,
+    "created_at": "2026-11-26T22:20:53.723168+00:00",
+    "updated_at": "2026-11-26T22:20:53.723168+00:00"
+  },
+  {
+    "id": "e1a2d750-5fc4-460e-ad0f-dc8bcb3cb72f",
+    "product_id": "8e4167c0-d8c0-4ee9-8aa1-5c0b9a56e99a",
+    "label": "18 cm",
+    "sku": "786-461-18",
+    "price": null,
+    "compare_at_price": null,
+    "stock": "in_stock",
+    "sort_order": 20,
+    "created_at": "2026-11-26T22:20:53.723168+00:00",
+    "updated_at": "2026-11-26T22:20:53.723168+00:00"
+  }
+]

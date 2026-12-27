@@ -11,7 +11,7 @@
  *    self canonical on indexable pages, exactly one <h1>.
  * Writes docs/seo-report.md and exits 1 on errors (warnings don't fail).
  */
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 
 const ROOT = resolve(__dirname, "..");
@@ -47,6 +47,14 @@ function walk(dir: string): string[] {
   });
 }
 
+/** Prerendered redirects (hidden products, empty categories) have no page to check. */
+function isRedirect(htmlFile: string): boolean {
+  const meta = htmlFile.replace(/\.html$/, ".meta");
+  if (!existsSync(meta)) return false;
+  const { status } = JSON.parse(readFileSync(meta, "utf8")) as { status?: number };
+  return status !== undefined && status >= 300 && status < 400;
+}
+
 const attr = (html: string, re: RegExp) => html.match(re)?.[1]?.replace(/&amp;/g, "&") ?? null;
 const decode = (s: string) =>
   s
@@ -73,7 +81,7 @@ function checkLd(ld: Ld, errors: string[], where: string) {
       .forEach((k) => errors.push(`${where} ${types.join("/")}: missing ${k}`));
 
   if (types.includes("Product")) {
-    need(["name", "sku", "brand", "url", "description"]);
+    need(["name", "brand", "url", "description"]);
     const offers = ld.offers as Ld | undefined;
     if (offers) {
       const list =
@@ -125,6 +133,7 @@ for (const file of walk(APP)) {
     .join("/")
     .replace(/\.html$/, "");
   if (SKIP.some((re) => re.test(rel))) continue;
+  if (isRedirect(file)) continue;
   const html = readFileSync(file, "utf8");
   const path = rel === "index" ? "/" : `/${rel}`;
   const errors: string[] = [];

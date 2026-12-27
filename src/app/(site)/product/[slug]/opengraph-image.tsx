@@ -1,4 +1,5 @@
 import { getProductBySlug } from "@/lib/catalog/queries";
+import { publicSku } from "@/lib/catalog/sku";
 import { formatSen } from "@/lib/utils/money";
 import { ogCard, OG_SIZE } from "@/lib/seo/og";
 
@@ -18,7 +19,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return ogCard({
     eyebrow: p.pattern ?? undefined,
     title: p.name,
-    details: `SKU ${p.sku} · ${priceText}`,
+    details: [publicSku(p.sku) ? `SKU ${p.sku}` : null, priceText].filter(Boolean).join(" · "),
     image: p.primaryImage,
   });
 }

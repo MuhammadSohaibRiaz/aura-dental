@@ -7,6 +7,7 @@
  */
 import { absoluteUrl, isFilled, siteConfig } from "@/config/site";
 import type { Category, Faq, Kit, Product, StockStatus } from "@/lib/catalog/types";
+import { publicSku } from "@/lib/catalog/sku";
 import { senToDecimal } from "@/lib/utils/money";
 
 type Json = Record<string, unknown>;
@@ -175,6 +176,9 @@ export function articleLd(a: {
   };
 }
 
+/** Internal SKUs are never published. */
+const skuLd = (sku: string): Json => (publicSku(sku) ? { sku } : {});
+
 function offerFor(opts: {
   priceSen: number;
   stock: StockStatus;
@@ -187,7 +191,7 @@ function offerFor(opts: {
   return {
     "@type": "Offer",
     ...(opts.name ? { name: opts.name } : {}),
-    sku: opts.sku,
+    ...skuLd(opts.sku),
     url: opts.url,
     price: senToDecimal(opts.priceSen),
     priceCurrency: siteConfig.currency,
@@ -201,7 +205,7 @@ function offerFor(opts: {
 
 export function productLd(p: Product, category: Category | null, path: string): Json {
   const url = absoluteUrl(path);
-  const realImages = p.images.filter((i) => !i.isPlaceholder).map((i) => i.src);
+  const realImages = p.images.filter((i) => !i.isPlaceholder).map((i) => absoluteUrl(i.src));
   const description = (p.description ?? p.shortDescription ?? p.name).slice(0, 5000);
 
   const priced = p.variants
@@ -245,8 +249,8 @@ export function productLd(p: Product, category: Category | null, path: string): 
     "@id": `${url}#product`,
     name: p.name,
     description,
-    sku: p.sku,
-    mpn: p.sku,
+    ...skuLd(p.sku),
+    ...(publicSku(p.sku) ? { mpn: p.sku } : {}),
     ...(p.pattern ? { model: p.pattern } : {}),
     brand: { "@type": "Brand", name: p.brandMark || siteConfig.brandMark },
     ...(category ? { category: category.name } : {}),
@@ -259,14 +263,14 @@ export function productLd(p: Product, category: Category | null, path: string): 
 
 export function kitLd(k: Kit, path: string): Json {
   const url = absoluteUrl(path);
-  const realImages = k.images.filter((i) => !i.isPlaceholder).map((i) => i.src);
+  const realImages = k.images.filter((i) => !i.isPlaceholder).map((i) => absoluteUrl(i.src));
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": `${url}`,
     name: k.name,
     description: (k.description ?? k.shortDescription ?? k.name).slice(0, 5000),
-    sku: k.sku,
+    ...skuLd(k.sku),
     brand: { "@type": "Brand", name: siteConfig.brandMark },
     url,
     ...(realImages.length ? { image: realImages } : {}),

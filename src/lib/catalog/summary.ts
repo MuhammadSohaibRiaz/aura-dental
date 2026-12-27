@@ -1,5 +1,12 @@
 import type { Kit, Product, ProductSummary } from "./types";
 
+/** Category whose products are shown on /kits instead of their own category page. */
+export const SETS_CATEGORY = "sets-kits";
+
+export function categoryHref(slug: string): string {
+  return slug === SETS_CATEGORY ? "/kits" : `/instruments/${slug}`;
+}
+
 export function productHref(slug: string): string {
   return `/product/${slug}`;
 }

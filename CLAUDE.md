@@ -4,6 +4,8 @@
 
 Condensed project rules. The full original brief lives in `docs/brief.md`; read it when a rule here is unclear.
 
+**Starting a new session? Read `docs/HANDOFF.md` first**: current status, the owner's decisions, what is left and how to test safely. Keep it up to date.
+
 ## Working style
 
 - Work in phases (see `docs/brief.md` §9). At the end of each phase: build, typecheck, lint, test, Lighthouse, commit (conventional commits), then **stop** and summarise: done / next / what I need from the owner. Never jump ahead.
@@ -29,7 +31,7 @@ Condensed project rules. The full original brief lives in `docs/brief.md`; read 
 - Supabase (Postgres + Auth + Storage), region `ap-southeast-1`. Public pages are prerendered; catalogue reads are server-only: one `'use cache'` snapshot `getCatalog()` (`cacheLife('max')`, tag `catalog`; plus `settings`, `redirects`) with plain selectors in `src/lib/catalog/queries.ts`. Admin saves call `/api/revalidate` (Bearer `REVALIDATE_SECRET`) → `revalidateTag(tag, 'max')`. **Never fetch catalogue data client-side.**
 - RLS on every table. anon: `SELECT` published catalogue rows, `INSERT` enquiries only. Writes: authenticated admins in `admin_users` allowlist. Service-role key is server-only, never in the browser.
 - Storage: public bucket `product-images`, path `products/<product-slug>/<filename>.webp`; admin-only uploads. Images → WebP, ≤1600px, EXIF stripped, slugified filenames. No Supabase paid image transforms; `next/image` does resizing.
-- Placeholders: `public/placeholders/<category-slug>.svg` → `public/placeholders/default.svg`. Placeholders never go into feeds or image sitemaps; admin flags "needs photo".
+- Site images: `product_images.storage_path` may also be `popular-products/<file>` (served from `public/`, cache-busted by a build fingerprint). Placeholder: `public/placeholders/default.svg` only. Placeholders never go into feeds or image sitemaps; admin flags "needs photo".
 - Cart: Zustand persisted to localStorage (wrapped in try/catch); keep it Zod-free (it ships on every page via the header badge). `/cart` embeds a server-built price index; `POST /api/enquiries` re-prices server-side and saves with the anon key; WhatsApp opens in the click (no await before `window.open`). Search: client-side fuzzy (Fuse.js), `/search` is noindex.
 - Performance budget: watch shared client JS (≈170 KB gz per page now). Measure regressions with a same-machine A/B against the previous commit; laptop Lighthouse runs vary ±3 points.
 - Admin (`src/app/admin/(portal)`): every page and Server Action starts with `requireAdmin()` (Auth `getUser` + `is_admin()`); `src/proxy.ts` only refreshes `/admin` cookies. Mutations are Server Actions that end with `refreshPublicSite()` (`updateTag`). Slug renames/deletes write `redirects`; public product/category pages call `redirectIfMoved()` before `notFound()`. Admin page bodies are request-time inside the portal layout `<Suspense>`. Images are converted to WebP in the browser and uploaded with the admin session (storage RLS). Effective WhatsApp number/promo bar come from `getSiteSettings()` (site_settings + promotions over site.ts); server components use `WhatsAppButton` (server), client components `WhatsAppButtonClient`/`useWhatsAppUrl()`.

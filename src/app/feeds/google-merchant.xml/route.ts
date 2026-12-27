@@ -24,7 +24,7 @@ export async function GET() {
       `<g:price>${money(i.priceSen)}</g:price>`,
       i.salePriceSen !== null ? `<g:sale_price>${money(i.salePriceSen)}</g:sale_price>` : "",
       `<g:brand>${brand}</g:brand>`,
-      `<g:mpn>${esc(i.mpn)}</g:mpn>`,
+      i.mpn ? `<g:mpn>${esc(i.mpn)}</g:mpn>` : "<g:identifier_exists>no</g:identifier_exists>",
       `<g:condition>new</g:condition>`,
       `<g:google_product_category>${category}</g:google_product_category>`,
       i.productType ? `<g:product_type>${esc(i.productType)}</g:product_type>` : "",

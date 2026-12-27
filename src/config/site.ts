@@ -150,7 +150,8 @@ export function whatsappUrl(
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }
 
-/** Absolute URL for a site path. */
+/** Absolute URL for a site path (already absolute URLs are returned unchanged). */
 export function absoluteUrl(path = "/"): string {
+  if (/^https?:\/\//.test(path)) return path;
   return `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
 }

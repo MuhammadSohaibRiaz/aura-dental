@@ -16,7 +16,7 @@ export function SearchForm({ id, className = "" }: { id: string; className?: str
         name="q"
         autoComplete="off"
         enterKeyHint="search"
-        placeholder="Search forceps, Fig. 18R, SKU…"
+        placeholder="Search tweezers, scissors, probe…"
         className="h-11 w-full rounded-full border border-steel-200 bg-steel-50 pr-11 pl-4 text-base text-steel-900 placeholder:text-steel-500 focus:border-accent-600 focus:bg-white focus:outline-none sm:text-sm"
       />
       <button

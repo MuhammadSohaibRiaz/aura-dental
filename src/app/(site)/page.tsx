@@ -5,8 +5,13 @@ import { ProductCard } from "@/components/product/product-card";
 import { ChevronRightIcon } from "@/components/ui/icons";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { isFilled, siteConfig } from "@/config/site";
-import { getCatalog, getCategoryProductCounts, getDeals } from "@/lib/catalog/queries";
-import { kitHref, kitToSummary, toSummary } from "@/lib/catalog/summary";
+import {
+  getActiveCategories,
+  getCatalog,
+  getCategoryProductCounts,
+  getDeals,
+} from "@/lib/catalog/queries";
+import { categoryHref, kitHref, kitToSummary, toSummary } from "@/lib/catalog/summary";
 import { JsonLd } from "@/components/seo/json-ld";
 import { formatGuideDate, GUIDES, guideHref } from "@/lib/guides/registry";
 import { websiteLd } from "@/lib/seo/jsonld";
@@ -68,21 +73,14 @@ function SectionHeader({
 }
 
 export default async function HomePage() {
-  const [{ categories, products, kits }, counts, deals] = await Promise.all([
+  const [{ products, kits }, categories, counts, deals] = await Promise.all([
     getCatalog(),
+    getActiveCategories(),
     getCategoryProductCounts(),
     getDeals(),
   ]);
-  const top = categories.filter((c) => c.parentId === null);
-  // Categories with products first, then the rest in catalogue order.
-  const tiles = [...top]
-    .sort(
-      (a, b) =>
-        Number((counts.get(b.slug) ?? 0) > 0) - Number((counts.get(a.slug) ?? 0) > 0) ||
-        a.sortOrder - b.sortOrder,
-    )
-    .slice(0, 10);
-  const featured = products.filter((p) => p.isFeatured).slice(0, 8);
+  const tiles = categories.slice(0, 10);
+  const featured = products.filter((p) => p.isFeatured).slice(0, 12);
   const featuredKits = kits.filter((k) => k.isFeatured).slice(0, 3);
   const dealItems = [...deals.kits.map(kitToSummary), ...deals.products.map(toSummary)].slice(0, 4);
 
@@ -155,10 +153,10 @@ export default async function HomePage() {
           {tiles.map((c) => (
             <li key={c.slug}>
               <CategoryTile
-                slug={c.slug}
                 name={c.name}
-                href={`/instruments/${c.slug}`}
+                href={categoryHref(c.slug)}
                 count={counts.get(c.slug) ?? 0}
+                image={products.find((p) => p.categorySlug === c.slug && p.images[0])?.images[0]}
               />
             </li>
           ))}

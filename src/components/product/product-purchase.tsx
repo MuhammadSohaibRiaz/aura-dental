@@ -4,12 +4,15 @@ import { useId, useState } from "react";
 import { useWhatsAppUrl } from "@/components/whatsapp/whatsapp-context";
 import { track } from "@/lib/analytics/client";
 import { singleProductMessage } from "@/lib/cart/whatsapp";
+import { publicSku } from "@/lib/catalog/sku";
 import type { BulkTier, StockStatus, Variant } from "@/lib/catalog/types";
 import { formatSen } from "@/lib/utils/money";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { AddToCartButton } from "./add-to-cart-button";
 import { Price } from "./price";
 import { StockBadge } from "./stock-badge";
+
+const SIZE_LABEL = /^(small|medium|large)$/i;
 
 type Props = {
   kind: "product" | "kit";
@@ -80,7 +83,9 @@ export function ProductPurchase(props: Props) {
 
       {props.variants.length > 0 ? (
         <fieldset className="mt-6">
-          <legend className="text-sm font-semibold text-steel-900">Option</legend>
+          <legend className="text-sm font-semibold text-steel-900">
+            {props.variants.every((v) => SIZE_LABEL.test(v.label)) ? "Size" : "Option"}
+          </legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {props.variants.map((v) => (
               <label
@@ -99,7 +104,7 @@ export function ProductPurchase(props: Props) {
               </label>
             ))}
           </div>
-          <p className="mt-2 text-xs text-steel-600">SKU {sku}</p>
+          {publicSku(sku) ? <p className="mt-2 text-xs text-steel-600">SKU {sku}</p> : null}
         </fieldset>
       ) : null}
 
@@ -172,7 +177,7 @@ export function ProductPurchase(props: Props) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={onWhatsApp}
-          className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-whatsapp px-6 font-semibold text-white hover:bg-whatsapp-hover"
+          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-whatsapp px-6 font-semibold text-white hover:bg-whatsapp-hover sm:flex-1"
         >
           <WhatsAppIcon className="size-5" />
           Order on WhatsApp
@@ -182,7 +187,7 @@ export function ProductPurchase(props: Props) {
           trackItem={trackItem}
           disabled={out}
           label={out ? "Out of stock" : "Add to cart"}
-          className="h-12 flex-1 px-6"
+          className="h-12 px-6 sm:flex-1"
         />
       </div>
 

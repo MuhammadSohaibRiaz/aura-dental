@@ -1,5 +1,4 @@
 import { getCategoryBySlug, getProductsInCategory } from "@/lib/catalog/queries";
-import { placeholderImage } from "@/lib/catalog/images";
 import { ogCard, OG_SIZE } from "@/lib/seo/og";
 
 export const alt = "Instrument category";
@@ -17,8 +16,8 @@ export default async function Image({ params }: { params: Promise<{ category: st
     eyebrow: "Dental instruments Malaysia",
     title: category?.name ?? "Dental instruments",
     details: products.length
-      ? `${products.length} instruments · figure numbers & prices`
+      ? `${products.length} ${products.length === 1 ? "product" : "products"} with prices`
       : "Ask us on WhatsApp for availability",
-    image: photo ?? placeholderImage(slug, ""),
+    image: photo,
   });
 }

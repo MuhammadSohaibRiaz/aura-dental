@@ -11,7 +11,7 @@ import {
   type SavedImage,
 } from "@/app/admin/(portal)/image-actions";
 import { getBrowserClient } from "@/lib/supabase/browser";
-import { PRODUCT_IMAGES_BUCKET, storagePublicUrl } from "@/lib/supabase/env";
+import { imageSrc, PRODUCT_IMAGES_BUCKET } from "@/lib/supabase/env";
 import { btnSecondary, btnSmall, Card, inputCls, Notice } from "./ui";
 
 const MAX_EDGE = 1600;
@@ -134,7 +134,9 @@ export function ImageManager({
       description="Product on a pure white background, at least 1600 px. Images are converted to WebP (max 1600 px) and stripped of camera data before upload. The first photo is the main image."
     >
       {images.length === 0 ? (
-        <Notice tone="info">No photos yet: the category placeholder is shown on the site.</Notice>
+        <Notice tone="info">
+          No photos yet: a “Photo coming soon” picture is shown on the site.
+        </Notice>
       ) : (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {images.map((img, i) => (
@@ -152,7 +154,7 @@ export function ImageManager({
             >
               <div className="relative">
                 <Image
-                  src={storagePublicUrl(img.storage_path)}
+                  src={imageSrc(img.storage_path)}
                   alt={img.alt}
                   width={img.width ?? 1600}
                   height={img.height ?? 1600}

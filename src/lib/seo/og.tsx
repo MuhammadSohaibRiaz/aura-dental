@@ -22,7 +22,9 @@ async function publicDataUri(src: string, type: string): Promise<string | null> 
 
 async function artFor(image: ImageRef | null): Promise<string | null> {
   if (!image) return null;
-  return image.isPlaceholder ? publicDataUri(image.src, "image/svg+xml") : image.src;
+  if (!image.src.startsWith("/")) return image.src;
+  const file = image.src.split("?")[0]!;
+  return publicDataUri(file, file.endsWith(".svg") ? "image/svg+xml" : "image/png");
 }
 
 /**

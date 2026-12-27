@@ -2,6 +2,7 @@ import "server-only";
 import { absoluteUrl, siteConfig } from "@/config/site";
 import { getCatalog } from "@/lib/catalog/queries";
 import { kitHref, productHref } from "@/lib/catalog/summary";
+import { publicSku } from "@/lib/catalog/sku";
 import type { StockStatus } from "@/lib/catalog/types";
 import { senToDecimal } from "@/lib/utils/money";
 
@@ -22,7 +23,8 @@ export type FeedItem = {
   availability: StockStatus;
   priceSen: number;
   salePriceSen: number | null;
-  mpn: string;
+  /** Catalogue code; null when the product has none (only an internal SKU). */
+  mpn: string | null;
   productType: string;
 };
 
@@ -45,7 +47,7 @@ export async function feedItems(): Promise<FeedResult> {
   let noPhoto = 0;
 
   for (const p of products) {
-    const photos = p.images.filter((i) => !i.isPlaceholder).map((i) => i.src);
+    const photos = p.images.filter((i) => !i.isPlaceholder).map((i) => absoluteUrl(i.src));
     const base = {
       description: clean(p.description ?? p.shortDescription ?? p.name),
       link: absoluteUrl(productHref(p.slug)),
@@ -87,14 +89,14 @@ export async function feedItems(): Promise<FeedResult> {
         image: photos[0]!,
         additionalImages: photos.slice(1, 11),
         availability: r.availability,
-        mpn: r.id,
+        mpn: publicSku(r.id),
         ...prices(r.price, r.compareAt),
       });
     }
   }
 
   for (const k of kits) {
-    const photos = k.images.filter((i) => !i.isPlaceholder).map((i) => i.src);
+    const photos = k.images.filter((i) => !i.isPlaceholder).map((i) => absoluteUrl(i.src));
     if (k.priceSen === null) {
       noPrice++;
       continue;
@@ -112,7 +114,7 @@ export async function feedItems(): Promise<FeedResult> {
       image: photos[0]!,
       additionalImages: photos.slice(1, 11),
       availability: k.stock,
-      mpn: k.sku,
+      mpn: publicSku(k.sku),
       productType: "Sets & kits",
       ...prices(k.priceSen, k.compareAtPriceSen),
     });

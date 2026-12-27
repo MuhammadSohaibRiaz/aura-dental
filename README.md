@@ -5,7 +5,7 @@ Catalogue website for stainless-steel dental, surgical, orthodontic and laborato
 - Rules for contributors and AI sessions: [`CLAUDE.md`](CLAUDE.md)
 - Full brief: [`docs/brief.md`](docs/brief.md) · Architecture & data schema: [`docs/architecture.md`](docs/architecture.md)
 
-> Status: **Phase 5 complete** — SEO layer: JSON-LD on every template, per-page OG images, split sitemaps, feeds, host-level noindex, `npm run seo:check`. Next: Phase 6 content & guides.
+> Status: **live at https://aura9.my**. Phases 1–6 and 8 are complete; Phase 7 (online payments) has not started. Details: [`docs/HANDOFF.md`](docs/HANDOFF.md).
 
 ## Stack
 

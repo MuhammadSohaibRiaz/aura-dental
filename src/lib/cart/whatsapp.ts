@@ -1,4 +1,5 @@
 import { absoluteUrl, siteConfig } from "@/config/site";
+import { publicSku } from "@/lib/catalog/sku";
 import { formatSen } from "@/lib/utils/money";
 import type { Customer } from "./customer";
 
@@ -11,11 +12,11 @@ export type MessageLine = {
   url?: string;
 };
 
-/** Plain-text order line: "• Coupland Elevator, No. 2 (786-303) × 2 = RM 90.00". */
+/** Plain-text order line: "• Examination Set, Medium × 2 = RM 90.00" (plus the catalogue code, if any). */
 export function formatLine(l: MessageLine): string {
   const label = l.variant ? `${l.name}, ${l.variant}` : l.name;
   const price = l.unitPriceSen === null ? "price on request" : formatSen(l.unitPriceSen * l.qty);
-  return `• ${label} (${l.sku}) × ${l.qty} = ${price}`;
+  return `• ${label}${publicSku(l.sku) ? ` (${l.sku})` : ""} × ${l.qty} = ${price}`;
 }
 
 /** Quick order message for a single product (product page "Order on WhatsApp"). */

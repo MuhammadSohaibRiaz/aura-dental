@@ -16,7 +16,12 @@ export function getPublicClient(): SupabaseClient<Database> {
   }
   client ??= createClient<Database>(supabaseUrl, supabaseAnonKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-    global: { headers: { "x-client-info": "aura9-site" } },
+    global: {
+      headers: { "x-client-info": "aura9-site" },
+      // `use cache` already caches the result. Without this, Next also keeps each
+      // response in the build cache and a new deploy could ship old products.
+      fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }),
+    },
     realtime: realtimeOptions,
   });
   return client;

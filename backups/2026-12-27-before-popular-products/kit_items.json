@@ -1,0 +1,82 @@
+[
+  {
+    "id": "13c8c003-eb6c-4da4-9cbc-945837175306",
+    "kit_id": "c011ecf2-c0d7-41f8-b307-31fe0f38d3ec",
+    "product_id": "bec98998-0071-4272-ac5d-f5a37dbbd78d",
+    "variant_id": null,
+    "qty": 1,
+    "sort_order": 60
+  },
+  {
+    "id": "1c47353f-42b2-4c3f-b44f-a79510a39919",
+    "kit_id": "1924f9eb-b3cc-464e-9b57-7073d840052f",
+    "product_id": "a38f4820-8292-409e-aff3-bcf8e565efaf",
+    "variant_id": null,
+    "qty": 1,
+    "sort_order": 10
+  },
+  {
+    "id": "21fbabaf-f0de-4f78-9962-2c3fd4612c95",
+    "kit_id": "1924f9eb-b3cc-464e-9b57-7073d840052f",
+    "product_id": "ee3dda95-c2a6-43af-95d7-33a64e1fd495",
+    "variant_id": null,
+    "qty": 1,
+    "sort_order": 30
+  },
+  {
+    "id": "3523746f-20b1-4a44-89ca-3efd03dba762",
+    "kit_id": "c011ecf2-c0d7-41f8-b307-31fe0f38d3ec",
+    "product_id": "78affb5d-02ba-4d3f-ac23-fa330a21f942",
+    "variant_id": null,
+    "qty": 1,
+    "sort_order": 40
+  },
+  {
+    "id": "47fc3553-c678-495b-a3f2-3416e8b14036",
+    "kit_id": "c011ecf2-c0d7-41f8-b307-31fe0f38d3ec",
+    "product_id": "9b26be19-8168-496e-8dd9-a686e8925668",
+    "variant_id": null,
+    "qty": 1,
+    "sort_order": 30
+  },
+  {
+    "id": "742abf71-d00d-4bd1-806b-7a433e394813",
+    "kit_id": "c011ecf2-c0d7-41f8-b307-31fe0f38d3ec",
+    "product_id": "342c39a7-56f9-4f2c-87fc-edb6fb04bb4a",
+    "variant_id": null,
+    "qty": 1,
+    "sort_order": 20
+  },
+  {
+    "id": "d4109169-e489-45e0-92f3-9f4aebd454d3",
+    "kit_id": "c011ecf2-c0d7-41f8-b307-31fe0f38d3ec",
+    "product_id": "3a586c74-d9da-425f-97c6-55bc3e909b7f",
+    "variant_id": null,
+    "qty": 1,
+    "sort_order": 10
+  },
+  {
+    "id": "dbeffa38-b3e4-4125-b0ce-3412d1bebca2",
+    "kit_id": "1924f9eb-b3cc-464e-9b57-7073d840052f",
+    "product_id": "f8b8e55e-69f6-4920-9670-f063366d9fb2",
+    "variant_id": null,
+    "qty": 1,
+    "sort_order": 40
+  },
+  {
+    "id": "dc1a450f-5a09-43ad-aed0-c57ea1233791",
+    "kit_id": "1924f9eb-b3cc-464e-9b57-7073d840052f",
+    "product_id": "0c9b5753-1f7a-47b7-9599-a42ee318edf1",
+    "variant_id": null,
+    "qty": 1,
+    "sort_order": 20
+  },
+  {
+    "id": "ef8b2067-a33b-4036-a7cc-d543fee95711",
+    "kit_id": "c011ecf2-c0d7-41f8-b307-31fe0f38d3ec",
+    "product_id": "a4e93449-07d0-416e-b151-c88bdee4ed92",
+    "variant_id": "864d0524-6e87-4c14-8604-2bc118ec9b9e",
+    "qty": 1,
+    "sort_order": 50
+  }
+]

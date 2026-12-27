@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 import staticRedirects from "./src/config/redirects.json";
@@ -21,7 +24,20 @@ const supabaseHost = (() => {
   }
 })();
 
+/**
+ * Fingerprint of public/popular-products. It is added to the picture URLs, so
+ * replacing a file (same name) shows the new picture straight after a deploy.
+ */
+const siteImagesVersion = (() => {
+  const dir = join(process.cwd(), "public", "popular-products");
+  const hash = createHash("sha256");
+  for (const file of readdirSync(dir).sort())
+    hash.update(file).update(readFileSync(join(dir, file)));
+  return hash.digest("hex").slice(0, 10);
+})();
+
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_SITE_IMAGES_VERSION: siteImagesVersion },
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
@@ -29,6 +45,8 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 85],
+    // Site pictures may carry ?v=<fingerprint>; every other local file has no query.
+    localPatterns: [{ pathname: "/popular-products/**" }, { pathname: "/**", search: "" }],
     remotePatterns: [
       {
         protocol: "https",

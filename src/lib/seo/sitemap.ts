@@ -1,6 +1,7 @@
 import "server-only";
 import { absoluteUrl, isFilled, siteConfig } from "@/config/site";
 import { getCatalog } from "@/lib/catalog/queries";
+import { SETS_CATEGORY } from "@/lib/catalog/summary";
 import type { Catalog } from "@/lib/catalog/types";
 import { GUIDES, guideHref } from "@/lib/guides/registry";
 
@@ -45,16 +46,21 @@ export function indexableCategories(c: Catalog) {
     if (p.subcategorySlug) counts.set(p.subcategorySlug, (counts.get(p.subcategorySlug) ?? 0) + 1);
   }
   const bySlugId = new Map(c.categories.map((x) => [x.id, x]));
-  return c.categories
-    .filter((cat) => (counts.get(cat.slug) ?? 0) > 0)
-    .map((cat) => {
-      const parent = cat.parentId ? bySlugId.get(cat.parentId) : undefined;
-      const path = parent ? `/instruments/${parent.slug}/${cat.slug}` : `/instruments/${cat.slug}`;
-      const productDates = c.products
-        .filter((p) => p.categorySlug === cat.slug || p.subcategorySlug === cat.slug)
-        .map((p) => p.updatedAt);
-      return { path, lastmod: latest([cat.updatedAt, ...productDates]) };
-    });
+  return (
+    c.categories
+      // Sets are listed on /kits (already in the pages sitemap).
+      .filter((cat) => (counts.get(cat.slug) ?? 0) > 0 && cat.slug !== SETS_CATEGORY)
+      .map((cat) => {
+        const parent = cat.parentId ? bySlugId.get(cat.parentId) : undefined;
+        const path = parent
+          ? `/instruments/${parent.slug}/${cat.slug}`
+          : `/instruments/${cat.slug}`;
+        const productDates = c.products
+          .filter((p) => p.categorySlug === cat.slug || p.subcategorySlug === cat.slug)
+          .map((p) => p.updatedAt);
+        return { path, lastmod: latest([cat.updatedAt, ...productDates]) };
+      })
+  );
 }
 
 export async function sitemapSections() {
@@ -65,11 +71,16 @@ export async function sitemapSections() {
   ];
   const hasDeals = catalog.products.some((p) => p.isDeal) || catalog.kits.some((k) => k.isDeal);
 
+  const sets = [
+    ...catalog.kits,
+    ...catalog.products.filter((p) => p.categorySlug === SETS_CATEGORY),
+  ];
+
   const pages: SitemapUrl[] = [
     { loc: absoluteUrl("/"), lastmod: latest(allDates) },
     { loc: absoluteUrl("/instruments"), lastmod: latest(allDates) },
-    ...(catalog.kits.length
-      ? [{ loc: absoluteUrl("/kits"), lastmod: latest(catalog.kits.map((k) => k.updatedAt)) }]
+    ...(sets.length
+      ? [{ loc: absoluteUrl("/kits"), lastmod: latest(sets.map((s) => s.updatedAt)) }]
       : []),
     ...(hasDeals ? [{ loc: absoluteUrl("/deals"), lastmod: latest(allDates) }] : []),
     ...(isFilled(siteConfig.catalogueFile) ? [{ loc: absoluteUrl("/catalogue") }] : []),
@@ -87,7 +98,7 @@ export async function sitemapSections() {
     loc: absoluteUrl(`/product/${p.slug}`),
     lastmod: p.updatedAt.slice(0, 10),
     // Real photos only: placeholders never go into image sitemaps.
-    images: p.images.filter((i) => !i.isPlaceholder).map((i) => i.src),
+    images: p.images.filter((i) => !i.isPlaceholder).map((i) => absoluteUrl(i.src)),
   }));
 
   const guides: SitemapUrl[] = GUIDES.length

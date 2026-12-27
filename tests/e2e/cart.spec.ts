@@ -5,8 +5,12 @@ import { expect, test } from "@playwright/test";
 
 test.describe("enquiry cart", () => {
   test.beforeEach(async ({ request }) => {
-    const res = await request.get("/product/coupland-elevator");
-    test.skip(res.status() !== 200, "No seeded catalogue in this build");
+    // The sitemap lists published products; an unknown product can answer 200 before its 404.
+    const sitemap = await (await request.get("/sitemaps/products.xml")).text();
+    test.skip(
+      !sitemap.includes("/product/examination-set"),
+      "Scripts 015-017 not in this database",
+    );
   });
 
   test("empty cart shows a browse prompt", async ({ page }) => {
@@ -26,21 +30,22 @@ test.describe("enquiry cart", () => {
     );
 
     // Product without variants (quick add from its page).
-    await page.goto("/product/columbia-curette-13-14");
+    await page.goto("/product/tweezers");
     await page.locator("main").getByRole("button", { name: "Add to cart" }).first().click();
     await expect(
       page.getByRole("status").filter({ hasText: "Added to your enquiry cart" }),
     ).toBeVisible();
 
-    // Variant product: choose No. 2, quantity 2.
-    await page.goto("/product/coupland-elevator");
-    await page.locator("label", { hasText: "No. 2 (Fig. 2C), medium" }).click();
+    // Product with sizes: choose Medium, quantity 2.
+    await page.goto("/product/examination-set");
+    await page.locator("label", { hasText: "Medium" }).click();
     await page.getByRole("button", { name: "Increase quantity" }).first().click();
     await page.locator("main").getByRole("button", { name: "Add to cart" }).first().click();
 
     await page.goto("/cart");
     await expect(page.getByRole("heading", { name: "3 items" })).toBeVisible();
-    await expect(page.getByText("No. 2 (Fig. 2C), medium · SKU 786-303")).toBeVisible();
+    await expect(page.getByText("Medium", { exact: true })).toBeVisible();
+    await expect(page.locator("main")).not.toContainText("A9-"); // internal SKUs stay hidden
 
     // Validation: required fields.
     await page.getByRole("button", { name: "Order on WhatsApp" }).click();
@@ -61,11 +66,10 @@ test.describe("enquiry cart", () => {
     expect(url.origin + url.pathname).toBe("https://wa.me/601111860592");
     const text = url.searchParams.get("text") ?? "";
     expect(text).toContain("I'd like to order:");
-    expect(text).toContain("Columbia Universal Curette 13/14 (786-906) × 1 = price on request");
-    expect(text).toContain(
-      "Coupland Elevator (Chisel), No. 1, 2 & 3, No. 2 (Fig. 2C), medium (786-303) × 2",
-    );
-    expect(text).toContain("Prices: please quote");
+    expect(text).toContain("• Tweezers × 1 = RM 12.00");
+    expect(text).toContain("• Examination Set, Medium × 2 = RM 90.00");
+    expect(text).toContain("Subtotal: RM 102.00");
+    expect(text).not.toContain("A9-");
     expect(text).toContain("Name: Dr Test Lim");
     expect(text).toContain("Clinic: Klinik Pergigian Ujian");
     expect(text).toContain("Location: Petaling Jaya, Selangor");
@@ -85,8 +89,8 @@ test.describe("enquiry cart", () => {
     expect(body.channel).toBe("whatsapp");
     expect(body.customer).toMatchObject({ name: "Dr Test Lim", state: "Selangor" });
     expect(body.lines.map((l) => [l.sku, l.qty])).toEqual([
-      ["786-906", 1],
-      ["786-303", 2],
+      ["A9-TWEEZERS", 1],
+      ["A9-EXAM-SET-M", 2],
     ]);
 
     // Details are remembered for the next order.

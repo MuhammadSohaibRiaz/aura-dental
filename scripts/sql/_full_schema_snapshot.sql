@@ -347,7 +347,7 @@ CREATE TABLE public.product_images (
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     CONSTRAINT product_images_alt_check CHECK (((length(btrim(alt)) >= 3) AND (length(btrim(alt)) <= 200))),
     CONSTRAINT product_images_height_check CHECK (((height IS NULL) OR (height > 0))),
-    CONSTRAINT product_images_storage_path_check CHECK ((storage_path ~ '^products/[a-z0-9-]+/[a-z0-9._-]+\.(webp|jpg|jpeg|png|avif)$'::text)),
+    CONSTRAINT product_images_storage_path_check CHECK ((storage_path ~ '^(products/[a-z0-9-]+|popular-products)/[a-z0-9._-]+\.(webp|jpg|jpeg|png|avif)$'::text)),
     CONSTRAINT product_images_width_check CHECK (((width IS NULL) OR (width > 0)))
 );
 
@@ -454,7 +454,7 @@ CREATE TABLE public.redirects (
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     CONSTRAINT redirects_check CHECK ((from_path <> to_path)),
     CONSTRAINT redirects_from_path_check CHECK ((from_path ~ '^/[^?#]*$'::text)),
-    CONSTRAINT redirects_status_code_check CHECK ((status_code = ANY (ARRAY[301, 308]))),
+    CONSTRAINT redirects_status_code_check CHECK ((status_code = ANY (ARRAY[301, 307, 308]))),
     CONSTRAINT redirects_to_path_check CHECK ((to_path ~ '^/[^?#]*$'::text))
 );
 

@@ -16,18 +16,25 @@ import {
   getProductBySlug,
   getProductsBySlugs,
   getProductsInCategory,
+  getRedirects,
 } from "@/lib/catalog/queries";
-import { kitHref, productHref, toSummary } from "@/lib/catalog/summary";
+import { categoryHref, kitHref, productHref, toSummary } from "@/lib/catalog/summary";
+import { publicSku } from "@/lib/catalog/sku";
 import { redirectIfMoved } from "@/lib/catalog/redirects";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqLd, productLd } from "@/lib/seo/jsonld";
 import { fitDescription, pageMetadata } from "@/lib/seo/metadata";
 import { formatSen } from "@/lib/utils/money";
 
-/** Prerender every published product; at least one param is required ("_" renders the 404). */
+/**
+ * Prerender every published product, and every redirected product address so it
+ * answers with a real HTTP redirect. At least one param is required ("_" renders the 404).
+ */
 export async function generateStaticParams() {
-  const { products } = await getCatalog();
-  return products.length ? products.map((p) => ({ slug: p.slug })) : [{ slug: "_" }];
+  const [{ products }, redirects] = await Promise.all([getCatalog(), getRedirects()]);
+  const moved = redirects.flatMap((r) => r.from_path.match(/^\/product\/([^/]+)$/)?.[1] ?? []);
+  const slugs = [...new Set([...products.map((p) => p.slug), ...moved])];
+  return slugs.length ? slugs.map((slug) => ({ slug })) : [{ slug: "_" }];
 }
 
 export async function generateMetadata(props: PageProps<"/product/[slug]">): Promise<Metadata> {
@@ -44,9 +51,9 @@ export async function generateMetadata(props: PageProps<"/product/[slug]">): Pro
         `${p.shortDescription ?? p.name}${price} Stock in Malaysia; order on WhatsApp.`,
         [
           "Delivery across Malaysia.",
-          `${p.brandMark}-marked stainless steel.`,
+          `${p.brandMark}-marked instrument.`,
           p.pattern ? `Pattern: ${p.pattern}.` : "",
-          `Catalogue code ${p.sku}.`,
+          publicSku(p.sku) ? `Catalogue code ${p.sku}.` : "",
           "Clinic and bulk pricing on request.",
           "Bulk orders welcome.",
           `${p.brandMark} mark.`,
@@ -83,8 +90,9 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
     related.length > 0 ? related : sameCategory.filter((p) => p.id !== product.id)
   ).slice(0, 4);
 
+  const sku = publicSku(product.sku);
   const specs: [string, string | null][] = [
-    ["SKU / code", product.sku],
+    ["SKU / code", sku],
     ["Figure / pattern", product.pattern],
     ["Brand mark", product.brandMark],
     ["Category", category?.name ?? null],
@@ -112,7 +120,7 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
         items={[
           { name: "Home", href: "/" },
           { name: "Instruments", href: "/instruments" },
-          ...(category ? [{ name: category.name, href: `/instruments/${category.slug}` }] : []),
+          ...(category ? [{ name: category.name, href: categoryHref(category.slug) }] : []),
           { name: product.shortName },
         ]}
       />
@@ -130,7 +138,8 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
             {product.name}
           </h1>
           <p className="mt-2 text-sm text-steel-600">
-            SKU {product.sku} · {product.brandMark} mark
+            {sku ? `SKU ${sku} · ` : ""}
+            {product.brandMark} mark
           </p>
           {product.shortDescription ? (
             <p className="mt-4 text-lg leading-relaxed text-steel-700">

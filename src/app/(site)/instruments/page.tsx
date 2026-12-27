@@ -4,18 +4,23 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { PageHeader } from "@/components/ui/prose";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { siteConfig } from "@/config/site";
-import { getCategoryProductCounts, getTopCategories } from "@/lib/catalog/queries";
+import { getActiveCategories, getCatalog, getCategoryProductCounts } from "@/lib/catalog/queries";
+import { categoryHref } from "@/lib/catalog/summary";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "All Instrument Categories",
   description:
-    "Browse every category of Aura9 stainless-steel dental instruments: forceps, elevators, curettes, pliers, trays and more, delivered across Malaysia.",
+    "Browse Aura9 dental instruments by category: examination sets, tweezers, probes, scissors, pliers and needle holders, with prices and delivery in Malaysia.",
   path: "/instruments",
 });
 
 export default async function InstrumentsHubPage() {
-  const [categories, counts] = await Promise.all([getTopCategories(), getCategoryProductCounts()]);
+  const [categories, counts, { products }] = await Promise.all([
+    getActiveCategories(),
+    getCategoryProductCounts(),
+    getCatalog(),
+  ]);
 
   return (
     <div className="container-site py-8 sm:py-10">
@@ -23,9 +28,9 @@ export default async function InstrumentsHubPage() {
         title="Dental instruments by category"
         intro={
           <p>
-            Hand instruments for extraction, surgery, periodontics, restorative work, orthodontics
-            and the dental lab, all stamped with the {siteConfig.brandMark} mark. Pick a category to
-            see figure numbers, patterns and prices, then order on WhatsApp.
+            Hand instruments for examination, restorative work, orthodontics and surgery, stamped
+            with the {siteConfig.brandMark} mark. Pick a category to see products and prices, then
+            order on WhatsApp.
           </p>
         }
       >
@@ -36,10 +41,10 @@ export default async function InstrumentsHubPage() {
         {categories.map((c) => (
           <li key={c.slug}>
             <CategoryTile
-              slug={c.slug}
               name={c.name}
-              href={`/instruments/${c.slug}`}
+              href={categoryHref(c.slug)}
               count={counts.get(c.slug) ?? 0}
+              image={products.find((p) => p.categorySlug === c.slug && p.images[0])?.images[0]}
             />
           </li>
         ))}
@@ -49,8 +54,7 @@ export default async function InstrumentsHubPage() {
         <div>
           <h2 className="text-lg font-semibold">Can&apos;t find a pattern?</h2>
           <p className="mt-1 text-steel-600">
-            Our full catalogue has over a thousand patterns. Send us the figure number or a photo
-            and we&apos;ll check it for you.
+            Need another instrument? Send us its name, code or a photo on WhatsApp.
           </p>
         </div>
         <WhatsAppButton

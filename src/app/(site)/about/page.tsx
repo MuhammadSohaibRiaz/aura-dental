@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { PageHeader, Panel, Prose } from "@/components/ui/prose";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { siteConfig } from "@/config/site";
-import { getTopCategories } from "@/lib/catalog/queries";
+import { getActiveCategories } from "@/lib/catalog/queries";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function AboutPage() {
-  const categories = await getTopCategories();
+  const categories = (await getActiveCategories()).map((c) => c.name);
 
   return (
     <div className="container-site py-8 sm:py-10">
@@ -34,11 +34,10 @@ export default async function AboutPage() {
       <Prose className="mt-8">
         <h2>What we sell</h2>
         <p>
-          Our range covers {categories.length} categories of hand instruments: extraction forceps
-          and elevators, periodontal scalers and curettes, restorative and filling instruments,
-          orthodontic pliers, needle holders, scissors, retractors, impression trays, laboratory
-          instruments and more. The full {siteConfig.brandMark} catalogue lists well over a thousand
-          patterns, each identified by a catalogue code and, where it applies, its figure number.
+          {categories.length
+            ? `Dental hand instruments in these categories: ${categories.join("; ")}. `
+            : "Dental hand instruments. "}
+          Need another instrument? Send us its name, code or a photo on WhatsApp.
         </p>
 
         <h2>Where the instruments are made</h2>

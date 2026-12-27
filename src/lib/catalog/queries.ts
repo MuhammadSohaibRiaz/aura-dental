@@ -113,6 +113,19 @@ export async function getTopCategories(): Promise<Category[]> {
   return (await getCatalog()).categories.filter((c) => c.parentId === null);
 }
 
+/**
+ * Top-level categories that have products: the only ones linked from the menu,
+ * footer, grids and related links. Without a database every category is listed.
+ */
+export async function getActiveCategories(): Promise<Category[]> {
+  const [{ source }, top, counts] = await Promise.all([
+    getCatalog(),
+    getTopCategories(),
+    getCategoryProductCounts(),
+  ]);
+  return source === "fallback" ? top : top.filter((c) => (counts.get(c.slug) ?? 0) > 0);
+}
+
 export async function getCategoryBySlug(slug: string): Promise<Category | null> {
   return (await getCatalog()).categories.find((c) => c.slug === slug) ?? null;
 }

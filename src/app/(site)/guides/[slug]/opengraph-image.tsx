@@ -1,4 +1,3 @@
-import { placeholderImage } from "@/lib/catalog/images";
 import { getGuide } from "@/lib/guides/registry";
 import { ogCard, OG_SIZE } from "@/lib/seo/og";
 
@@ -13,6 +12,5 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     eyebrow: "Buying guide",
     title: guide?.seoTitle ?? "Dental instrument buying guide",
     details: guide ? `${guide.readingMinutes} min read` : undefined,
-    image: placeholderImage(guide?.categories[0] ?? "default", ""),
   });
 }

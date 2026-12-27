@@ -182,7 +182,7 @@ export type RedirectRow = {
   id: string;
   from_path: string;
   to_path: string;
-  status_code: 301 | 308;
+  status_code: 301 | 307 | 308;
   created_at: string;
 };
 

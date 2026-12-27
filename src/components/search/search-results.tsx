@@ -70,7 +70,7 @@ export function SearchResults({ docs }: { docs: SearchDoc[] }) {
           type="search"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
-          placeholder="Name, figure number or SKU"
+          placeholder="Instrument name or code"
           className="h-12 flex-1 rounded-full border border-steel-300 px-5 text-base focus:border-accent-600 focus:outline-none"
         />
         <button
@@ -101,8 +101,7 @@ export function SearchResults({ docs }: { docs: SearchDoc[] }) {
         <div className="mt-6 rounded-[var(--radius-card)] border border-dashed border-steel-300 bg-steel-50 p-6">
           <p className="font-semibold text-steel-900">No match on the website yet.</p>
           <p className="mt-1 text-steel-600">
-            Our full catalogue is larger than what&apos;s online. Send us the name or figure number
-            and we&apos;ll check.
+            Need another instrument? Send us its name, code or a photo on WhatsApp.
           </p>
           <WhatsAppButton
             className="mt-4"

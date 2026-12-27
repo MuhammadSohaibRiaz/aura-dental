@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { mainNav } from "@/config/navigation";
-import { getCategoryNav } from "@/lib/catalog/nav";
+import { getCategoryNav, getMainNav } from "@/lib/catalog/nav";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { CartLink } from "./cart-link";
 import { Logo } from "./logo";
@@ -8,7 +7,8 @@ import { MobileNav } from "./mobile-nav";
 import { SearchForm } from "./search-form";
 
 export async function SiteHeader() {
-  const categoryLinks = (await getCategoryNav()).map((c) => ({ label: c.name, href: c.href }));
+  const [categories, mainNav] = await Promise.all([getCategoryNav(), getMainNav()]);
+  const categoryLinks = categories.map((c) => ({ label: c.name, href: c.href }));
 
   return (
     <header className="sticky top-0 z-30 border-b border-steel-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">

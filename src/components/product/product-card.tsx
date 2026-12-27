@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { publicSku } from "@/lib/catalog/sku";
 import type { ProductSummary } from "@/lib/catalog/types";
 import { AddToCartButton } from "./add-to-cart-button";
 import { Price } from "./price";
@@ -27,7 +28,9 @@ export function ProductCard({ product, preload }: { product: ProductSummary; pre
             {product.name}
           </Link>
         </h3>
-        <p className="text-xs text-steel-600">SKU {product.sku}</p>
+        {publicSku(product.sku) ? (
+          <p className="text-xs text-steel-600">SKU {product.sku}</p>
+        ) : null}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
           <Price
             priceSen={product.priceSen}

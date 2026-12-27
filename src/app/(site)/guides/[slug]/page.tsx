@@ -7,8 +7,8 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Panel, Prose } from "@/components/ui/prose";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { siteConfig } from "@/config/site";
-import { getProductsBySlugs, getTopCategories } from "@/lib/catalog/queries";
-import { toSummary } from "@/lib/catalog/summary";
+import { getActiveCategories, getProductsBySlugs } from "@/lib/catalog/queries";
+import { categoryHref, toSummary } from "@/lib/catalog/summary";
 import { formatGuideDate, getGuide, GUIDE_LOADERS, GUIDES, guideHref } from "@/lib/guides/registry";
 import { articleLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -46,7 +46,7 @@ export default async function GuidePage(props: PageProps<"/guides/[slug]">) {
   const [{ default: Content }, products, categories] = await Promise.all([
     load(),
     getProductsBySlugs(guide.products),
-    getTopCategories(),
+    getActiveCategories(),
   ]);
   const guideCategories = guide.categories
     .map((s) => categories.find((c) => c.slug === s))
@@ -145,7 +145,7 @@ export default async function GuidePage(props: PageProps<"/guides/[slug]">) {
               {guideCategories.map((c) => (
                 <li key={c.slug}>
                   <Link
-                    href={`/instruments/${c.slug}`}
+                    href={categoryHref(c.slug)}
                     className="font-semibold text-accent-700 underline underline-offset-2"
                   >
                     {c.name}

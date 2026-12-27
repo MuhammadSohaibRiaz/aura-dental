@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/ui/prose";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { siteConfig } from "@/config/site";
 import { getDeals } from "@/lib/catalog/queries";
+import { redirectWhenEmpty } from "@/lib/catalog/redirects";
 import { kitToSummary, toSummary } from "@/lib/catalog/summary";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -24,6 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function DealsPage() {
   const { products, kits } = await getDeals();
   const items = [...kits.map(kitToSummary), ...products.map(toSummary)];
+  await redirectWhenEmpty(items.length);
 
   return (
     <div className="container-site py-8 sm:py-10">

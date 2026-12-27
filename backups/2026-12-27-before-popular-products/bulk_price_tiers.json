@@ -1,0 +1,18 @@
+[
+  {
+    "id": "16828d89-24c9-4ca3-94fc-d5fc853b594f",
+    "product_id": "c441dbe4-db53-4544-8a71-6b9012a6504e",
+    "variant_id": null,
+    "min_qty": 10,
+    "price": 18,
+    "created_at": "2026-12-07T13:31:31.691928+00:00"
+  },
+  {
+    "id": "844fd74c-0bd7-4875-85c1-39339f30d8bc",
+    "product_id": "c441dbe4-db53-4544-8a71-6b9012a6504e",
+    "variant_id": null,
+    "min_qty": 30,
+    "price": 17,
+    "created_at": "2026-12-07T13:31:31.691928+00:00"
+  }
+]

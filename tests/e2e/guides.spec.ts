@@ -35,27 +35,26 @@ test("guide article: one H1, breadcrumbs, Article JSON-LD, internal links", asyn
   expect(article?.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   expect(article?.reviewedBy).toBeUndefined(); // only once a real reviewer is named
 
-  // MDX renders the table and links to categories / products.
+  // MDX renders the table and links to the catalogue, not to hidden products.
   await expect(page.locator("table")).toBeVisible();
   await expect(
-    page.locator("article").getByRole("link", { name: "Extraction Forceps" }).first(),
-  ).toHaveAttribute("href", "/instruments/extraction-forceps");
+    page.locator("article").getByRole("link", { name: "PDF catalogue" }).first(),
+  ).toHaveAttribute("href", "/catalogue");
   await expect(page.getByText("About this guide.")).toBeVisible();
 });
 
-test("guide links back from category and product pages", async ({ page, request }) => {
-  const res = await request.get("/product/coupland-elevator");
-  test.skip(res.status() !== 200, "No seeded catalogue in this build");
-
-  await page.goto("/instruments/extraction-forceps");
-  await expect(
-    page.getByRole("complementary", { name: "Buying guide" }).getByRole("link"),
-  ).toHaveAttribute("href", FORCEPS);
-
-  await page.goto("/product/extraction-forceps-fig-17-upper-molars-right");
-  await expect(
-    page.getByRole("complementary", { name: "Buying guide" }).getByRole("link"),
-  ).toHaveAttribute("href", FORCEPS);
+test("guides do not link to products or categories that are not on sale", async ({ request }) => {
+  for (const path of [FORCEPS, "/guides/perforated-vs-solid-impression-trays"]) {
+    const html = await (await request.get(path)).text();
+    const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+    const links = [...main.matchAll(/href="(\/(?:product|instruments|kits)[^"]*)"/g)].map(
+      (m) => m[1]!,
+    );
+    for (const link of new Set(links)) {
+      const res = await request.get(link, { maxRedirects: 0 });
+      expect(res.status(), `${path} links to ${link}`).toBe(200);
+    }
+  }
 });
 
 test("sitemap index includes the guides sitemap", async ({ request }) => {

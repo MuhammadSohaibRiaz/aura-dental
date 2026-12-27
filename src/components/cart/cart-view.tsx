@@ -17,6 +17,7 @@ import {
 import { resolveCart, type CartIndex, type ResolvedLine } from "@/lib/cart/pricing";
 import { lineKey, useCart } from "@/lib/cart/store";
 import { cartMessage, mailtoUrl, type MessageLine } from "@/lib/cart/whatsapp";
+import { publicSku } from "@/lib/catalog/sku";
 import { formatSen } from "@/lib/utils/money";
 
 type Errors = Partial<Record<keyof CustomerDraft, string>>;
@@ -244,7 +245,9 @@ export function CartView({ index }: { index: CartIndex }) {
                   {r.item.name}
                 </Link>
                 <p className="mt-0.5 text-sm text-steel-600">
-                  {r.variant ? `${r.variant.label} · ` : ""}SKU {r.sku}
+                  {[r.variant?.label, publicSku(r.sku) ? `SKU ${r.sku}` : null]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </p>
                 <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
                   <span className="text-steel-700">

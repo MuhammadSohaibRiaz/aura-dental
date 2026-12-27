@@ -50,3 +50,6 @@ next-env.d.ts
 /blob-report/
 /.lighthouseci/
 /playwright/.cache/
+
+# personal Claude Code notes for one computer
+/CLAUDE.local.md

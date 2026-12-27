@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { CategoryView, fallbackIntro } from "@/components/product/category-view";
 import {
+  getActiveCategories,
   getCategoryBySlug,
   getProductsInCategory,
   getSubcategories,
   getTopCategories,
 } from "@/lib/catalog/queries";
-import { toSummary } from "@/lib/catalog/summary";
-import { redirectIfMoved } from "@/lib/catalog/redirects";
+import { categoryHref, SETS_CATEGORY, toSummary } from "@/lib/catalog/summary";
+import { redirectIfMoved, redirectWhenEmpty } from "@/lib/catalog/redirects";
 import { guidesForCategory } from "@/lib/guides/registry";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -30,7 +31,7 @@ export async function generateMetadata(
     absoluteTitle: category.metaTitle ?? undefined,
     description:
       category.metaDescription ??
-      `${category.name} in stainless steel from Aura9, with figure numbers and prices. Stock held in Malaysia; order easily on WhatsApp for delivery across Malaysia.`,
+      `${category.name} in stainless steel from Aura9, with prices. Stock held in Malaysia; order easily on WhatsApp for delivery across Malaysia.`,
     path: `/instruments/${slug}`,
     // Empty categories stay out of the index until they have products (no thin pages).
     noindex: count === 0,
@@ -48,8 +49,11 @@ export default async function CategoryPage(props: PageProps<"/instruments/[categ
   const [products, subs, top] = await Promise.all([
     getProductsInCategory(slug),
     getSubcategories(category.id),
-    getTopCategories(),
+    getActiveCategories(),
   ]);
+  await redirectWhenEmpty(products.length);
+  // Sets are listed on /kits, so they never have two pages.
+  if (slug === SETS_CATEGORY) redirect(categoryHref(slug));
 
   return (
     <CategoryView
@@ -66,7 +70,7 @@ export default async function CategoryPage(props: PageProps<"/instruments/[categ
       products={products.map(toSummary)}
       siblings={top
         .filter((c) => c.slug !== slug)
-        .map((c) => ({ name: c.name, href: `/instruments/${c.slug}` }))}
+        .map((c) => ({ name: c.name, href: categoryHref(c.slug) }))}
       guides={guidesForCategory(slug)}
     />
   );
