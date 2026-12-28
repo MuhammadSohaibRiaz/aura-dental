@@ -1,6 +1,6 @@
 # Handoff: where the project stands
 
-For a new Claude Code session (or developer) picking up this project. Written 21 December 2026, updated 27 December 2026.
+For a new Claude Code session (or developer) picking up this project. Written 21 December 2026, updated 28 December 2026.
 
 **This repository is public.** Keep keys, passwords, admin emails and account details out of this file. Notes for the owner's computer are in `CLAUDE.local.md` (gitignored, so it exists only there).
 
@@ -12,9 +12,9 @@ The site is **live at https://aura9.my**. Nothing is half-finished in the code.
 
 ### Popular products release (27 December 2026)
 
-The public catalogue is being cut down to 9 products with real prices and pictures. The work is on branch `popular-products`. **Until the owner has said "go live" and scripts 015–017 are marked applied, the live site still shows the old catalogue.**
+The public catalogue was cut down to 9 products with real prices and pictures. The owner said go live on 27 December 2026 and ran scripts 015–017 on 28 December 2026.
 
-Release order (the new code works with the old and the new data; the old code cannot show the new pictures):
+Release order used (the new code works with the old and the new data; the old code cannot show the new pictures):
 
 1. Merge the branch to `main` and wait for the production deploy.
 2. The owner runs 015, 016, 017 in that order in the Supabase SQL Editor.
@@ -60,7 +60,7 @@ Catalogue before the popular products release, read on 21 December 2026:
 | Vercel      | The live project is **`aura-dental-3j7j`** (region `sin1`). A second project, `aura-dental`, also builds from this repo but does not serve the domain                                                                                                                      |
 | Deploy time | About 2.5 minutes. A pushed branch gets a preview first, so a green "aura-dental-3j7j" status can be the preview and not production. Check the live page itself                                                                                                            |
 | Domain      | DNS on Cloudflare. The apex `A` record and `www` `CNAME` must stay **DNS only (grey)**; the proxy breaks Vercel's certificates. `aura9.my` is primary and `www` redirects to it (308)                                                                                      |
-| Supabase    | Region `ap-southeast-1`. Scripts **001–014 are applied**; never edit them or regenerate 014. **015–017 are written and pending**; the next free number is 018. The owner runs them by hand                                                                                 |
+| Supabase    | Region `ap-southeast-1`. Scripts **001–017 are applied**; never edit them or regenerate 014. The next one is **018**, run by the owner by hand                                                                                                                             |
 | Env vars    | Names are in `.env.example`; values are in Vercel and in `.env.local`. `NEXT_PUBLIC_SITE_URL` is `https://aura9.my` in Vercel and `http://localhost:3000` in CI. GitHub needs only the two `NEXT_PUBLIC_SUPABASE_*` secrets; never add the secret key or admin login there |
 | Not in git  | `.env.local` and `data/` (source catalogue and import draft). Copy both by hand to a new computer                                                                                                                                                                          |
 
