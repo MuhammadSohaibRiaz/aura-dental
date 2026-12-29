@@ -20,7 +20,7 @@ import { formatSen } from "@/lib/utils/money";
 export const metadata: Metadata = pageMetadata({
   title: "Dental Instrument Sets & Kits",
   description:
-    "Aura9 dental instrument sets sold at one price, such as examination sets in small, medium and large. Stock held in Malaysia; order your set on WhatsApp.",
+    "Dental instrument sets with prices: examination sets, adult and child extraction forceps sets and a sinus lift kit. Stock in Malaysia; order on WhatsApp.",
   path: "/kits",
 });
 
@@ -46,8 +46,8 @@ export default async function KitsPage() {
         title="Sets & kits"
         intro={
           <p>
-            {siteConfig.brandMark} instruments packed together and sold as a set. Choose your size
-            and order on WhatsApp. If you need a different combination, send us your list.
+            Instruments packed together and sold as a set. Choose the one you need and order on
+            WhatsApp. If you need a different combination, send us your list.
           </p>
         }
       >

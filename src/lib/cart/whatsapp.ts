@@ -1,4 +1,4 @@
-import { absoluteUrl, siteConfig } from "@/config/site";
+import { absoluteUrl, isFilled, siteConfig } from "@/config/site";
 import { publicSku } from "@/lib/catalog/sku";
 import { formatSen } from "@/lib/utils/money";
 import type { Customer } from "./customer";
@@ -67,7 +67,9 @@ export function cartMessage({
     ...lines.map(formatLine),
     "",
     total,
-    "Delivery: to be confirmed",
+    isFilled(siteConfig.shipping.freeShippingNote)
+      ? "Delivery: free within Malaysia"
+      : "Delivery: to be confirmed",
     "",
     ...details,
     reference ? `Ref: ${reference}` : "",

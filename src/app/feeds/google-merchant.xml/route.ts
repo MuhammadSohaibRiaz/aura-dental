@@ -7,7 +7,6 @@ const esc = (s: string) =>
 /** Google Merchant Center product feed (RSS 2.0 + g: namespace). */
 export async function GET() {
   const { items, skipped } = await feedItems();
-  const brand = esc(siteConfig.brandMark);
   const category = esc(siteConfig.feeds.googleProductCategory);
   const entries = items.map((i) =>
     [
@@ -23,7 +22,7 @@ export async function GET() {
       `<g:availability>${googleAvailability[i.availability]}</g:availability>`,
       `<g:price>${money(i.priceSen)}</g:price>`,
       i.salePriceSen !== null ? `<g:sale_price>${money(i.salePriceSen)}</g:sale_price>` : "",
-      `<g:brand>${brand}</g:brand>`,
+      i.brand ? `<g:brand>${esc(i.brand)}</g:brand>` : "",
       i.mpn ? `<g:mpn>${esc(i.mpn)}</g:mpn>` : "<g:identifier_exists>no</g:identifier_exists>",
       `<g:condition>new</g:condition>`,
       `<g:google_product_category>${category}</g:google_product_category>`,

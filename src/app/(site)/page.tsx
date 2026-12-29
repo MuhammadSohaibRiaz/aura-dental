@@ -11,7 +11,13 @@ import {
   getCategoryProductCounts,
   getDeals,
 } from "@/lib/catalog/queries";
-import { categoryHref, kitHref, kitToSummary, toSummary } from "@/lib/catalog/summary";
+import {
+  categoryHref,
+  kitHref,
+  kitToSummary,
+  SETS_CATEGORY,
+  toSummary,
+} from "@/lib/catalog/summary";
 import { JsonLd } from "@/components/seo/json-ld";
 import { formatGuideDate, GUIDES, guideHref } from "@/lib/guides/registry";
 import { websiteLd } from "@/lib/seo/jsonld";
@@ -81,6 +87,7 @@ export default async function HomePage() {
   ]);
   const tiles = categories.slice(0, 10);
   const featured = products.filter((p) => p.isFeatured).slice(0, 12);
+  const sets = products.filter((p) => p.categorySlug === SETS_CATEGORY).slice(0, 4);
   const featuredKits = kits.filter((k) => k.isFeatured).slice(0, 3);
   const dealItems = [...deals.kits.map(kitToSummary), ...deals.products.map(toSummary)].slice(0, 4);
 
@@ -181,38 +188,49 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      {featuredKits.length ? (
+      {sets.length + featuredKits.length ? (
         <section aria-labelledby="kits-heading" className="bg-steel-50 py-12 sm:py-14">
           <div className="container-site">
             <SectionHeader
               id="kits-heading"
               title="Sets & kits"
               href="/kits"
-              linkLabel="All kits"
+              linkLabel="All sets"
             />
-            <ul className="mt-6 grid gap-4 md:grid-cols-3">
-              {featuredKits.map((k) => (
-                <li key={k.id}>
-                  <Link
-                    href={kitHref(k.slug)}
-                    className="flex h-full flex-col rounded-[var(--radius-card)] border border-steel-200 bg-white p-5 shadow-[var(--shadow-card)] hover:border-accent-600"
-                  >
-                    <span className="text-lg font-semibold text-steel-900">{k.name}</span>
-                    <span className="mt-1 text-sm text-steel-600">
-                      {k.items.length} instruments
-                    </span>
-                    {k.shortDescription ? (
-                      <span className="mt-3 text-sm leading-relaxed text-steel-700">
-                        {k.shortDescription}
+            {sets.length ? (
+              <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+                {sets.map((p) => (
+                  <li key={p.id}>
+                    <ProductCard product={toSummary(p)} />
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {featuredKits.length ? (
+              <ul className="mt-6 grid gap-4 md:grid-cols-3">
+                {featuredKits.map((k) => (
+                  <li key={k.id}>
+                    <Link
+                      href={kitHref(k.slug)}
+                      className="flex h-full flex-col rounded-[var(--radius-card)] border border-steel-200 bg-white p-5 shadow-[var(--shadow-card)] hover:border-accent-600"
+                    >
+                      <span className="text-lg font-semibold text-steel-900">{k.name}</span>
+                      <span className="mt-1 text-sm text-steel-600">
+                        {k.items.length} instruments
                       </span>
-                    ) : null}
-                    <span className="mt-auto pt-4 text-sm font-semibold text-accent-700">
-                      View kit →
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+                      {k.shortDescription ? (
+                        <span className="mt-3 text-sm leading-relaxed text-steel-700">
+                          {k.shortDescription}
+                        </span>
+                      ) : null}
+                      <span className="mt-auto pt-4 text-sm font-semibold text-accent-700">
+                        View kit →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         </section>
       ) : null}

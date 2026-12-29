@@ -26,6 +26,8 @@ export type FeedItem = {
   /** Catalogue code; null when the product has none (only an internal SKU). */
   mpn: string | null;
   productType: string;
+  /** Null when the mark on the instrument is not confirmed. */
+  brand: string | null;
 };
 
 export type FeedResult = { items: FeedItem[]; skipped: { noPrice: number; noPhoto: number } };
@@ -52,6 +54,7 @@ export async function feedItems(): Promise<FeedResult> {
       description: clean(p.description ?? p.shortDescription ?? p.name),
       link: absoluteUrl(productHref(p.slug)),
       productType: catName.get(p.categorySlug) ?? "",
+      brand: p.brandMark || null,
     };
     const rows = p.variants.length
       ? p.variants.map((v) => ({
@@ -61,6 +64,7 @@ export async function feedItems(): Promise<FeedResult> {
           price: v.priceSen ?? p.priceSen,
           compareAt: v.compareAtPriceSen ?? (v.priceSen === null ? p.compareAtPriceSen : null),
           availability: v.stock,
+          photo: v.image ? absoluteUrl(v.image.src) : photos[0],
         }))
       : [
           {
@@ -70,6 +74,7 @@ export async function feedItems(): Promise<FeedResult> {
             price: p.priceSen,
             compareAt: p.compareAtPriceSen,
             availability: p.stock,
+            photo: photos[0],
           },
         ];
     for (const r of rows) {
@@ -77,7 +82,8 @@ export async function feedItems(): Promise<FeedResult> {
         noPrice++;
         continue;
       }
-      if (!photos.length) {
+      const photo = r.photo;
+      if (!photo) {
         noPhoto++;
         continue;
       }
@@ -86,8 +92,8 @@ export async function feedItems(): Promise<FeedResult> {
         id: r.id,
         groupId: r.groupId,
         title: clean(r.title).slice(0, 150),
-        image: photos[0]!,
-        additionalImages: photos.slice(1, 11),
+        image: photo,
+        additionalImages: photos.filter((x) => x !== photo).slice(0, 10),
         availability: r.availability,
         mpn: publicSku(r.id),
         ...prices(r.price, r.compareAt),
@@ -116,6 +122,7 @@ export async function feedItems(): Promise<FeedResult> {
       availability: k.stock,
       mpn: publicSku(k.sku),
       productType: "Sets & kits",
+      brand: siteConfig.brandMark,
       ...prices(k.priceSen, k.compareAtPriceSen),
     });
   }

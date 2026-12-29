@@ -1,3 +1,4 @@
+import { imageSrc } from "@/lib/supabase/env";
 import { toSen } from "@/lib/utils/money";
 import type {
   BulkPriceTierRow,
@@ -65,6 +66,9 @@ export function mapProduct(
   const priceSen = toSen(row.price);
   const compareAtPriceSen = toSen(row.compare_at_price);
   const images = mapStorageImages(row.product_images);
+  // Both new columns are missing until script 018 has run.
+  const imageFor = (path: string | null | undefined) =>
+    path ? (images.find((i) => i.src === imageSrc(path)) ?? null) : null;
   const variants = [...(row.product_variants ?? [])]
     .sort((a, b) => a.sort_order - b.sort_order)
     .map((v) => ({
@@ -74,6 +78,7 @@ export function mapProduct(
       priceSen: toSen(v.price),
       compareAtPriceSen: toSen(v.compare_at_price),
       stock: v.stock,
+      image: imageFor(v.image_path),
     }));
   const bulkTiers = [...(row.bulk_price_tiers ?? [])]
     .sort((a, b) => a.min_qty - b.min_qty)
@@ -111,6 +116,7 @@ export function mapProduct(
     isFeatured: row.is_featured,
     sortOrder: row.sort_order,
     variants,
+    optionNames: row.option_names ?? [],
     bulkTiers,
     images,
     primaryImage: images[0] ?? placeholderImage(row.name),

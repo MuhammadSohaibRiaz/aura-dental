@@ -39,8 +39,8 @@ export const siteConfig = {
     /** E.164 without "+". Confirmed by owner (the PDF catalogue numbers are old). */
     whatsappNumber: "601111860592",
     phoneDisplay: "+60 11-1186 0592",
-    /** TODO: owner to supply. */
-    email: "",
+    /** Confirmed by owner (28 Dec 2026). */
+    email: "info@aura9.my",
     /** Leave empty for "no public address" (LocalBusiness schema is then skipped). */
     address: {
       street: "",
@@ -101,8 +101,8 @@ export const siteConfig = {
     eastMalaysiaDelivery: "",
     /** e.g. "Flat RM 10 per order" */
     shippingFee: "",
-    /** e.g. "Free delivery for orders above RM 300" */
-    freeShippingNote: "",
+    /** Confirmed by owner (29 Dec 2026): free everywhere in Malaysia, no minimum. */
+    freeShippingNote: "On every order, anywhere in Malaysia, including Sabah and Sarawak.",
     /** e.g. "J&T Express, Pos Laju" */
     couriers: "",
     /** e.g. 7 (days after delivery); 0 = not stated yet */

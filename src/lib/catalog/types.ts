@@ -45,6 +45,8 @@ export type Variant = {
   priceSen: Sen | null;
   compareAtPriceSen: Sen | null;
   stock: StockStatus;
+  /** Picture of this option, when it has its own; else null. */
+  image: ImageRef | null;
 };
 
 export type Product = {
@@ -58,6 +60,7 @@ export type Product = {
   categoryId: string;
   categorySlug: string;
   subcategorySlug: string | null;
+  /** Empty when the mark on the instrument is not confirmed. */
   brandMark: string;
   priceSen: Sen | null;
   compareAtPriceSen: Sen | null;
@@ -79,6 +82,8 @@ export type Product = {
   isFeatured: boolean;
   sortOrder: number;
   variants: Variant[];
+  /** Names of the choices, e.g. ["Size", "Head"]. Empty = one unnamed choice. */
+  optionNames: string[];
   bulkTiers: BulkTier[];
   /** Real photos only (may be empty). */
   images: ImageRef[];

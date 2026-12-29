@@ -1,6 +1,6 @@
 # Handoff: where the project stands
 
-For a new Claude Code session (or developer) picking up this project. Written 21 December 2026, updated 28 December 2026.
+For a new Claude Code session (or developer) picking up this project. Written 21 December 2026, updated 29 December 2026.
 
 **This repository is public.** Keep keys, passwords, admin emails and account details out of this file. Notes for the owner's computer are in `CLAUDE.local.md` (gitignored, so it exists only there).
 
@@ -9,6 +9,17 @@ How to use it: rules are in `CLAUDE.md`, the original brief is `docs/brief.md`, 
 ## 1. Status
 
 The site is **live at https://aura9.my**. Nothing is half-finished in the code.
+
+### Eight more products (29 December 2026)
+
+Branch `eight-new-products`, pushed to `main` on the owner's request. **The 8 products appear only after the owner has run scripts 018, 019 and 020** (then redeploy and test the live site, as in the release order below).
+
+- Options have names: `products.option_names` (e.g. Size, Head). With several names, each variant label has one comma-separated part per name ("16 cm, Curved"). One name keeps the whole label. The admin does not edit names yet; it leaves them unchanged.
+- `product_variants.image_path` shows a picture per option (Implant Driver). It must equal the `storage_path` of one of the product's images.
+- A product whose price depends on the option has no price of its own (Castroviejo); cards then say "From RM 160.00".
+- `brand_mark` is empty on these 8, so "Aura9 mark" and "Made in Sialkot" are not claimed for them. The owner has not confirmed the mark on them.
+- Never write "Glux", "GD50-7012" or "AR9Türk" on the site.
+- Owner facts now in `site.ts`: contact email, and free delivery in all of Malaysia (including Sabah and Sarawak, no minimum). The return period is still to come.
 
 ### Popular products release (27 December 2026)
 
@@ -60,7 +71,7 @@ Catalogue before the popular products release, read on 21 December 2026:
 | Vercel      | The live project is **`aura-dental-3j7j`** (region `sin1`). A second project, `aura-dental`, also builds from this repo but does not serve the domain                                                                                                                      |
 | Deploy time | About 2.5 minutes. A pushed branch gets a preview first, so a green "aura-dental-3j7j" status can be the preview and not production. Check the live page itself                                                                                                            |
 | Domain      | DNS on Cloudflare. The apex `A` record and `www` `CNAME` must stay **DNS only (grey)**; the proxy breaks Vercel's certificates. `aura9.my` is primary and `www` redirects to it (308)                                                                                      |
-| Supabase    | Region `ap-southeast-1`. Scripts **001–017 are applied**; never edit them or regenerate 014. The next one is **018**, run by the owner by hand                                                                                                                             |
+| Supabase    | Region `ap-southeast-1`. Scripts **001–017 are applied**; never edit them or regenerate 014. **018–020 are written and pending**; the next free number is 021. The owner runs them by hand                                                                                 |
 | Env vars    | Names are in `.env.example`; values are in Vercel and in `.env.local`. `NEXT_PUBLIC_SITE_URL` is `https://aura9.my` in Vercel and `http://localhost:3000` in CI. GitHub needs only the two `NEXT_PUBLIC_SUPABASE_*` secrets; never add the secret key or admin login there |
 | Not in git  | `.env.local` and `data/` (source catalogue and import draft). Copy both by hand to a new computer                                                                                                                                                                          |
 
@@ -87,7 +98,7 @@ Step-by-step instructions are in `docs/handbook/Aura9-Website-Owner-Handbook.pdf
 3. Search Console, Bing, Google Business Profile, WhatsApp Business profile.
 4. GA4, Meta Pixel and TikTok Pixel IDs, added in Vercel followed by a redeploy.
 5. Merchant Center and the Meta catalogue, after prices and photos.
-6. Delivery times, fees, couriers and return window; contact email, hours, social links; legal details; a lawyer's review of Privacy and Terms.
+6. Delivery times, couriers and return window; hours, social links; legal details; a lawyer's review of Privacy and Terms.
 7. Whether to keep the second catalogue number (+60 19-774 7890) and the company line on the PDF cover, and whether luxators are stocked.
 8. For guide 4: dental schools and their lists. For guide 8: delivery and payment terms.
 

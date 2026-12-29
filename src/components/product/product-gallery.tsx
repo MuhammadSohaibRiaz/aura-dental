@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import type { ImageRef } from "@/lib/catalog/types";
+import { useProductImage } from "./product-image-context";
 
 /** Main image + thumbnails. The first image is the LCP element, so it is preloaded. */
 export function ProductGallery({ images }: { images: ImageRef[] }) {
-  const [active, setActive] = useState(0);
+  const { active, setActive } = useProductImage();
   const main = images[active] ?? images[0]!;
 
   return (

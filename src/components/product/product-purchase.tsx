@@ -4,15 +4,15 @@ import { useId, useState } from "react";
 import { useWhatsAppUrl } from "@/components/whatsapp/whatsapp-context";
 import { track } from "@/lib/analytics/client";
 import { singleProductMessage } from "@/lib/cart/whatsapp";
+import { optionGroups, variantParts } from "@/lib/catalog/options";
 import { publicSku } from "@/lib/catalog/sku";
 import type { BulkTier, StockStatus, Variant } from "@/lib/catalog/types";
 import { formatSen } from "@/lib/utils/money";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { AddToCartButton } from "./add-to-cart-button";
 import { Price } from "./price";
+import { useProductImage } from "./product-image-context";
 import { StockBadge } from "./stock-badge";
-
-const SIZE_LABEL = /^(small|medium|large)$/i;
 
 type Props = {
   kind: "product" | "kit";
@@ -24,6 +24,9 @@ type Props = {
   compareAtPriceSen: number | null;
   stock: StockStatus;
   variants: Variant[];
+  optionNames?: string[];
+  /** Gallery position of each option's own picture. */
+  variantImageIndex?: Record<string, number>;
   bulkTiers: BulkTier[];
 };
 
@@ -36,8 +39,31 @@ export function ProductPurchase(props: Props) {
   const whatsappUrl = useWhatsAppUrl();
   const [variantId, setVariantId] = useState<string | null>(props.variants[0]?.id ?? null);
   const [qty, setQty] = useState(1);
+  const { setActive } = useProductImage();
 
   const variant = props.variants.find((v) => v.id === variantId) ?? null;
+  const optionNames = props.optionNames ?? [];
+  const groups = optionGroups(props.variants, optionNames);
+  const chosen = !variant
+    ? []
+    : groups.length > 1
+      ? variantParts(variant.label, optionNames)
+      : [variant.label];
+
+  /** Keeps the other choices when that combination exists. */
+  const choose = (group: number, value: string) => {
+    const partsOf = (v: Variant) =>
+      groups.length > 1 ? variantParts(v.label, optionNames) : [v.label];
+    const wanted = chosen.map((c, i) => (i === group ? value : c));
+    const next =
+      props.variants.find((v) => partsOf(v).every((p, i) => p === wanted[i])) ??
+      props.variants.find((v) => partsOf(v)[group] === value);
+    if (!next) return;
+    setVariantId(next.id);
+    const picture = props.variantImageIndex?.[next.id];
+    if (picture !== undefined) setActive(picture);
+  };
+
   const unitBase = variant?.priceSen ?? props.priceSen;
   const compareAt = variant?.compareAtPriceSen ?? props.compareAtPriceSen;
   const stock = variant?.stock ?? props.stock;
@@ -81,32 +107,32 @@ export function ProductPurchase(props: Props) {
         </p>
       ) : null}
 
-      {props.variants.length > 0 ? (
-        <fieldset className="mt-6">
-          <legend className="text-sm font-semibold text-steel-900">
-            {props.variants.every((v) => SIZE_LABEL.test(v.label)) ? "Size" : "Option"}
-          </legend>
+      {groups.map((group, g) => (
+        <fieldset key={group.name} className="mt-6">
+          <legend className="text-sm font-semibold text-steel-900">{group.name}</legend>
           <div className="mt-2 flex flex-wrap gap-2">
-            {props.variants.map((v) => (
+            {group.values.map((value) => (
               <label
-                key={v.id}
+                key={value}
                 className="cursor-pointer rounded-full border border-steel-300 px-4 py-2 text-sm has-[:checked]:border-accent-700 has-[:checked]:bg-accent-50 has-[:checked]:font-semibold has-[:checked]:text-accent-800 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent-600"
               >
                 <input
                   type="radio"
-                  name={`${id}-variant`}
-                  value={v.id}
-                  checked={v.id === variantId}
-                  onChange={() => setVariantId(v.id)}
+                  name={`${id}-option-${g}`}
+                  value={value}
+                  checked={value === chosen[g]}
+                  onChange={() => choose(g, value)}
                   className="sr-only"
                 />
-                {v.label}
+                {value}
               </label>
             ))}
           </div>
-          {publicSku(sku) ? <p className="mt-2 text-xs text-steel-600">SKU {sku}</p> : null}
+          {g === groups.length - 1 && publicSku(sku) ? (
+            <p className="mt-2 text-xs text-steel-600">SKU {sku}</p>
+          ) : null}
         </fieldset>
-      ) : null}
+      ))}
 
       <div className="mt-6 flex items-center gap-3">
         <label htmlFor={`${id}-qty`} className="text-sm font-semibold text-steel-900">

@@ -230,10 +230,10 @@ export function CartView({ index }: { index: CartIndex }) {
           {totals.lines.map((r) => (
             <li key={r.key} className="flex gap-4 py-4">
               <Image
-                src={r.item.image.src}
+                src={(r.variant?.image ?? r.item.image).src}
                 alt=""
-                width={r.item.image.width}
-                height={r.item.image.height}
+                width={(r.variant?.image ?? r.item.image).width}
+                height={(r.variant?.image ?? r.item.image).height}
                 sizes="80px"
                 className="size-20 shrink-0 rounded-lg border border-steel-200 bg-white object-contain"
               />

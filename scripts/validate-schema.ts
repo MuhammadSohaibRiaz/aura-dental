@@ -81,7 +81,7 @@ function checkLd(ld: Ld, errors: string[], where: string) {
       .forEach((k) => errors.push(`${where} ${types.join("/")}: missing ${k}`));
 
   if (types.includes("Product")) {
-    need(["name", "brand", "url", "description"]);
+    need(["name", "url", "description"]);
     const offers = ld.offers as Ld | undefined;
     if (offers) {
       const list =

@@ -79,6 +79,8 @@ export type ProductRow = {
   is_published: boolean;
   sort_order: number;
   source_ref: string | null;
+  /** Script 018. */
+  option_names: string[];
   created_at: string;
   updated_at: string;
 };
@@ -92,6 +94,8 @@ export type ProductVariantRow = {
   compare_at_price: number | null;
   stock: StockStatus;
   sort_order: number;
+  /** Script 018: storage_path of one of the product's images. */
+  image_path: string | null;
   created_at: string;
   updated_at: string;
 };

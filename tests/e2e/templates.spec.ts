@@ -31,7 +31,8 @@ test.describe("catalogue templates", () => {
       for (const p of PRODUCTS) {
         const card = page
           .locator("article")
-          .filter({ has: page.getByRole("link", { name: p.name, exact: true }) });
+          .filter({ has: page.getByRole("link", { name: p.name, exact: true }) })
+          .first();
         await expect(card).toContainText(`RM ${p.price}`);
         await expect(card).toContainText("In stock");
       }
@@ -126,8 +127,8 @@ test.describe("catalogue templates", () => {
 
   test("sets page shows the examination set, not the old kits", async ({ page }) => {
     await page.goto("/kits");
-    await expect(page.locator("article")).toHaveCount(1);
-    await expect(page.locator("article")).toContainText("Examination Set");
+    await expect(page.locator("article").first()).toContainText("Examination Set");
+    await expect(page.locator("main")).not.toContainText(/Basic Extraction|Periodontal Curette/);
   });
 
   test("search finds new products and none of the hidden ones", async ({ page }) => {

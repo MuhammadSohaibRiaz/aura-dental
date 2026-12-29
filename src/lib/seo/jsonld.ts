@@ -252,7 +252,7 @@ export function productLd(p: Product, category: Category | null, path: string): 
     ...skuLd(p.sku),
     ...(publicSku(p.sku) ? { mpn: p.sku } : {}),
     ...(p.pattern ? { model: p.pattern } : {}),
-    brand: { "@type": "Brand", name: p.brandMark || siteConfig.brandMark },
+    ...(p.brandMark ? { brand: { "@type": "Brand", name: p.brandMark } } : {}),
     ...(category ? { category: category.name } : {}),
     url,
     ...(realImages.length ? { image: realImages } : {}),

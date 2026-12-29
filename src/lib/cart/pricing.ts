@@ -14,6 +14,8 @@ export type CartIndexVariant = {
   sku: string;
   priceSen: number | null;
   stock: StockStatus;
+  /** Own picture of this option, if any. */
+  image?: ImageRef;
 };
 
 export type CartIndexItem = {

@@ -34,7 +34,7 @@ export async function GET() {
       i.link,
       i.image,
       i.additionalImages.join(","),
-      siteConfig.brandMark,
+      i.brand ?? "",
       i.groupId ?? "",
       siteConfig.feeds.googleProductCategory,
       i.productType,

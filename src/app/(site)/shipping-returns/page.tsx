@@ -42,13 +42,21 @@ export default function ShippingReturnsPage() {
       <Prose className="mt-8">
         <h2>Delivery within Malaysia</h2>
         {facts.length ? (
-          <ul>
-            {facts.map(([k, v]) => (
-              <li key={k}>
-                <strong>{k}:</strong> {v}
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul>
+              {facts.map(([k, v]) => (
+                <li key={k}>
+                  <strong>{k}:</strong> {v}
+                </li>
+              ))}
+            </ul>
+            {isFilled(s.westMalaysiaDelivery) ? null : (
+              <p>
+                Delivery time depends on your location and the size of the order. We confirm it on
+                WhatsApp before anything is dispatched.
+              </p>
+            )}
+          </>
         ) : (
           <p>
             Delivery time and cost depend on your location and the size of the order. We confirm

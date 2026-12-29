@@ -23,6 +23,7 @@ export async function getCartIndex(): Promise<CartIndex> {
         sku: v.sku,
         priceSen: v.priceSen,
         stock: v.stock,
+        ...(v.image ? { image: v.image } : {}),
       })),
       tiers: p.bulkTiers,
     };

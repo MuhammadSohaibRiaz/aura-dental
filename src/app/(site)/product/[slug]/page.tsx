@@ -5,6 +5,7 @@ import { TrackViewItem } from "@/components/analytics/analytics";
 import { ProductCard } from "@/components/product/product-card";
 import { RelatedGuides } from "@/components/guides/related-guides";
 import { guidesForProduct } from "@/lib/guides/registry";
+import { ProductImageProvider } from "@/components/product/product-image-context";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { ProductPurchase } from "@/components/product/product-purchase";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -19,6 +20,7 @@ import {
   getRedirects,
 } from "@/lib/catalog/queries";
 import { categoryHref, kitHref, productHref, toSummary } from "@/lib/catalog/summary";
+import { optionGroups } from "@/lib/catalog/options";
 import { publicSku } from "@/lib/catalog/sku";
 import { redirectIfMoved } from "@/lib/catalog/redirects";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -41,23 +43,29 @@ export async function generateMetadata(props: PageProps<"/product/[slug]">): Pro
   const { slug } = await props.params;
   const p = await getProductBySlug(slug);
   if (!p) return {};
-  const price = p.priceSen !== null ? ` ${formatSen(p.priceSen)}.` : "";
+  const { priceSen, fromPrice } = toSummary(p);
+  const price = priceSen === null ? "" : ` ${fromPrice ? "From " : ""}${formatSen(priceSen)}.`;
+  // Long texts lose whole sentences from the end, but only when the price would be cut off.
+  let lead = p.shortDescription ?? p.name;
+  while (`${lead}${price}`.length > 150 && /[.?!]\s/.test(lead)) {
+    lead = lead.slice(0, lead.search(/[.?!]\s(?!.*[.?!]\s)/) + 1);
+  }
   return pageMetadata({
     title: p.metaTitle ?? p.shortName,
     absoluteTitle: p.metaTitle ?? undefined,
     description:
       p.metaDescription ??
       fitDescription(
-        `${p.shortDescription ?? p.name}${price} Stock in Malaysia; order on WhatsApp.`,
+        `${lead}${price} Stock in Malaysia; order on WhatsApp.`,
         [
           "Delivery across Malaysia.",
-          `${p.brandMark}-marked instrument.`,
+          p.brandMark ? `${p.brandMark}-marked instrument.` : "",
           p.pattern ? `Pattern: ${p.pattern}.` : "",
           publicSku(p.sku) ? `Catalogue code ${p.sku}.` : "",
           "Clinic and bulk pricing on request.",
           "Bulk orders welcome.",
-          `${p.brandMark} mark.`,
-          "Made in Sialkot.",
+          p.brandMark ? `${p.brandMark} mark.` : "",
+          p.brandMark ? "Made in Sialkot." : "",
         ].filter(Boolean),
       ),
     path: productHref(p.slug),
@@ -91,6 +99,12 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
   ).slice(0, 4);
 
   const sku = publicSku(product.sku);
+  const variantImageIndex = Object.fromEntries(
+    product.variants.flatMap((v) => {
+      const i = product.images.findIndex((img) => img.src === v.image?.src);
+      return i >= 0 ? [[v.id, i]] : [];
+    }),
+  );
   const specs: [string, string | null][] = [
     ["SKU / code", sku],
     ["Figure / pattern", product.pattern],
@@ -99,7 +113,12 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
     ["Material", product.material],
     ["Finish", product.finish],
     ["Size", product.size],
-    ["Options", product.variants.length ? product.variants.map((v) => v.label).join(", ") : null],
+    ...optionGroups(product.variants, product.optionNames).map(
+      ({ name, values }): [string, string] =>
+        product.optionNames.length
+          ? [name, values.join(values.some((v) => v.includes(",")) ? "; " : ", ")]
+          : ["Options", values.join(", ")],
+    ),
   ];
 
   return (
@@ -112,7 +131,7 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
           id: product.id,
           sku: product.sku,
           name: product.name,
-          priceSen: product.priceSen,
+          priceSen: toSummary(product).priceSen,
           qty: 1,
         }}
       />
@@ -125,52 +144,61 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
         ]}
       />
 
-      <div className="mt-6 grid gap-8 md:grid-cols-2 lg:gap-12">
-        <ProductGallery images={product.images.length ? product.images : [product.primaryImage]} />
+      <ProductImageProvider>
+        <div className="mt-6 grid gap-8 md:grid-cols-2 lg:gap-12">
+          <ProductGallery
+            images={product.images.length ? product.images : [product.primaryImage]}
+          />
 
-        <div>
-          {product.pattern ? (
-            <p className="text-sm font-semibold tracking-wide text-accent-700 uppercase">
-              {product.pattern}
-            </p>
-          ) : null}
-          <h1 className="mt-1 text-2xl leading-tight font-bold tracking-tight sm:text-3xl">
-            {product.name}
-          </h1>
-          <p className="mt-2 text-sm text-steel-600">
-            {sku ? `SKU ${sku} · ` : ""}
-            {product.brandMark} mark
-          </p>
-          {product.shortDescription ? (
-            <p className="mt-4 text-lg leading-relaxed text-steel-700">
-              {product.shortDescription}
-            </p>
-          ) : null}
+          <div>
+            {product.pattern ? (
+              <p className="text-sm font-semibold tracking-wide text-accent-700 uppercase">
+                {product.pattern}
+              </p>
+            ) : null}
+            <h1 className="mt-1 text-2xl leading-tight font-bold tracking-tight sm:text-3xl">
+              {product.name}
+            </h1>
+            {sku || product.brandMark ? (
+              <p className="mt-2 text-sm text-steel-600">
+                {[sku ? `SKU ${sku}` : null, product.brandMark ? `${product.brandMark} mark` : null]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            ) : null}
+            {product.shortDescription ? (
+              <p className="mt-4 text-lg leading-relaxed text-steel-700">
+                {product.shortDescription}
+              </p>
+            ) : null}
 
-          <div className="mt-6">
-            <ProductPurchase
-              kind="product"
-              id={product.id}
-              sku={product.sku}
-              name={product.name}
-              href={productHref(product.slug)}
-              priceSen={product.priceSen}
-              compareAtPriceSen={product.compareAtPriceSen}
-              stock={product.stock}
-              variants={product.variants}
-              bulkTiers={product.bulkTiers}
-            />
+            <div className="mt-6">
+              <ProductPurchase
+                kind="product"
+                id={product.id}
+                sku={product.sku}
+                name={product.name}
+                href={productHref(product.slug)}
+                priceSen={product.priceSen}
+                compareAtPriceSen={product.compareAtPriceSen}
+                stock={product.stock}
+                variants={product.variants}
+                optionNames={product.optionNames}
+                variantImageIndex={variantImageIndex}
+                bulkTiers={product.bulkTiers}
+              />
+            </div>
+
+            <p className="mt-4 text-sm text-steel-600">
+              Stock held in Malaysia. Clinic or bulk order?{" "}
+              <Link href="/wholesale" className="font-semibold text-accent-700 hover:underline">
+                Ask for wholesale pricing
+              </Link>
+              .
+            </p>
           </div>
-
-          <p className="mt-4 text-sm text-steel-600">
-            Stock held in Malaysia. Clinic or bulk order?{" "}
-            <Link href="/wholesale" className="font-semibold text-accent-700 hover:underline">
-              Ask for wholesale pricing
-            </Link>
-            .
-          </p>
         </div>
-      </div>
+      </ProductImageProvider>
 
       <div className="mt-14 grid gap-12 lg:grid-cols-3">
         <div className="space-y-10 lg:col-span-2">
