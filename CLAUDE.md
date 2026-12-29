@@ -14,7 +14,7 @@ Condensed project rules. The full original brief lives in `docs/brief.md`; read 
 
 ## Business context
 
-- Stainless-steel dental, surgical, orthodontic, implantology and lab hand instruments, made in Sialkot, Pakistan, stamped **Aura9**. Stock held and dispatched in Malaysia by a partner.
+- Stainless-steel dental, surgical, orthodontic, implantology and lab hand instruments, made in Sialkot, Pakistan, sold under the **Aura9** brand. The instruments do **not** carry an Aura9 mark (owner, 29 Dec 2026): never write that they are marked or stamped. Stock held and dispatched in Malaysia by a partner.
 - Buyers: dentists, clinics, orthodontists, oral surgeons, dental labs, students, purchasing managers. Malaysia first (Klang Valley), then SEA.
 - Traffic: Meta/TikTok ads, Instagram outreach, clinic visits → mostly mobile. **WhatsApp is the primary conversion channel.**
 - Catalogue store: visible MYR prices (or "Request quote" if empty), stock status, bulk tiers. Cart = **enquiry cart** → "Order on WhatsApp" (`wa.me/<n>?text=`) + email fallback. Real payments are Phase 7 only (cart must be built so a gateway can be added without a rewrite).

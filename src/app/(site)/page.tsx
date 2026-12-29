@@ -41,8 +41,8 @@ const WHY = [
     text: "Send your list, get a reply from a person, and confirm delivery details in one chat.",
   },
   {
-    title: "Aura9-marked instruments",
-    text: "Hand instruments made in Sialkot, Pakistan, each stamped with the Aura9 mark and catalogue code.",
+    title: "Made in Sialkot, Pakistan",
+    text: "Our instruments come from a city with a long history of making surgical and dental hand instruments.",
   },
   {
     title: "Clinic & bulk pricing",
@@ -103,8 +103,8 @@ export default async function HomePage() {
             {siteConfig.tagline}
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-steel-600">
-            Stainless-steel dental, surgical, orthodontic and laboratory hand instruments, stamped
-            with the {siteConfig.brandMark} mark. Browse prices online, then order on WhatsApp.
+            Stainless-steel dental, surgical, orthodontic and laboratory hand instruments. Browse
+            prices online, then order on WhatsApp.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link

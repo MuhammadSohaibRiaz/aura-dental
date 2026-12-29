@@ -12,7 +12,7 @@ export default async function Image() {
   return ogCard({
     eyebrow: "Dental instruments Malaysia",
     title: siteConfig.tagline,
-    details: `Stainless-steel hand instruments stamped with the ${siteConfig.brandMark} mark`,
+    details: "Stainless-steel dental, surgical and orthodontic hand instruments",
     image: photo,
   });
 }

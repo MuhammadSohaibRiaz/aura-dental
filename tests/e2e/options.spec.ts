@@ -1,11 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// The 8 products from scripts 018-020: options, prices, pictures, cart and
+// The 11 products from scripts 018-022: options, prices, pictures, cart and
 // WhatsApp message. The enquiry API and wa.me are intercepted, so nothing is
 // saved or sent, on the live site either.
 
 const NEW = [
-  { slug: "step-plier", name: "Step Plier", price: "200.00", image: "step-plier" },
+  { slug: "step-plier", name: "Step Plier TC", price: "200.00", image: "step-plier" },
   {
     slug: "extraction-forceps-set-10-pcs",
     name: "Adult Extraction Forceps Set, 10 pcs",
@@ -39,9 +39,29 @@ const NEW = [
     price: "45.00",
     image: "root-elevators",
   },
+  {
+    slug: "coupland-root-elevator",
+    name: "Coupland Root Elevator",
+    price: "45.00",
+    image: "coupland-elevators",
+  },
+  {
+    slug: "cryer-root-elevator",
+    name: "Cryer Root Elevator",
+    price: "45.00",
+    image: "cryer-elevators",
+  },
+  {
+    slug: "warwick-james-root-elevator",
+    name: "Warwick James Root Elevator",
+    price: "45.00",
+    image: "warwick-james-elevators",
+  },
 ];
 
-const BANNED = /A9-|tungsten|carbide|\bTC\b|glux|GD50|AR9T/i;
+const BANNED = /A9-|glux|GD50|AR9T/i;
+// Only the Step Plier TC may say this.
+const CARBIDE = /tungsten|carbide|\bTC\b/i;
 
 const card = (page: Page, name: string) =>
   page
@@ -61,10 +81,13 @@ const waText = async (page: Page) =>
 test.describe("products with options", () => {
   test.beforeEach(async ({ request }) => {
     const sitemap = await (await request.get("/sitemaps/products.xml")).text();
-    test.skip(!sitemap.includes("/product/step-plier"), "Scripts 018-020 not in this database");
+    test.skip(
+      !sitemap.includes("/product/coupland-root-elevator"),
+      "Scripts 018-022 not in this database",
+    );
   });
 
-  test("catalogue shows all 8 with price, stock and own picture", async ({ page }) => {
+  test("catalogue shows all 11 with price, stock and own picture", async ({ page }) => {
     await page.goto("/catalogue");
     for (const p of NEW) {
       const c = card(page, p.name);
@@ -96,6 +119,14 @@ test.describe("products with options", () => {
       expect(product.brand).toBeUndefined();
       expect(await waText(page)).toContain(`= RM ${p.price}`);
       await expect(main).not.toContainText(BANNED);
+      if (p.slug === "step-plier")
+        await expect(main).toContainText(
+          "TC (tungsten carbide) orthodontic plier for making step bends in archwires. Gold-coloured handles.",
+        );
+      else
+        await expect(page.getByRole("heading", { level: 1 }).locator("..")).not.toContainText(
+          CARBIDE,
+        );
       await expect(main).not.toContainText(/Aura9 mark|Photo coming soon/);
       const img = main.locator("img").first();
       await expect(img).toHaveAttribute("src", new RegExp(p.image));
@@ -166,7 +197,7 @@ test.describe("products with options", () => {
 
     await page.goto("/cart");
     const line = (name: string) => page.locator("main li").filter({ hasText: name }).first();
-    await expect(line("Step Plier")).toContainText("0.75 mm");
+    await expect(line("Step Plier TC")).toContainText("0.75 mm");
     await expect(line("Step Plier")).toContainText("RM 200.00");
     await expect(line("Implant Driver")).toContainText("Hex driver");
     await expect(line("Implant Driver")).toContainText("RM 55.00");
@@ -184,7 +215,7 @@ test.describe("products with options", () => {
     const popup = page.waitForEvent("popup");
     await page.getByRole("button", { name: "Order on WhatsApp" }).click();
     const text = new URL((await popup).url()).searchParams.get("text") ?? "";
-    expect(text).toContain("• Step Plier, 0.75 mm × 1 = RM 200.00");
+    expect(text).toContain("• Step Plier TC, 0.75 mm × 1 = RM 200.00");
     expect(text).toContain("• Implant Driver, Hex driver × 1 = RM 55.00");
     expect(text).toContain("• Castroviejo Needle Holder, 16 cm, Curved × 1 = RM 200.00");
     expect(text).toContain("Subtotal: RM 455.00");
@@ -195,6 +226,9 @@ test.describe("products with options", () => {
   test("search finds the right product first", async ({ page }) => {
     for (const [q, name] of [
       ["castroviejo", "Castroviejo Needle Holder"],
+      ["coupland", "Coupland Root Elevator"],
+      ["cryer", "Cryer Root Elevator"],
+      ["warwick james", "Warwick James Root Elevator"],
       ["child forceps", "Child Extraction Forceps Kit, 7 pcs"],
       ["root elevator", "Root Elevators, Serrated Tip"],
       ["dental forceps adult", "Adult Extraction Forceps Set, 10 pcs"],
@@ -212,7 +246,7 @@ test.describe("products with options", () => {
     const sitemap = await (await request.get("/sitemaps/categories.xml")).text();
     for (const [slug, count] of [
       ["implant-surgical-instruments", 2],
-      ["elevators-luxators", 1],
+      ["elevators-luxators", 4],
     ] as const) {
       const path = `/instruments/${slug}`;
       expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(200);
@@ -224,8 +258,18 @@ test.describe("products with options", () => {
       await expect(page.locator("footer").locator(`a[href="${path}"]`)).toHaveCount(1);
       await page.goto(path);
       await expect(page.locator("article")).toHaveCount(count);
-      await expect(page.locator("main")).not.toContainText(/Coupland|Bein|Basic Extraction Kit/);
+      await expect(page.locator("main")).not.toContainText(
+        /Coupland Elevator|Bein|Basic Extraction Kit|coming soon/,
+      );
     }
+  });
+
+  test("adult forceps set: the box photo is second", async ({ page }) => {
+    await page.goto("/product/extraction-forceps-set-10-pcs");
+    const img = page.locator("main img").first();
+    await expect(img).toHaveAttribute("src", /10-pcs\.png/);
+    await page.getByRole("button", { name: "Show image 2 of 2" }).click();
+    await expect(img).toHaveAttribute("src", /10-pcs-box\.png/);
   });
 
   test("home and kits show the 4 sets", async ({ page }) => {
@@ -258,4 +302,21 @@ test("contact email and free delivery are shown", async ({ page }) => {
   await expect(page.locator("main")).toContainText(
     "Free delivery: On every order, anywhere in Malaysia, including Sabah and Sarawak.",
   );
+});
+
+test("no page claims that the instruments carry a mark", async ({ request }) => {
+  const paths: string[] = [];
+  for (const s of ["pages", "categories", "products", "guides"]) {
+    const xml = await (await request.get(`/sitemaps/${s}.xml`)).text();
+    for (const [, loc] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) paths.push(new URL(loc!).pathname);
+  }
+  expect(paths.length).toBeGreaterThan(5);
+  for (const path of [...new Set(paths)]) {
+    const html = await (await request.get(path)).text();
+    const text = html
+      .replace(/<!-- -->/g, "")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\s+/g, " ");
+    expect(text, path).not.toMatch(/stamped|aura9[ -]mark|brand mark/i);
+  }
 });

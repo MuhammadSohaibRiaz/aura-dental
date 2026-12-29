@@ -10,6 +10,15 @@ How to use it: rules are in `CLAUDE.md`, the original brief is `docs/brief.md`, 
 
 The site is **live at https://aura9.my**. Nothing is half-finished in the code.
 
+### No Aura9 mark, and three root elevators (29 December 2026)
+
+Branch `no-mark-and-root-elevators`. **Goes to `main` only after the owner says "go live"**; then the owner runs scripts 021 and 022, then redeploy and test live.
+
+- The owner confirmed that the instruments do **not** carry an Aura9 mark. All public texts that said so are gone; `tests/e2e/options.spec.ts` checks every page in the sitemaps. The brand name and logo stay, also as `brand` in structured data and feeds for the 9 older products.
+- Texts of hidden categories and hidden products in the database still say "stamped with the Aura9 mark" (nobody can see them). Rewrite them before showing any of them again.
+- "TC" (tungsten carbide) is allowed only on Step Plier TC, never on the iris scissors.
+- Cryer and Warwick James photos are `.jpeg` files. `warwick-james-elevators.png` is an older, smaller copy that is not used or committed.
+
 ### Eight more products (29 December 2026)
 
 Branch `eight-new-products`, pushed to `main` on the owner's request. The owner ran scripts 018, 019 and 020 on 29 December 2026.
@@ -17,7 +26,7 @@ Branch `eight-new-products`, pushed to `main` on the owner's request. The owner 
 - Options have names: `products.option_names` (e.g. Size, Head). With several names, each variant label has one comma-separated part per name ("16 cm, Curved"). One name keeps the whole label. The admin does not edit names yet; it leaves them unchanged.
 - `product_variants.image_path` shows a picture per option (Implant Driver). It must equal the `storage_path` of one of the product's images.
 - A product whose price depends on the option has no price of its own (Castroviejo); cards then say "From RM 160.00".
-- `brand_mark` is empty on these 8, so "Aura9 mark" and "Made in Sialkot" are not claimed for them. The owner has not confirmed the mark on them.
+- `brand_mark` is empty on these 8, so "Aura9 mark" and "Made in Sialkot" are not claimed for them. The instruments carry no Aura9 mark (see above).
 - Never write "Glux", "GD50-7012" or "AR9Türk" on the site.
 - Owner facts now in `site.ts`: contact email, and free delivery in all of Malaysia (including Sabah and Sarawak, no minimum). The return period is still to come.
 
@@ -71,7 +80,7 @@ Catalogue before the popular products release, read on 21 December 2026:
 | Vercel      | The live project is **`aura-dental-3j7j`** (region `sin1`). A second project, `aura-dental`, also builds from this repo but does not serve the domain                                                                                                                      |
 | Deploy time | About 2.5 minutes. A pushed branch gets a preview first, so a green "aura-dental-3j7j" status can be the preview and not production. Check the live page itself                                                                                                            |
 | Domain      | DNS on Cloudflare. The apex `A` record and `www` `CNAME` must stay **DNS only (grey)**; the proxy breaks Vercel's certificates. `aura9.my` is primary and `www` redirects to it (308)                                                                                      |
-| Supabase    | Region `ap-southeast-1`. Scripts **001–017 are applied**; never edit them or regenerate 014. 018–020 are applied; the next free number is 021. The owner runs them by hand                                                                                                 |
+| Supabase    | Region `ap-southeast-1`. Scripts **001–017 are applied**; never edit them or regenerate 014. 018–020 are applied, **021 and 022 are written and pending**; the next free number is 023. The owner runs them by hand                                                        |
 | Env vars    | Names are in `.env.example`; values are in Vercel and in `.env.local`. `NEXT_PUBLIC_SITE_URL` is `https://aura9.my` in Vercel and `http://localhost:3000` in CI. GitHub needs only the two `NEXT_PUBLIC_SUPABASE_*` secrets; never add the secret key or admin login there |
 | Not in git  | `.env.local` and `data/` (source catalogue and import draft). Copy both by hand to a new computer                                                                                                                                                                          |
 

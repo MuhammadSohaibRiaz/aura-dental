@@ -29,7 +29,7 @@ function Paragraphs({ text }: { text: string }) {
 /** Short factual intro used until the 150-250 word category copy is written (Phase 6). */
 export function fallbackIntro(name: string, count: number): string {
   return count > 0
-    ? `${count} ${name.toLowerCase()} stamped with the ${siteConfig.brandMark} mark. Stock is held in Malaysia; add what you need to your enquiry cart or order directly on WhatsApp.`
+    ? `Browse our ${name.toLowerCase()}. Stock is held in Malaysia; add what you need to your enquiry cart or order directly on WhatsApp.`
     : `We supply ${name.toLowerCase()} from the ${siteConfig.brandMark} catalogue. Products for this category are being added to the website; message us on WhatsApp with the pattern or figure number you need and we will confirm availability and price.`;
 }
 

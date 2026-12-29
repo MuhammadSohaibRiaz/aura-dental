@@ -24,7 +24,10 @@ async function artFor(image: ImageRef | null): Promise<string | null> {
   if (!image) return null;
   if (!image.src.startsWith("/")) return image.src;
   const file = image.src.split("?")[0]!;
-  return publicDataUri(file, file.endsWith(".svg") ? "image/svg+xml" : "image/png");
+  return publicDataUri(
+    file,
+    /\.jpe?g$/.test(file) ? "image/jpeg" : file.endsWith(".svg") ? "image/svg+xml" : "image/png",
+  );
 }
 
 /**

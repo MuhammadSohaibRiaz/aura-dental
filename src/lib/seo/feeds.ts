@@ -26,7 +26,7 @@ export type FeedItem = {
   /** Catalogue code; null when the product has none (only an internal SKU). */
   mpn: string | null;
   productType: string;
-  /** Null when the mark on the instrument is not confirmed. */
+  /** Null when the product has no brand name. */
   brand: string | null;
 };
 

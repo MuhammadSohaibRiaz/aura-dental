@@ -21,7 +21,7 @@ export type PromoBar = {
 
 export const siteConfig = {
   name: "Aura9 Malaysia",
-  /** Short brand mark stamped on the instruments (used for Product.brand). */
+  /** Short brand name (used for Product.brand). The instruments are NOT stamped with it. */
   brandMark: "Aura9",
   domain: "aura9.my",
   /** Canonical origin. Overridable per environment (preview deploys, local). */

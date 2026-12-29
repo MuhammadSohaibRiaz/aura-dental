@@ -136,7 +136,8 @@ test.describe("catalogue templates", () => {
     await expect(page.locator("article").first()).toContainText("Iris Scissors");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     await page.goto("/search?q=coupland");
-    await expect(page.locator("article")).toHaveCount(0);
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator('main a[href="/product/coupland-elevator"]')).toHaveCount(0);
   });
 
   for (const path of [

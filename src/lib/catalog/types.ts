@@ -60,7 +60,7 @@ export type Product = {
   categoryId: string;
   categorySlug: string;
   subcategorySlug: string | null;
-  /** Empty when the mark on the instrument is not confirmed. */
+  /** Brand name for structured data and feeds; may be empty. Never shown as a mark on the instrument. */
   brandMark: string;
   priceSen: Sen | null;
   compareAtPriceSen: Sen | null;

@@ -59,12 +59,10 @@ export async function generateMetadata(props: PageProps<"/product/[slug]">): Pro
         `${lead}${price} Stock in Malaysia; order on WhatsApp.`,
         [
           "Delivery across Malaysia.",
-          p.brandMark ? `${p.brandMark}-marked instrument.` : "",
           p.pattern ? `Pattern: ${p.pattern}.` : "",
           publicSku(p.sku) ? `Catalogue code ${p.sku}.` : "",
           "Clinic and bulk pricing on request.",
           "Bulk orders welcome.",
-          p.brandMark ? `${p.brandMark} mark.` : "",
           p.brandMark ? "Made in Sialkot." : "",
         ].filter(Boolean),
       ),
@@ -108,7 +106,6 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
   const specs: [string, string | null][] = [
     ["SKU / code", sku],
     ["Figure / pattern", product.pattern],
-    ["Brand mark", product.brandMark],
     ["Category", category?.name ?? null],
     ["Material", product.material],
     ["Finish", product.finish],
@@ -159,13 +156,7 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
             <h1 className="mt-1 text-2xl leading-tight font-bold tracking-tight sm:text-3xl">
               {product.name}
             </h1>
-            {sku || product.brandMark ? (
-              <p className="mt-2 text-sm text-steel-600">
-                {[sku ? `SKU ${sku}` : null, product.brandMark ? `${product.brandMark} mark` : null]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </p>
-            ) : null}
+            {sku ? <p className="mt-2 text-sm text-steel-600">SKU {sku}</p> : null}
             {product.shortDescription ? (
               <p className="mt-4 text-lg leading-relaxed text-steel-700">
                 {product.shortDescription}

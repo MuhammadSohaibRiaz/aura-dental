@@ -1,6 +1,6 @@
 # Aura9 Malaysia — dental instruments catalogue store
 
-Catalogue website for stainless-steel dental, surgical, orthodontic and laboratory hand instruments (Aura9 mark, made in Sialkot), sold to clinics, labs and students in Malaysia. Visible MYR prices, an enquiry cart and **WhatsApp checkout**; online payment comes later.
+Catalogue website for stainless-steel dental, surgical, orthodontic and laboratory hand instruments (Aura9 brand, made in Sialkot), sold to clinics, labs and students in Malaysia. Visible MYR prices, an enquiry cart and **WhatsApp checkout**; online payment comes later.
 
 - Rules for contributors and AI sessions: [`CLAUDE.md`](CLAUDE.md)
 - Full brief: [`docs/brief.md`](docs/brief.md) · Architecture & data schema: [`docs/architecture.md`](docs/architecture.md)

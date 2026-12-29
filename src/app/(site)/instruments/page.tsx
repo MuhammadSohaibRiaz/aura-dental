@@ -28,9 +28,8 @@ export default async function InstrumentsHubPage() {
         title="Dental instruments by category"
         intro={
           <p>
-            Hand instruments for examination, restorative work, orthodontics and surgery, stamped
-            with the {siteConfig.brandMark} mark. Pick a category to see products and prices, then
-            order on WhatsApp.
+            Hand instruments for examination, restorative work, orthodontics and surgery. Pick a
+            category to see products and prices, then order on WhatsApp.
           </p>
         }
       >

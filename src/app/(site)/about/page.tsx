@@ -43,9 +43,7 @@ export default async function AboutPage() {
         <h2>Where the instruments are made</h2>
         <p>
           {siteConfig.brandMark} instruments are manufactured in Sialkot, Pakistan, a city with a
-          long history of making surgical and dental hand instruments. Every instrument carries the{" "}
-          {siteConfig.brandMark} mark, so you can identify it on the tray and reorder the same
-          pattern later.
+          long history of making surgical and dental hand instruments.
         </p>
 
         <h2>How ordering works</h2>
