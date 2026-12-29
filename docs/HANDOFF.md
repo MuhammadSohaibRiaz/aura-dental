@@ -12,7 +12,7 @@ The site is **live at https://aura9.my**. Nothing is half-finished in the code.
 
 ### No Aura9 mark, and three root elevators (29 December 2026)
 
-Branch `no-mark-and-root-elevators`. **Goes to `main` only after the owner says "go live"**; then the owner runs scripts 021 and 022, then redeploy and test live.
+Branch `no-mark-and-root-elevators`. Published on the owner's "go live"; the owner ran scripts 021 and 022 on 29 December 2026.
 
 - The owner confirmed that the instruments do **not** carry an Aura9 mark. All public texts that said so are gone; `tests/e2e/options.spec.ts` checks every page in the sitemaps. The brand name and logo stay, also as `brand` in structured data and feeds for the 9 older products.
 - Texts of hidden categories and hidden products in the database still say "stamped with the Aura9 mark" (nobody can see them). Rewrite them before showing any of them again.
@@ -80,7 +80,7 @@ Catalogue before the popular products release, read on 21 December 2026:
 | Vercel      | The live project is **`aura-dental-3j7j`** (region `sin1`). A second project, `aura-dental`, also builds from this repo but does not serve the domain                                                                                                                      |
 | Deploy time | About 2.5 minutes. A pushed branch gets a preview first, so a green "aura-dental-3j7j" status can be the preview and not production. Check the live page itself                                                                                                            |
 | Domain      | DNS on Cloudflare. The apex `A` record and `www` `CNAME` must stay **DNS only (grey)**; the proxy breaks Vercel's certificates. `aura9.my` is primary and `www` redirects to it (308)                                                                                      |
-| Supabase    | Region `ap-southeast-1`. Scripts **001–017 are applied**; never edit them or regenerate 014. 018–020 are applied, **021 and 022 are written and pending**; the next free number is 023. The owner runs them by hand                                                        |
+| Supabase    | Region `ap-southeast-1`. Scripts **001–017 are applied**; never edit them or regenerate 014. 018–022 are applied; the next free number is 023. The owner runs them by hand                                                                                                 |
 | Env vars    | Names are in `.env.example`; values are in Vercel and in `.env.local`. `NEXT_PUBLIC_SITE_URL` is `https://aura9.my` in Vercel and `http://localhost:3000` in CI. GitHub needs only the two `NEXT_PUBLIC_SUPABASE_*` secrets; never add the secret key or admin login there |
 | Not in git  | `.env.local` and `data/` (source catalogue and import draft). Copy both by hand to a new computer                                                                                                                                                                          |
 
