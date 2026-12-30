@@ -12,7 +12,7 @@ The site is **live at https://aura9.my**. Nothing is half-finished in the code.
 
 ### Coupland Root Elevator renamed to Luxator (30 December 2026)
 
-Branch `luxator-rename`, script 023. Same product, new address `/product/luxator` with a permanent redirect. **Run 023 first, then push to `main`** (the photo file is renamed to `luxators.png` in the same release). Do not use the name "Coupland" for this product again.
+Branch `luxator-rename`, script 023. Same product, new address `/product/luxator` with a permanent redirect. The owner ran 023 on 30 December 2026; the photo file is now `luxators.png`. Do not use the name "Coupland" for this product again.
 
 ### No Aura9 mark, and three root elevators (29 December 2026)
 
@@ -84,7 +84,7 @@ Catalogue before the popular products release, read on 21 December 2026:
 | Vercel      | The live project is **`aura-dental-3j7j`** (region `sin1`). A second project, `aura-dental`, also builds from this repo but does not serve the domain                                                                                                                      |
 | Deploy time | About 2.5 minutes. A pushed branch gets a preview first, so a green "aura-dental-3j7j" status can be the preview and not production. Check the live page itself                                                                                                            |
 | Domain      | DNS on Cloudflare. The apex `A` record and `www` `CNAME` must stay **DNS only (grey)**; the proxy breaks Vercel's certificates. `aura9.my` is primary and `www` redirects to it (308)                                                                                      |
-| Supabase    | Region `ap-southeast-1`. Scripts **001–017 are applied**; never edit them or regenerate 014. 018–022 are applied, **023 is written and pending**; the next free number is 024. The owner runs them by hand                                                                 |
+| Supabase    | Region `ap-southeast-1`. Scripts **001–017 are applied**; never edit them or regenerate 014. 018–023 are applied; the next free number is 024. The owner runs them by hand                                                                                                 |
 | Env vars    | Names are in `.env.example`; values are in Vercel and in `.env.local`. `NEXT_PUBLIC_SITE_URL` is `https://aura9.my` in Vercel and `http://localhost:3000` in CI. GitHub needs only the two `NEXT_PUBLIC_SUPABASE_*` secrets; never add the secret key or admin login there |
 | Not in git  | `.env.local` and `data/` (source catalogue and import draft). Copy both by hand to a new computer                                                                                                                                                                          |
 
