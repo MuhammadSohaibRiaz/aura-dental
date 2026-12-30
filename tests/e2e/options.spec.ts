@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// The 11 products from scripts 018-022: options, prices, pictures, cart and
+// The 11 products from scripts 018-023: options, prices, pictures, cart and
 // WhatsApp message. The enquiry API and wa.me are intercepted, so nothing is
 // saved or sent, on the live site either.
 
@@ -40,10 +40,10 @@ const NEW = [
     image: "root-elevators",
   },
   {
-    slug: "coupland-root-elevator",
-    name: "Coupland Root Elevator",
+    slug: "luxator",
+    name: "Luxator",
     price: "45.00",
-    image: "coupland-elevators",
+    image: "luxators",
   },
   {
     slug: "cryer-root-elevator",
@@ -81,10 +81,7 @@ const waText = async (page: Page) =>
 test.describe("products with options", () => {
   test.beforeEach(async ({ request }) => {
     const sitemap = await (await request.get("/sitemaps/products.xml")).text();
-    test.skip(
-      !sitemap.includes("/product/coupland-root-elevator"),
-      "Scripts 018-022 not in this database",
-    );
+    test.skip(!sitemap.includes("/product/luxator"), "Scripts 018-023 not in this database");
   });
 
   test("catalogue shows all 11 with price, stock and own picture", async ({ page }) => {
@@ -226,7 +223,8 @@ test.describe("products with options", () => {
   test("search finds the right product first", async ({ page }) => {
     for (const [q, name] of [
       ["castroviejo", "Castroviejo Needle Holder"],
-      ["coupland", "Coupland Root Elevator"],
+      ["luxator", "Luxator"],
+      ["luxating elevator", "Luxator"],
       ["cryer", "Cryer Root Elevator"],
       ["warwick james", "Warwick James Root Elevator"],
       ["child forceps", "Child Extraction Forceps Kit, 7 pcs"],
@@ -259,7 +257,7 @@ test.describe("products with options", () => {
       await page.goto(path);
       await expect(page.locator("article")).toHaveCount(count);
       await expect(page.locator("main")).not.toContainText(
-        /Coupland Elevator|Bein|Basic Extraction Kit|coming soon/,
+        /Coupland|Bein|Basic Extraction Kit|coming soon/,
       );
     }
   });
@@ -270,6 +268,33 @@ test.describe("products with options", () => {
     await expect(img).toHaveAttribute("src", /10-pcs\.png/);
     await page.getByRole("button", { name: "Show image 2 of 2" }).click();
     await expect(img).toHaveAttribute("src", /10-pcs-box\.png/);
+  });
+
+  test("Luxator: old address redirects for good and the old name is gone", async ({
+    page,
+    request,
+  }) => {
+    const old = await request.get("/product/coupland-root-elevator", { maxRedirects: 0 });
+    expect([301, 308]).toContain(old.status());
+    expect(old.headers()["location"]).toMatch(/\/product\/luxator$/);
+    await page.goto("/search?q=root%20elevator");
+    await expect(page.locator("article h3").filter({ hasText: /^Luxator$/ })).toHaveCount(1);
+    for (const path of [
+      "/",
+      "/catalogue",
+      "/instruments",
+      "/instruments/elevators-luxators",
+      "/product/luxator",
+      "/product/cryer-root-elevator",
+      "/product/warwick-james-root-elevator",
+      "/product/root-elevators-serrated-tip",
+      "/cart",
+      "/search",
+      "/sitemaps/products.xml",
+      "/feeds/google-merchant.xml",
+      "/feeds/meta-catalog.csv",
+    ])
+      expect(await (await request.get(path)).text(), path).not.toMatch(/coupland/i);
   });
 
   test("home and kits show the 4 sets", async ({ page }) => {
