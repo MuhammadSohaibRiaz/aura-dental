@@ -11,7 +11,7 @@ import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { siteConfig } from "@/config/site";
 import { formatLine } from "@/lib/cart/whatsapp";
 import { getCatalog } from "@/lib/catalog/queries";
-import { productHref, SETS_CATEGORY, toSummary } from "@/lib/catalog/summary";
+import { isSet, productHref, toSummary } from "@/lib/catalog/summary";
 import { JsonLd } from "@/components/seo/json-ld";
 import { itemListLd, kitLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -20,13 +20,13 @@ import { formatSen } from "@/lib/utils/money";
 export const metadata: Metadata = pageMetadata({
   title: "Dental Instrument Sets & Kits",
   description:
-    "Dental instrument sets with prices: examination sets, adult and child extraction forceps sets and a sinus lift kit. Stock in Malaysia; order on WhatsApp.",
+    "Dental instrument sets with prices: examination, extraction forceps, root elevator, chisel, impression tray and composite sets. Stock held in Malaysia.",
   path: "/kits",
 });
 
 export default async function KitsPage() {
   const { kits, products } = await getCatalog();
-  const sets = products.filter((p) => p.categorySlug === SETS_CATEGORY);
+  const sets = products.filter(isSet);
   const byId = new Map(products.map((p) => [p.id, p]));
 
   return (

@@ -9,6 +9,7 @@ import {
   saveProduct,
 } from "@/app/admin/(portal)/products/actions";
 import { siteConfig } from "@/config/site";
+import { SETS_CATEGORY } from "@/lib/catalog/summary";
 import { slugify, type ProductPayload } from "@/lib/admin/schemas";
 import {
   btnDanger,
@@ -146,7 +147,10 @@ export function ProductEditor({
     setV((x) => ({ ...x, [k]: value }));
 
   const tops = categories.filter((c) => c.parentId === null);
-  const subs = categories.filter((c) => c.parentId === v.categoryId);
+  // "Sets & Kits" can be a second category for any product.
+  const subs = categories.filter(
+    (c) => c.parentId === v.categoryId || (c.slug === SETS_CATEGORY && c.id !== v.categoryId),
+  );
   const savedVariants = v.variants.filter((x) => x.id);
 
   const seoTitle = useMemo(() => {
@@ -272,7 +276,7 @@ export function ProductEditor({
             </select>
           </label>
           <label>
-            {label("Subcategory")}
+            {label("Subcategory / also shown in")}
             <select
               className={inputCls}
               value={v.subcategoryId}

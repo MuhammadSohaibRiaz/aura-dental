@@ -27,11 +27,11 @@ export const legalNav: NavLink[] = [
   { label: "Terms", href: "/terms" },
 ];
 
-/** Mirrors scripts/sql/script_010_seed_categories.sql. */
+/** Mirrors scripts/sql/script_010_seed_categories.sql, with the names from script 026. */
 export const fallbackCategories: { name: string; slug: string }[] = [
   { name: "Extraction Forceps", slug: "extraction-forceps" },
   { name: "Elevators & Luxators", slug: "elevators-luxators" },
-  { name: "Periosteal Elevators & Raspatories", slug: "periosteal-elevators" },
+  { name: "Periosteal Elevators", slug: "periosteal-elevators" },
   { name: "Bone Rongeurs, Chisels & Files", slug: "bone-surgery-instruments" },
   { name: "Implantology Instruments", slug: "implant-surgical-instruments" },
   { name: "Scalers & Curettes", slug: "scalers-curettes" },
@@ -46,12 +46,12 @@ export const fallbackCategories: { name: string; slug: string }[] = [
   { name: "Needle Holders", slug: "needle-holders" },
   { name: "Surgical & Gum Scissors", slug: "surgical-scissors" },
   { name: "Tissue, Dressing & Haemostatic Forceps", slug: "tissue-dressing-forceps" },
-  { name: "Retractors & Cheek Retractors", slug: "retractors" },
+  { name: "Retractors & Speculums", slug: "retractors" },
   { name: "Scalpel Handles", slug: "scalpel-handles" },
   { name: "Rubber Dam Clamps & Instruments", slug: "rubber-dam-instruments" },
   { name: "Matrix Retainers", slug: "matrix-retainers" },
   { name: "Impression Trays", slug: "impression-trays" },
   { name: "Instrument Trays", slug: "instrument-trays" },
   { name: "Dental Syringes & Chip Blowers", slug: "dental-syringes" },
-  { name: "Lab Instruments (Wax, Plaster & Articulators)", slug: "lab-instruments" },
+  { name: "Lab Instruments", slug: "lab-instruments" },
 ];

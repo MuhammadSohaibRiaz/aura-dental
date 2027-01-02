@@ -84,14 +84,14 @@ test.describe("catalogue templates", () => {
     await page.goto("/instruments");
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("main").getByRole("link", { name: /Scissors/ })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Extraction Forceps/ })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /Scalers|Rubber Dam/ })).toHaveCount(0);
     await expect(page.locator("main")).not.toContainText("Ask for availability");
   });
 
   test("category page: breadcrumbs, grid, sort, canonical", async ({ page }) => {
     await page.goto("/instruments/surgical-scissors");
     await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toContainText("Instruments");
-    await expect(page.locator("article")).toHaveCount(2);
+    await expect(page.locator("article")).toHaveCount(3);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
       /\/instruments\/surgical-scissors$/,
@@ -105,7 +105,10 @@ test.describe("catalogue templates", () => {
       "/product/coupland",
       "/product/coupland-elevator",
       "/product/mathieu-needle-holder-14-cm",
-      "/instruments/extraction-forceps",
+      "/product/hard-wire-cutter",
+      "/product/mayo-hegar-needle-holder",
+      "/product/impression-tray-set-perforated-8-pcs",
+      "/instruments/scalers-curettes",
       "/deals",
     ]) {
       const res = await request.get(path, { maxRedirects: 0 });
@@ -133,7 +136,7 @@ test.describe("catalogue templates", () => {
 
   test("search finds new products and none of the hidden ones", async ({ page }) => {
     await page.goto("/search?q=scissors");
-    await expect(page.locator("article").first()).toContainText("Iris Scissors");
+    await expect(page.locator("article").filter({ hasText: "Iris Scissors" })).toHaveCount(2);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     await page.goto("/search?q=coupland");
     await expect(page.locator("h1")).toBeVisible();

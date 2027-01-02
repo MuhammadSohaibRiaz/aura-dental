@@ -1,9 +1,11 @@
-import { formatSen, percentOff } from "@/lib/utils/money";
+import type { PriceUnit } from "@/lib/catalog/types";
+import { formatSen, percentOff, unitSuffix } from "@/lib/utils/money";
 
 type Props = {
   priceSen: number | null;
   compareAtPriceSen?: number | null;
   fromPrice?: boolean;
+  unit?: PriceUnit | null;
   size?: "sm" | "lg";
   className?: string;
 };
@@ -13,6 +15,7 @@ export function Price({
   priceSen,
   compareAtPriceSen = null,
   fromPrice,
+  unit,
   size = "sm",
   className = "",
 }: Props) {
@@ -30,6 +33,9 @@ export function Price({
       <span className={`font-bold text-steel-900 ${big ? "text-2xl" : "text-base"}`}>
         {fromPrice ? <span className="text-sm font-medium text-steel-600">From </span> : null}
         {formatSen(priceSen)}
+        {unit ? (
+          <span className="text-sm font-medium text-steel-600">{unitSuffix(unit)}</span>
+        ) : null}
       </span>
       {off !== null && compareAtPriceSen !== null ? (
         <>

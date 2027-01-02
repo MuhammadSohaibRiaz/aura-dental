@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "All Instrument Categories",
   description:
-    "Browse Aura9 dental instruments by category: examination sets, tweezers, probes, scissors, pliers and needle holders, with prices and delivery in Malaysia.",
+    "Browse dental instruments by category: sets, extraction forceps, elevators, orthodontic pliers, needle holders, scissors and trays. Prices in ringgit.",
   path: "/instruments",
 });
 

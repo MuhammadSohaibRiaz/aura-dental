@@ -3,6 +3,11 @@ import type { Kit, Product, ProductSummary } from "./types";
 /** Category whose products are shown on /kits instead of their own category page. */
 export const SETS_CATEGORY = "sets-kits";
 
+/** True for sets, also when "Sets & Kits" is the product's second category. */
+export function isSet(p: Pick<Product, "categorySlug" | "subcategorySlug">): boolean {
+  return p.categorySlug === SETS_CATEGORY || p.subcategorySlug === SETS_CATEGORY;
+}
+
 export function categoryHref(slug: string): string {
   return slug === SETS_CATEGORY ? "/kits" : `/instruments/${slug}`;
 }
@@ -30,6 +35,7 @@ export function toSummary(p: Product): ProductSummary {
     categorySlug: p.categorySlug,
     priceSen,
     fromPrice: p.priceSen === null && new Set(variantPrices).size > 1,
+    priceUnit: p.priceUnit,
     compareAtPriceSen: p.compareAtPriceSen,
     isDeal: p.isDeal,
     stock: p.stock,
@@ -52,6 +58,7 @@ export function kitToSummary(k: Kit): ProductSummary {
     categorySlug: k.categorySlug,
     priceSen: k.priceSen,
     fromPrice: false,
+    priceUnit: null,
     compareAtPriceSen: k.compareAtPriceSen,
     isDeal: k.isDeal,
     stock: k.stock,

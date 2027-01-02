@@ -31,10 +31,12 @@ export const GUIDES: GuideMeta[] = [
     description:
       "A practical guide to extraction forceps: English vs American pattern, upper vs lower designs, what figure numbers mean, and how to build a basic forceps set.",
     published: "2026-12-04",
-    updated: "2026-12-04",
+    updated: "2027-01-02",
     readingMinutes: 6,
     categories: ["extraction-forceps", "elevators-luxators"],
     products: [
+      "root-extraction-forceps",
+      "extraction-forceps-set-10-pcs-premium",
       "extraction-forceps-fig-1-upper-incisors-canines",
       "extraction-forceps-fig-4-lower-incisors-canines",
       "extraction-forceps-fig-17-upper-molars-right",
@@ -48,10 +50,11 @@ export const GUIDES: GuideMeta[] = [
     description:
       "How perforated, mesh, solid and partial stainless-steel impression trays differ, which materials suit each, how to size them and how to care for them.",
     published: "2026-12-04",
-    updated: "2026-12-04",
+    updated: "2027-01-02",
     readingMinutes: 7,
     categories: ["impression-trays"],
     products: [
+      "impression-trays-set-8-pcs",
       "impression-tray-set-perforated-8-pcs",
       "impression-tray-set-mesh-8-pcs",
       "impression-tray-set-solid-8-pcs",

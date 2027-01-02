@@ -1,13 +1,13 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState, type MouseEvent } from "react";
 import { useWhatsAppUrl } from "@/components/whatsapp/whatsapp-context";
 import { track } from "@/lib/analytics/client";
 import { singleProductMessage } from "@/lib/cart/whatsapp";
 import { optionGroups, variantParts } from "@/lib/catalog/options";
 import { publicSku } from "@/lib/catalog/sku";
-import type { BulkTier, StockStatus, Variant } from "@/lib/catalog/types";
-import { formatSen } from "@/lib/utils/money";
+import type { BulkTier, PriceUnit, StockStatus, Variant } from "@/lib/catalog/types";
+import { formatSen, unitSuffix } from "@/lib/utils/money";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { AddToCartButton } from "./add-to-cart-button";
 import { Price } from "./price";
@@ -25,6 +25,9 @@ type Props = {
   stock: StockStatus;
   variants: Variant[];
   optionNames?: string[];
+  /** No option is preselected; ordering asks for one first. */
+  optionRequired?: boolean;
+  priceUnit?: PriceUnit | null;
   /** Gallery position of each option's own picture. */
   variantImageIndex?: Record<string, number>;
   bulkTiers: BulkTier[];
@@ -37,7 +40,11 @@ type Props = {
 export function ProductPurchase(props: Props) {
   const id = useId();
   const whatsappUrl = useWhatsAppUrl();
-  const [variantId, setVariantId] = useState<string | null>(props.variants[0]?.id ?? null);
+  const [variantId, setVariantId] = useState<string | null>(
+    props.optionRequired ? null : (props.variants[0]?.id ?? null),
+  );
+  const [askOption, setAskOption] = useState(false);
+  const firstOption = useRef<HTMLFieldSetElement>(null);
   const [qty, setQty] = useState(1);
   const { setActive } = useProductImage();
 
@@ -60,8 +67,16 @@ export function ProductPurchase(props: Props) {
       props.variants.find((v) => partsOf(v)[group] === value);
     if (!next) return;
     setVariantId(next.id);
+    setAskOption(false);
     const picture = props.variantImageIndex?.[next.id];
     if (picture !== undefined) setActive(picture);
+  };
+
+  const mustChoose = props.variants.length > 0 && !variant;
+  const requestOption = () => {
+    setAskOption(true);
+    firstOption.current?.querySelector("input")?.focus({ preventScroll: true });
+    firstOption.current?.scrollIntoView({ block: "center" });
   };
 
   const unitBase = variant?.priceSen ?? props.priceSen;
@@ -92,13 +107,18 @@ export function ProductPurchase(props: Props) {
     variant: variant?.label,
     priceSen: unit,
   };
-  const onWhatsApp = () =>
+  const onWhatsApp = (e: MouseEvent) => {
+    if (mustChoose) {
+      e.preventDefault();
+      return requestOption();
+    }
     track("begin_checkout", { items: [{ ...trackItem, qty }], method: "whatsapp_product" });
+  };
 
   return (
     <>
       <div className="flex flex-wrap items-center gap-3">
-        <Price priceSen={unitBase} compareAtPriceSen={compareAt} size="lg" />
+        <Price priceSen={unitBase} compareAtPriceSen={compareAt} unit={props.priceUnit} size="lg" />
         <StockBadge stock={stock} />
       </div>
       {unitBase === null ? (
@@ -108,7 +128,12 @@ export function ProductPurchase(props: Props) {
       ) : null}
 
       {groups.map((group, g) => (
-        <fieldset key={group.name} className="mt-6">
+        <fieldset
+          key={group.name}
+          ref={g === 0 ? firstOption : undefined}
+          aria-describedby={g === 0 && askOption ? `${id}-choose` : undefined}
+          className="mt-6"
+        >
           <legend className="text-sm font-semibold text-steel-900">{group.name}</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {group.values.map((value) => (
@@ -128,6 +153,11 @@ export function ProductPurchase(props: Props) {
               </label>
             ))}
           </div>
+          {g === 0 && askOption ? (
+            <p id={`${id}-choose`} role="alert" className="mt-2 text-sm font-semibold text-red-700">
+              Please choose an option first.
+            </p>
+          ) : null}
           {g === groups.length - 1 && publicSku(sku) ? (
             <p className="mt-2 text-xs text-steel-600">SKU {sku}</p>
           ) : null}
@@ -212,6 +242,7 @@ export function ProductPurchase(props: Props) {
           line={line}
           trackItem={trackItem}
           disabled={out}
+          onBlocked={mustChoose ? requestOption : undefined}
           label={out ? "Out of stock" : "Add to cart"}
           className="h-12 px-6 sm:flex-1"
         />
@@ -223,7 +254,9 @@ export function ProductPurchase(props: Props) {
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs text-steel-600">{props.name}</p>
             <p className="text-sm font-bold text-steel-900">
-              {unit === null ? "Request quote" : formatSen(unit * qty)}
+              {unit === null
+                ? "Request quote"
+                : `${formatSen(unit * qty)}${qty === 1 ? unitSuffix(props.priceUnit) : ""}`}
             </p>
           </div>
           <a
@@ -240,6 +273,7 @@ export function ProductPurchase(props: Props) {
             line={line}
             trackItem={trackItem}
             disabled={out}
+            onBlocked={mustChoose ? requestOption : undefined}
             label={out ? "Out of stock" : "Add to cart"}
             className="h-11 px-4 text-sm"
           />

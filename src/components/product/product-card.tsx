@@ -36,6 +36,7 @@ export function ProductCard({ product, preload }: { product: ProductSummary; pre
             priceSen={product.priceSen}
             compareAtPriceSen={product.compareAtPriceSen}
             fromPrice={product.fromPrice}
+            unit={product.priceUnit}
           />
           <StockBadge stock={product.stock} />
         </div>

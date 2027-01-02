@@ -1,6 +1,6 @@
 # Handoff: where the project stands
 
-For a new Claude Code session (or developer) picking up this project. Written 21 December 2026, updated 29 December 2026.
+For a new Claude Code session (or developer) picking up this project. Written 21 December 2026, updated 2 January 2027.
 
 **This repository is public.** Keep keys, passwords, admin emails and account details out of this file. Notes for the owner's computer are in `CLAUDE.local.md` (gitignored, so it exists only there).
 
@@ -9,6 +9,19 @@ How to use it: rules are in `CLAUDE.md`, the original brief is `docs/brief.md`, 
 ## 1. Status
 
 The site is **live at https://aura9.my**. Nothing is half-finished in the code.
+
+### Twenty more products (2 January 2027)
+
+Branch `twenty-new-products`, scripts 024–026 (**waiting for the owner to run them**, then push to `main`). The site then shows 40 products.
+
+- `products.price_unit`: `each` or `set` adds "each" / "per set" after the price. Empty on the 20 older products.
+- `products.option_required`: nothing is preselected and the customer must choose first (Siqveland, Root Extraction Forceps, Height Gauge). The admin does not edit these two fields yet; it leaves them unchanged.
+- `subcategory_id` can also hold "Sets & Kits" as a second category (Impression Trays Set, Composite Filling Set). Use `isSet()` for "is this a set".
+- The old hidden Hard Wire Cutter keeps the address `hard-wire-cutter`; the new one is `orthodontic-hard-wire-cutter`.
+- "TC" / "tungsten carbide" is allowed only on Step Plier TC and Mayo Hegar Needle Holder TC.
+- Never write a brand, CE mark or certificate for the premium forceps set.
+- The owner dropped the Castroviejo Scissors and Needle Holder Set. Do not add it.
+- The photo of the Plaster Cutter is cut off at the bottom in the file itself; a full photo is still needed.
 
 ### Coupland Root Elevator renamed to Luxator (30 December 2026)
 
@@ -84,7 +97,7 @@ Catalogue before the popular products release, read on 21 December 2026:
 | Vercel      | The live project is **`aura-dental-3j7j`** (region `sin1`). A second project, `aura-dental`, also builds from this repo but does not serve the domain                                                                                                                      |
 | Deploy time | About 2.5 minutes. A pushed branch gets a preview first, so a green "aura-dental-3j7j" status can be the preview and not production. Check the live page itself                                                                                                            |
 | Domain      | DNS on Cloudflare. The apex `A` record and `www` `CNAME` must stay **DNS only (grey)**; the proxy breaks Vercel's certificates. `aura9.my` is primary and `www` redirects to it (308)                                                                                      |
-| Supabase    | Region `ap-southeast-1`. Scripts **001–017 are applied**; never edit them or regenerate 014. 018–023 are applied; the next free number is 024. The owner runs them by hand                                                                                                 |
+| Supabase    | Region `ap-southeast-1`. Scripts **001–017 are applied**; never edit them or regenerate 014. 018–023 are applied; 024–026 are waiting for the owner; the next free number is 027. The owner runs them by hand                                                              |
 | Env vars    | Names are in `.env.example`; values are in Vercel and in `.env.local`. `NEXT_PUBLIC_SITE_URL` is `https://aura9.my` in Vercel and `http://localhost:3000` in CI. GitHub needs only the two `NEXT_PUBLIC_SUPABASE_*` secrets; never add the secret key or admin login there |
 | Not in git  | `.env.local` and `data/` (source catalogue and import draft). Copy both by hand to a new computer                                                                                                                                                                          |
 

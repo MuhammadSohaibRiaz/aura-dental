@@ -117,6 +117,9 @@ export function mapProduct(
     sortOrder: row.sort_order,
     variants,
     optionNames: row.option_names ?? [],
+    // Both columns are missing until script 024 has run.
+    optionRequired: row.option_required ?? false,
+    priceUnit: row.price_unit ?? null,
     bulkTiers,
     images,
     primaryImage: images[0] ?? placeholderImage(row.name),

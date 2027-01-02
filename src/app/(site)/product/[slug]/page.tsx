@@ -26,7 +26,7 @@ import { redirectIfMoved } from "@/lib/catalog/redirects";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqLd, productLd } from "@/lib/seo/jsonld";
 import { fitDescription, pageMetadata } from "@/lib/seo/metadata";
-import { formatSen } from "@/lib/utils/money";
+import { formatSen, unitSuffix } from "@/lib/utils/money";
 
 /**
  * Prerender every published product, and every redirected product address so it
@@ -44,7 +44,10 @@ export async function generateMetadata(props: PageProps<"/product/[slug]">): Pro
   const p = await getProductBySlug(slug);
   if (!p) return {};
   const { priceSen, fromPrice } = toSummary(p);
-  const price = priceSen === null ? "" : ` ${fromPrice ? "From " : ""}${formatSen(priceSen)}.`;
+  const price =
+    priceSen === null
+      ? ""
+      : ` ${fromPrice ? "From " : ""}${formatSen(priceSen)}${unitSuffix(p.priceUnit)}.`;
   // Long texts lose whole sentences from the end, but only when the price would be cut off.
   let lead = p.shortDescription ?? p.name;
   while (`${lead}${price}`.length > 150 && /[.?!]\s/.test(lead)) {
@@ -175,6 +178,8 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
                 stock={product.stock}
                 variants={product.variants}
                 optionNames={product.optionNames}
+                optionRequired={product.optionRequired}
+                priceUnit={product.priceUnit}
                 variantImageIndex={variantImageIndex}
                 bulkTiers={product.bulkTiers}
               />

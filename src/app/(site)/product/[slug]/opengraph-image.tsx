@@ -1,6 +1,6 @@
 import { getProductBySlug } from "@/lib/catalog/queries";
 import { publicSku } from "@/lib/catalog/sku";
-import { formatSen } from "@/lib/utils/money";
+import { formatSen, unitSuffix } from "@/lib/utils/money";
 import { ogCard, OG_SIZE } from "@/lib/seo/og";
 
 export const alt = "Dental instrument";
@@ -15,7 +15,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const variantPrices = p.variants.map((v) => v.priceSen).filter((n): n is number => n !== null);
   const price = p.priceSen ?? (variantPrices.length ? Math.min(...variantPrices) : null);
   const priceText =
-    price === null ? "Request a quote" : `${p.priceSen === null ? "From " : ""}${formatSen(price)}`;
+    price === null
+      ? "Request a quote"
+      : `${p.priceSen === null ? "From " : ""}${formatSen(price)}${unitSuffix(p.priceUnit)}`;
   return ogCard({
     eyebrow: p.pattern ?? undefined,
     title: p.name,

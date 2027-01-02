@@ -10,6 +10,8 @@ export type { StockStatus };
 
 export type Sen = number;
 
+export type PriceUnit = "each" | "set";
+
 export type Faq = { question: string; answer: string };
 
 export type ImageRef = {
@@ -59,6 +61,7 @@ export type Product = {
   pattern: string | null;
   categoryId: string;
   categorySlug: string;
+  /** A subcategory, or a second category the product is also shown in. */
   subcategorySlug: string | null;
   /** Brand name for structured data and feeds; may be empty. Never shown as a mark on the instrument. */
   brandMark: string;
@@ -84,6 +87,10 @@ export type Product = {
   variants: Variant[];
   /** Names of the choices, e.g. ["Size", "Head"]. Empty = one unnamed choice. */
   optionNames: string[];
+  /** No option is preselected; the customer has to choose one. */
+  optionRequired: boolean;
+  /** What the price is for, when stated. */
+  priceUnit: PriceUnit | null;
   bulkTiers: BulkTier[];
   /** Real photos only (may be empty). */
   images: ImageRef[];
@@ -154,6 +161,7 @@ export type ProductSummary = {
   priceSen: Sen | null;
   /** Lowest variant price when variants differ. */
   fromPrice: boolean;
+  priceUnit: PriceUnit | null;
   compareAtPriceSen: Sen | null;
   isDeal: boolean;
   stock: StockStatus;

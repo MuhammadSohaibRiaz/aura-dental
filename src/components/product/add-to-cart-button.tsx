@@ -11,6 +11,8 @@ type Props = {
   className?: string;
   /** Name/price for the add_to_cart analytics event. */
   trackItem?: Omit<TrackItem, "qty">;
+  /** Called instead of adding, e.g. while an option still has to be chosen. */
+  onBlocked?: () => void;
 };
 
 export function AddToCartButton({
@@ -19,6 +21,7 @@ export function AddToCartButton({
   disabled,
   className = "",
   trackItem,
+  onBlocked,
 }: Props) {
   const add = useCart((s) => s.add);
   const [added, setAdded] = useState(false);
@@ -31,6 +34,7 @@ export function AddToCartButton({
       type="button"
       disabled={disabled}
       onClick={() => {
+        if (onBlocked) return onBlocked();
         add({ ...line, qty: line.qty ?? 1 });
         if (trackItem) track("add_to_cart", { items: [{ ...trackItem, qty: line.qty ?? 1 }] });
         setAdded(true);

@@ -60,7 +60,7 @@ const NEW = [
 ];
 
 const BANNED = /A9-|glux|GD50|AR9T/i;
-// Only the Step Plier TC may say this.
+// Of these, only the Step Plier TC may say this.
 const CARBIDE = /tungsten|carbide|\bTC\b/i;
 
 const card = (page: Page, name: string) =>
@@ -297,18 +297,28 @@ test.describe("products with options", () => {
       expect(await (await request.get(path)).text(), path).not.toMatch(/coupland/i);
   });
 
-  test("home and kits show the 4 sets", async ({ page }) => {
+  test("home and kits show the sets, newest last", async ({ page }) => {
     const names = [
       "Examination Set",
       "Adult Extraction Forceps Set, 10 pcs",
       "Child Extraction Forceps Kit, 7 pcs",
       "Sinus Lift Kit",
+      "Periotome Set",
+      "PDL Root Elevators Set, 7 pcs",
+      "Micro Surgery Instruments Set",
+      "Dental Chisel Set",
     ];
     await page.goto("/");
     const section = page.locator('section[aria-labelledby="kits-heading"]');
     await expect(section.locator("article h3")).toHaveText(names);
     await page.goto("/kits");
-    await expect(page.locator("article h3")).toHaveText(names);
+    await expect(page.locator("article h3")).toHaveText([
+      ...names,
+      "Extraction Forceps Set, 10 pcs, Premium",
+      "Dental Photo Contrast Set, 6 pcs",
+      "Impression Trays Set, 8 pcs",
+      "Composite Filling Set, 6 pcs",
+    ]);
   });
 
   test("feeds use the picture and price of each option", async ({ request }) => {

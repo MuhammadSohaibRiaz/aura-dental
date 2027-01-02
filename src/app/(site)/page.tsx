@@ -11,13 +11,7 @@ import {
   getCategoryProductCounts,
   getDeals,
 } from "@/lib/catalog/queries";
-import {
-  categoryHref,
-  kitHref,
-  kitToSummary,
-  SETS_CATEGORY,
-  toSummary,
-} from "@/lib/catalog/summary";
+import { categoryHref, kitHref, isSet, kitToSummary, toSummary } from "@/lib/catalog/summary";
 import { JsonLd } from "@/components/seo/json-ld";
 import { formatGuideDate, GUIDES, guideHref } from "@/lib/guides/registry";
 import { websiteLd } from "@/lib/seo/jsonld";
@@ -85,9 +79,11 @@ export default async function HomePage() {
     getCategoryProductCounts(),
     getDeals(),
   ]);
-  const tiles = categories.slice(0, 10);
+  const tiles = categories.slice(0, 15);
   const featured = products.filter((p) => p.isFeatured).slice(0, 12);
-  const sets = products.filter((p) => p.categorySlug === SETS_CATEGORY).slice(0, 4);
+  // New products get the highest sort order.
+  const newest = products.filter((p) => !p.isFeatured && !isSet(p)).slice(-8);
+  const sets = products.filter(isSet).slice(0, 8);
   const featuredKits = kits.filter((k) => k.isFeatured).slice(0, 3);
   const dealItems = [...deals.kits.map(kitToSummary), ...deals.products.map(toSummary)].slice(0, 4);
 
@@ -180,6 +176,24 @@ export default async function HomePage() {
           />
           <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {featured.map((p) => (
+              <li key={p.id}>
+                <ProductCard product={toSummary(p)} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {newest.length ? (
+        <section aria-labelledby="new-heading" className="container-site pb-12 sm:pb-14">
+          <SectionHeader
+            id="new-heading"
+            title="New instruments"
+            href="/catalogue"
+            linkLabel="All products"
+          />
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+            {newest.map((p) => (
               <li key={p.id}>
                 <ProductCard product={toSummary(p)} />
               </li>

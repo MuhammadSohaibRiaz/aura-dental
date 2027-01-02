@@ -1,5 +1,5 @@
 import { siteConfig } from "@/config/site";
-import type { Sen } from "@/lib/catalog/types";
+import type { PriceUnit, Sen } from "@/lib/catalog/types";
 
 /** numeric(10,2) from Postgres → integer sen. */
 export function toSen(value: number | string | null | undefined): Sen | null {
@@ -15,6 +15,11 @@ export function formatSen(sen: Sen): string {
     maximumFractionDigits: 2,
   });
   return `${siteConfig.currencySymbol} ${ringgit}`;
+}
+
+/** Text after a price: " each", " per set" or nothing. */
+export function unitSuffix(unit: PriceUnit | null | undefined): string {
+  return unit === "each" ? " each" : unit === "set" ? " per set" : "";
 }
 
 /** Plain decimal string for feeds / schema.org: 12345 → "123.45". */

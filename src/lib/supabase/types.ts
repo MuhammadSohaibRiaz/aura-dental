@@ -81,6 +81,10 @@ export type ProductRow = {
   source_ref: string | null;
   /** Script 018. */
   option_names: string[];
+  /** Script 024: text after the price ("each", "per set"); null = none. */
+  price_unit: "each" | "set" | null;
+  /** Script 024: no option is preselected; the customer has to choose one. */
+  option_required: boolean;
   created_at: string;
   updated_at: string;
 };
